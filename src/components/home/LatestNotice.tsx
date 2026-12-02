@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
 import { hidesLeadership } from "@/config/restrictions";
-import { DISCRIMINATION_NOTICE, PERSONNEL_NOTICE, RESTRICTIONS_NOTICE } from "@/data/notices";
+import { BOARD_NOTICE, DISCRIMINATION_NOTICE, PERSONNEL_NOTICE, RESTRICTIONS_NOTICE } from "@/data/notices";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeader } from "@/components/data-display/SectionHeader";
 
@@ -30,8 +30,25 @@ export function LatestNotice() {
         />
 
         <Link
-          to={`/notices#${RESTRICTIONS_NOTICE.id}`}
+          to={`/notices#${BOARD_NOTICE.id}`}
           className="group mt-8 block rounded-md border border-ink-inverse/10 border-l-[6px] border-l-gold bg-ink p-6 text-ink-inverse shadow-[0_26px_60px_-28px_rgba(19,26,44,0.8)] transition-[transform,box-shadow] duration-500 ease-brand hover:-translate-y-0.5 sm:p-9"
+        >
+          <span className="type-label block text-gold">
+            Office of the Founder &middot; <time dateTime={BOARD_NOTICE.date}>{BOARD_NOTICE.dateLabel}</time>
+          </span>
+          <span className="type-title mt-3 block max-w-[46rem] text-ink-inverse">{BOARD_NOTICE.title}</span>
+          <span className="mt-4 block max-w-[46rem] font-serif text-lg italic leading-snug text-gold">
+            &ldquo;If men were angels, no government would be necessary.&rdquo;
+          </span>
+          <span className="type-caption mt-5 inline-block text-gold">
+            Read the notice{" "}
+            <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </Link>
+
+        <Link
+          to={`/notices#${RESTRICTIONS_NOTICE.id}`}
+          className="group mt-5 block rounded-md border border-ink-inverse/10 border-l-[6px] border-l-gold bg-ink p-6 text-ink-inverse shadow-[0_26px_60px_-28px_rgba(19,26,44,0.8)] transition-[transform,box-shadow] duration-500 ease-brand hover:-translate-y-0.5 sm:p-9"
         >
           <span className="type-label block text-gold">
             Official institutional notice &middot; <time dateTime={RESTRICTIONS_NOTICE.date}>{RESTRICTIONS_NOTICE.dateLabel}</time>
