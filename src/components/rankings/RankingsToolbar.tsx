@@ -26,7 +26,7 @@ const COLUMN_LABELS: Record<ColumnKey, string> = {
   type: "Type",
   env: "School Environment",
   infra: "Infrastructure",
-  cost: "Net Cost",
+  cost: "Net Cost (lower is better)",
   benefit: "Net Benefit",
   score: "Overall",
 };

@@ -155,8 +155,9 @@ export function RankingsPage() {
               </ul>
 
               <p className="type-caption measure mt-10 border-t border-rule-soft pt-6 text-ink-faint">
-                Net Cost is inverted: a school that costs less to attend scores higher, so the
-                column reads like every other one. Overall score is a weighted blend of School
+                Net Cost is shown as the raw cost rating, so a high number means a more
+                expensive school and is marked red; a low number is green. In the overall score,
+                a school that costs less to attend counts for more. Overall score is a weighted blend of School
                 Environment (30%), Net Benefit (30%), Infrastructure (20%) and Net Cost (20%).
               </p>
             </>

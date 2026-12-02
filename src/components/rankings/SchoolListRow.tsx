@@ -68,23 +68,25 @@ export function SchoolListRow({ school }: { school: School }) {
       <dl className="grid grid-cols-4 gap-2 pb-4 pl-[4.75rem] pr-0">
         <Metric label="Env." value={school.categories.environment} />
         <Metric label="Infra" value={school.categories.infrastructure} />
-        <Metric label="Cost" value={school.categories.cost} />
+        <Metric label="Cost" value={school.metrics.cost} invert />
         <Metric label="Benefit" value={school.categories.benefit} />
       </dl>
     </li>
   );
 }
 
-function Metric({ label, value }: { label: string; value: number }) {
+function Metric({ label, value, invert = false }: { label: string; value: number; invert?: boolean }) {
+  // Cost is the raw rating (high = expensive), so its colour runs the other way.
+  const v = invert ? 100 - value : value;
   return (
     <div className="flex flex-col gap-0.5">
       <dt className="type-caption text-ink-faint">{label}</dt>
       <dd
         className={cn(
           "type-numeric-sm",
-          value >= 75 && "text-band-strong",
-          value >= 50 && value < 75 && "text-band-fair",
-          value < 50 && "text-band-weak",
+          v >= 75 && "text-band-strong",
+          v >= 50 && v < 75 && "text-band-fair",
+          v < 50 && "text-band-weak",
         )}
       >
         {value.toFixed(0)}

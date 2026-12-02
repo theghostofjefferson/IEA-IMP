@@ -38,8 +38,8 @@ export function MethodologyPage() {
       body: "School Environment 30%, Net Benefit 30%, Infrastructure 20%, Net Cost 20%. Complaint is collected but weighted at zero, because no usable complaint data came back.",
     },
     {
-      title: "The cost inversion",
-      body: "A lower cost burden is better, so the raw cost rating is turned upside down (100 − cost) before it is weighted. Without this, expensive schools would rank higher for being expensive.",
+      title: "How cost is read",
+      body: "Cost is shown as the raw rating, where a high number means an expensive school and is marked red. In the overall score a lower cost burden counts for more (100 − cost is what is weighted), so expensive schools do not rank higher for being expensive.",
     },
     {
       title: "How a rank is assigned",
