@@ -36,3 +36,11 @@ export const RESTRICTIONS_NOTICE = {
   dateLabel: "26 November 2026",
   title: "Temporary Website Restrictions and Institutional Information Security Measures",
 } as const;
+
+/** The Office of the Founder's notice establishing the Board of Directors. */
+export const BOARD_NOTICE = {
+  id: "board",
+  date: "2026-12-02",
+  dateLabel: "2 December 2026",
+  title: "Establishment of the Board of Directors and Institutional Governance Reform",
+} as const;

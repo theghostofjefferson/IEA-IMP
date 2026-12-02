@@ -3,6 +3,7 @@ import { useEffect } from "react";
 
 import { Container } from "@/components/site/Container";
 import { DiscriminationNotice } from "@/components/notices/DiscriminationNotice";
+import { BoardNotice } from "@/components/notices/BoardNotice";
 import { RestrictionsNotice } from "@/components/notices/RestrictionsNotice";
 import { PersonnelNotice } from "@/components/notices/PersonnelNotice";
 import { Reveal } from "@/components/site/Reveal";
@@ -35,7 +36,7 @@ export function NoticesPage() {
   const { hash } = useLocation();
   useEffect(() => {
     const id = hash.slice(1);
-    if (id !== "statement" && id !== "discrimination" && id !== "personnel" && id !== "restrictions") return;
+    if (id !== "statement" && id !== "discrimination" && id !== "personnel" && id !== "restrictions" && id !== "board") return;
     const timer = window.setTimeout(() => {
       const el = document.getElementById(id);
       if (el instanceof HTMLDetailsElement) el.open = true;
@@ -69,6 +70,7 @@ export function NoticesPage() {
             Statements
           </h2>
           <Reveal className="mt-6 flex min-w-0 flex-col gap-5" delayMs={60}>
+      <BoardNotice />
       <RestrictionsNotice />
       <PersonnelNotice />
       <DiscriminationNotice />
