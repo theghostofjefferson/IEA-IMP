@@ -1,5 +1,5 @@
 import { ScoreBar } from "@/components/data-display/ScoreBar";
-import { band } from "@/lib/scoring";
+import { band, costBand } from "@/lib/scoring";
 import { cn } from "@/lib/utils";
 
 /**
@@ -10,11 +10,10 @@ import { cn } from "@/lib/utils";
  * desktop — always paired with a bar. The number alone is not a comparison; the
  * bar is what makes a column scannable.
  *
- * `invert` marks the cost column. The value shown is always the 0-100
- * *desirability* score, never the raw cost rating, so a higher number always
- * means a better result and the "lower is better" note explains why the raw
- * metric was inverted. Showing the raw rating would make the column sort
- * backwards relative to its own header.
+ * `invert` marks the cost column. The value shown is the RAW cost rating, where
+ * high means expensive, so it is coloured the other way round: low cost green,
+ * high cost red. The ranking itself is unchanged; the overall score still counts
+ * cost as `100 - cost`.
  */
 export function ScoreCell({
   value,
@@ -27,14 +26,7 @@ export function ScoreCell({
   bar?: boolean;
   className?: string;
 }) {
-  const b = band(value);
-  const colorBand = invert
-    ? b === "strong"
-      ? "weak"
-      : b === "weak"
-        ? "strong"
-        : "fair"
-    : b;
+  const colorBand = invert ? costBand(value) : band(value);
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       <div className="flex items-baseline gap-1.5">
@@ -49,7 +41,7 @@ export function ScoreCell({
           {value.toFixed(1)}
         </span>
         {invert ? (
-          <span className="type-caption text-ink-faint" title="Inverted: a lower cost rating ranks higher">
+          <span className="type-caption text-ink-faint" title="Lower cost is better">
             ↓
           </span>
         ) : null}

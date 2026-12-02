@@ -1,5 +1,5 @@
 import { ScoreBar } from "@/components/data-display/ScoreBar";
-import { BAND_LABEL, band, formatWeight } from "@/lib/scoring";
+import { BAND_LABEL, band, costBand, formatWeight } from "@/lib/scoring";
 import type { CategoryMeta } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -41,12 +41,14 @@ export function MetricCard({
   detail?: string | null;
 }) {
   const unscored = score === null;
+  // Cost is shown raw (high = expensive), so its colour runs the other way.
+  const tone = unscored ? "fair" : category.invert ? costBand(score) : band(score);
 
   return (
     <div
       className={cn(
         "flex flex-col gap-3 border-l-[3px] bg-surface py-5 pr-5 pl-5",
-        unscored ? "border-l-rule-soft" : BORDER[band(score)],
+        unscored ? "border-l-rule-soft" : BORDER[tone],
       )}
     >
       <div className="flex items-baseline justify-between gap-4">
@@ -54,7 +56,7 @@ export function MetricCard({
         {unscored ? (
           <span className="type-caption shrink-0 text-ink-faint">not scored</span>
         ) : (
-          <span className={cn("type-numeric shrink-0", TEXT[band(score)])}>
+          <span className={cn("type-numeric shrink-0", TEXT[tone])}>
             {score.toFixed(1)}
           </span>
         )}
@@ -66,11 +68,11 @@ export function MetricCard({
         </p>
       ) : (
         <>
-          <ScoreBar value={score} size="md" />
+          <ScoreBar value={score} size="md" tone={tone} />
           <p className="type-caption measure-snug text-ink-muted">{category.blurb}</p>
           <p className="type-caption text-ink-faint">
-            {BAND_LABEL[band(score)]} · {formatWeight(category.key)} of the overall score
-            {category.invert ? " · cost is inverted, so lower cost ranks higher" : ""}
+            {BAND_LABEL[tone]} · {formatWeight(category.key)} of the overall score
+            {category.invert ? " · lower cost is better" : ""}
           </p>
         </>
       )}

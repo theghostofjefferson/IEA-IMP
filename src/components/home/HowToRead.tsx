@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { ScoreBar } from "@/components/data-display/ScoreBar";
 import { SectionHeader } from "@/components/data-display/SectionHeader";
 import { meta, schools } from "@/lib/data";
+import { costBand } from "@/lib/scoring";
 import type { CategoryKey } from "@/lib/types";
 
 /**
@@ -26,7 +27,8 @@ import type { CategoryKey } from "@/lib/types";
  */
 function medianOf(key: CategoryKey): number {
   const values = schools
-    .map((s) => s.categories[key])
+    // Cost is shown raw (high = expensive); every other score runs high = good.
+    .map((s) => (key === "cost" ? s.metrics.cost : s.categories[key]))
     .filter((v): v is number => typeof v === "number")
     .sort((a, b) => a - b);
 
@@ -43,7 +45,7 @@ export function HowToRead() {
       <SectionHeader
         eyebrow="Legend"
         title="How to read a row"
-        lede="Each school carries four scores and one overall. Here is what each of the four measures, and why cost runs backwards."
+        lede="Each school carries four scores and one overall. Here is what each of the four measures, and why cost runs the other way."
       />
 
       <dl className="mt-10 flex flex-col">
@@ -62,7 +64,7 @@ export function HowToRead() {
                     {category.label}
                     {category.invert ? (
                       <span className="ml-2 align-middle text-[0.66rem] tracking-[0.12em] text-bronze-ink uppercase">
-                        inverted ↓
+                        lower is better ↓
                       </span>
                     ) : null}
                   </dt>
@@ -70,6 +72,7 @@ export function HowToRead() {
                   <ScoreBar
                     value={median}
                     size="md"
+                    tone={category.invert ? costBand(median) : undefined}
                     label={`Median ${category.label.toLowerCase()} score across the survey: ${median.toFixed(1)}`}
                   />
                   <span className="type-caption text-ink-faint">
@@ -82,8 +85,8 @@ export function HowToRead() {
 
                   {category.invert ? (
                     <span className="mt-2 block type-caption text-bronze-ink">
-                      Higher is better, because the raw cost rating is turned upside down before
-                      scoring: a school that costs less to attend ranks higher.
+                      Lower is better. Cost is shown as the raw rating, so a high number means an
+                      expensive school and is marked red; a low number is green.
                     </span>
                   ) : null}
                 </dd>

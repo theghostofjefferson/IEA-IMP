@@ -115,8 +115,8 @@ export const SORTS: { key: SortKey; label: string; column: ColumnKey }[] = [
   { key: "infra", label: "Infrastructure: low to high", column: "infra" },
   // High desirability first == best value first, because `categories.cost` is
   // already `100 - rawCost`.
-  { key: "-cost", label: "Net Cost: best value first", column: "cost" },
-  { key: "cost", label: "Net Cost: worst value first", column: "cost" },
+  { key: "-cost", label: "Net Cost: lowest first (best)", column: "cost" },
+  { key: "cost", label: "Net Cost: highest first (worst)", column: "cost" },
   { key: "-benefit", label: "Net Benefit: high to low", column: "benefit" },
   { key: "benefit", label: "Net Benefit: low to high", column: "benefit" },
 ];

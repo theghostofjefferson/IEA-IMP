@@ -33,7 +33,7 @@
       {
         "key": "cost",
         "label": "Net Cost",
-        "blurb": "Overall cost rating. Lower is better — inverted into a 0-100 desirability score."
+        "blurb": "Overall cost rating. Lower is better; a high number means an expensive school."
       },
       {
         "key": "benefit",
