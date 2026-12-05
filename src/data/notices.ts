@@ -53,11 +53,12 @@ export const COMPLAINT_NOTICE = {
   title: "IEA Files Formal Complaint with College Board",
 } as const;
 
-/** The rows in the notice strip under the masthead, newest first. */
-export const NOTICE_TICKER: readonly { id: string; kicker: string; dateLabel: string; title: string }[] = [
-  { id: COMPLAINT_NOTICE.id, kicker: "Formal complaint", dateLabel: COMPLAINT_NOTICE.dateLabel, title: COMPLAINT_NOTICE.title },
-  { id: BOARD_NOTICE.id, kicker: "Office of the Founder", dateLabel: BOARD_NOTICE.dateLabel, title: BOARD_NOTICE.title },
-  { id: DISCRIMINATION_NOTICE.id, kicker: "Inquiry", dateLabel: DISCRIMINATION_NOTICE.dateLabel, title: DISCRIMINATION_NOTICE.title },
-  { id: RESTRICTIONS_NOTICE.id, kicker: "Office of the Founder", dateLabel: RESTRICTIONS_NOTICE.dateLabel, title: RESTRICTIONS_NOTICE.title },
-  { id: PERSONNEL_NOTICE.id, kicker: "Office of the Founder", dateLabel: PERSONNEL_NOTICE.dateLabel, title: PERSONNEL_NOTICE.title },
+/** Every notice, newest first: the strip under the masthead, the home rotation and the Notices page all read this. */
+export const NOTICE_TICKER: readonly { id: string; kicker: string; dateLabel: string; title: string; line: string }[] = [
+  { id: COMPLAINT_NOTICE.id, kicker: "Formal complaint", dateLabel: COMPLAINT_NOTICE.dateLabel, title: COMPLAINT_NOTICE.title, line: "An examination is only as credible as the conditions under which it is taken." },
+  { id: BOARD_NOTICE.id, kicker: "Office of the Founder", dateLabel: BOARD_NOTICE.dateLabel, title: BOARD_NOTICE.title, line: "\u201cIf men were angels, no government would be necessary.\u201d" },
+  { id: DISCRIMINATION_NOTICE.id, kicker: "Inquiry", dateLabel: DISCRIMINATION_NOTICE.dateLabel, title: DISCRIMINATION_NOTICE.title, line: DISCRIMINATION_NOTICE.standfirst },
+  { id: RESTRICTIONS_NOTICE.id, kicker: "Office of the Founder", dateLabel: RESTRICTIONS_NOTICE.dateLabel, title: RESTRICTIONS_NOTICE.title, line: "Temporary measures, while the Institute goes heavily public." },
+  { id: PERSONNEL_NOTICE.id, kicker: "Office of the Founder", dateLabel: PERSONNEL_NOTICE.dateLabel, title: PERSONNEL_NOTICE.title, line: "The Office of the Founder on the offices of the Institute." },
+  { id: "statement", kicker: "IEA statement", dateLabel: "31 October 2026", title: "On the Assault on Freedom of Expression in Nepal", line: "A change in our methods is not a surrender of our convictions." },
 ];
