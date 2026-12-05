@@ -44,7 +44,7 @@ export function Hero() {
   const flaggedPreview = redFlags.filter((r) => flaggedIds.has(r.id));
 
   return (
-    <section className="pt-6 md:pt-10">
+    <section>
       <div className="madison-hero on-dark">
       <div className="animate-[page-settle_420ms_cubic-bezier(0.16,1,0.3,1)_both]">
         <div className="grid items-center gap-x-10 gap-y-6 xl:grid-cols-[minmax(0,1fr)_auto]">

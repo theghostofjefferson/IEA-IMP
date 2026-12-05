@@ -1836,7 +1836,6 @@ body {
     radial-gradient(40rem 8rem at 92% 140%, rgba(107,31,42,.55), transparent 70%),
     linear-gradient(180deg, #171f35 0%, var(--ink) 100%);
   border-bottom: 1px solid rgba(201,164,92,.38);
-  box-shadow: 0 10px 24px -18px rgba(19,26,44,.9);
   overflow: hidden;
 }
 /* a thin gold line that drifts slowly along the top edge */

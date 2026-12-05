@@ -43,6 +43,9 @@ export function Masthead() {
   const [stuck, setStuck] = useState(false);
   const [revealed, setRevealed] = useState(false);
 
+  // Site search lives on the rankings page only.
+  const searchHere = pathname.replace(/\/+$/, "") === "/rankings";
+
   const navigate = useNavigate();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -99,6 +102,7 @@ export function Masthead() {
 
   // Open site search with Ctrl/Cmd+K, or "/" when not typing in a field.
   useEffect(() => {
+    if (!searchHere) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       const typing = !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
@@ -109,7 +113,7 @@ export function Masthead() {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  }, [searchHere]);
 
   // ESC to close.
   useEffect(() => {
@@ -186,34 +190,36 @@ export function Masthead() {
               </NavLink>
 
               <div className="flex items-center gap-6 md:gap-8">
-                <button
-                  ref={searchButtonRef}
-                  type="button"
-                  onClick={() => setSearchOpen((v) => !v)}
-                  aria-haspopup="dialog"
-                  aria-expanded={searchOpen}
-                  aria-label="Open site search"
-                  className="group inline-flex h-10 items-center gap-2.5 rounded-sm border border-rule-soft bg-surface px-3.5 text-ink transition-colors duration-200 hover:border-bronze hover:bg-bronze-wash focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/60"
-                >
-                  <svg
-                    aria-hidden="true"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="shrink-0 text-ink-muted transition-colors duration-200 group-hover:text-ink"
+                {searchHere ? (
+                  <button
+                    ref={searchButtonRef}
+                    type="button"
+                    onClick={() => setSearchOpen((v) => !v)}
+                    aria-haspopup="dialog"
+                    aria-expanded={searchOpen}
+                    aria-label="Open site search"
+                    className="group inline-flex h-10 items-center gap-2.5 rounded-sm border border-rule-soft bg-surface px-3.5 text-ink transition-colors duration-200 hover:border-bronze hover:bg-bronze-wash focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/60"
                   >
-                    <circle cx="11" cy="11" r="7.5" />
-                    <path d="m20.5 20.5-4.2-4.2" />
-                  </svg>
-                  <span className="hidden font-sans text-[0.8125rem] font-semibold uppercase tracking-[0.14em] sm:inline">
-                    Search
-                  </span>
-                </button>
+                    <svg
+                      aria-hidden="true"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="shrink-0 text-ink-muted transition-colors duration-200 group-hover:text-ink"
+                    >
+                      <circle cx="11" cy="11" r="7.5" />
+                      <path d="m20.5 20.5-4.2-4.2" />
+                    </svg>
+                    <span className="hidden font-sans text-[0.8125rem] font-semibold uppercase tracking-[0.14em] sm:inline">
+                      Search
+                    </span>
+                  </button>
+                ) : null}
                 <button
                   ref={triggerRef}
                   type="button"
@@ -249,7 +255,7 @@ export function Masthead() {
 
       {/* Outside <header>: the header slides with transforms, which would trap a fixed dialog. */}
       <SearchPalette
-        open={searchOpen}
+        open={searchOpen && searchHere}
         onClose={() => setSearchOpen(false)}
         returnFocusRef={searchButtonRef}
       />
