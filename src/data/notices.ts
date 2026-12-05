@@ -52,3 +52,12 @@ export const COMPLAINT_NOTICE = {
   dateLabel: "5 December 2026",
   title: "IEA Files Formal Complaint with College Board",
 } as const;
+
+/** The rows in the notice strip under the masthead, newest first. */
+export const NOTICE_TICKER: readonly { id: string; kicker: string; dateLabel: string; title: string }[] = [
+  { id: COMPLAINT_NOTICE.id, kicker: "Formal complaint", dateLabel: COMPLAINT_NOTICE.dateLabel, title: COMPLAINT_NOTICE.title },
+  { id: BOARD_NOTICE.id, kicker: "Office of the Founder", dateLabel: BOARD_NOTICE.dateLabel, title: BOARD_NOTICE.title },
+  { id: DISCRIMINATION_NOTICE.id, kicker: "Inquiry", dateLabel: DISCRIMINATION_NOTICE.dateLabel, title: DISCRIMINATION_NOTICE.title },
+  { id: RESTRICTIONS_NOTICE.id, kicker: "Office of the Founder", dateLabel: RESTRICTIONS_NOTICE.dateLabel, title: RESTRICTIONS_NOTICE.title },
+  { id: PERSONNEL_NOTICE.id, kicker: "Office of the Founder", dateLabel: PERSONNEL_NOTICE.dateLabel, title: PERSONNEL_NOTICE.title },
+];
