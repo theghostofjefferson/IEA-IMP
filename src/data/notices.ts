@@ -44,3 +44,11 @@ export const BOARD_NOTICE = {
   dateLabel: "2 December 2026",
   title: "Establishment of the Board of Directors and Institutional Governance Reform",
 } as const;
+
+/** The complaint IEA filed with the College Board over the 5 December 2026 SAT. */
+export const COMPLAINT_NOTICE = {
+  id: "college-board",
+  date: "2026-12-05",
+  dateLabel: "5 December 2026",
+  title: "IEA Files Formal Complaint with College Board",
+} as const;
