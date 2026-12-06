@@ -19,6 +19,7 @@ const LINKS = [
   { to: "/rankings", label: "Ranking" },
   { to: "/about", label: "About" },
   { to: "/notices", label: "Notices & Publications" },
+  { to: "/in-progress", label: "Work in Progress" },
   { to: "/report-a-concern", label: "Report a Violation" },
 ] as const;
 
