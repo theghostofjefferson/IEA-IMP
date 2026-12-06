@@ -96,6 +96,14 @@ export const PAGES: SearchEntry[] = [
     keywords: "report concern whistleblower disclosure complaint abuse violation tip submit",
   },
   {
+    key: "page:in-progress",
+    kind: "page",
+    title: "Work in progress",
+    subtitle: "What the Institute is doing now, and recent updates",
+    to: "/in-progress",
+    keywords: "work in progress updates status ongoing inquiry complaint board recruitment",
+  },
+  {
     key: "page:statement",
     kind: "page",
     title: "IEA statement, 31 October 2026",
