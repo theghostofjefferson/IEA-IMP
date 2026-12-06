@@ -35,6 +35,13 @@ export const WORK: readonly WorkItem[] = [
     text: "We have developed three litigation strategies, which will be filed as public interest litigation. Details will be announced as filings are made.",
   },
   {
+    id: "nhrc",
+    title: "A pathway to the National Human Rights Commission",
+    status: "In talks",
+    stage: 0,
+    text: "We are in talks with the National Human Rights Commission to create a pathway for the Institute to send reports of serious misconduct to it directly, working much like a student helpline.",
+  },
+  {
     id: "college-board",
     title: "Complaint to the College Board",
     status: "Awaiting response",
@@ -78,6 +85,7 @@ export const WORK: readonly WorkItem[] = [
 
 /** What has happened, newest first. */
 export const UPDATES: readonly { date: string; dateLabel: string; text: string; link?: { to: string; label: string } }[] = [
+  { date: "2026-12-06", dateLabel: "6 December 2026", text: "We are in talks with the National Human Rights Commission to create a pathway for the Institute to send reports of serious misconduct to it directly, almost like a student helpline." },
   { date: "2026-12-06", dateLabel: "6 December 2026", text: "We have developed three litigation strategies, which will be filed as public interest litigation." },
   { date: "2026-12-05", dateLabel: "5 December 2026", text: "We filed a formal complaint with the College Board over SAT testing conditions at St. Xavier’s College, Nepal. We await its official response.", link: { to: "/notices#college-board", label: "Notice" } },
   { date: "2026-12-02", dateLabel: "2 December 2026", text: "The Founder announced the establishment of a Board of Directors and a programme of institutional governance reform.", link: { to: "/notices#board", label: "Notice" } },
