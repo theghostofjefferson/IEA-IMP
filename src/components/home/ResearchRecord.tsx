@@ -14,7 +14,7 @@ type Row = { ref: string; title: string; type: string; status: string; kind: "pu
 export function ResearchRecord() {
   const rows: Row[] = [
     { ref: "IEA/2026/01", title: `The Ranking, Edition ${meta.edition}`, type: "Ranking", status: `Published ${formatDate(meta.publicationDate)}`, kind: "published", to: "/rankings" },
-    { ref: "IEA/2026/02", title: "Annual Report 2026", type: "Report", status: "Published", kind: "published", to: "/reports" },
+    { ref: "IEA/2026/02", title: "Annual Report 2026", type: "Report", status: "In preparation. Not yet published", kind: "ongoing", to: "/reports" },
     { ref: "IEA/2026/03", title: "Methodology", type: "Methods", status: "Published", kind: "published", to: "/methodology" },
     { ref: "IEA/2026/04", title: "Nationwide inquiry into school discrimination", type: "Inquiry", status: "Preliminary findings published; final stage", kind: "ongoing", to: "/notices#discrimination" },
     { ref: "IEA/2026/05", title: "Extended school timetables and student welfare", type: "Research initiative", status: "Ongoing: Phase I of IV. No findings published", kind: "ongoing", to: "/research/school-timetables" },
