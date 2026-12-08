@@ -1,5 +1,27 @@
+import { DissolveScene } from "@/components/intro/DissolveScene";
+
+const QUOTE = {
+  text: "If men were angels, no government would be necessary.",
+  emphasis: "no government would be necessary.",
+  cite: "James Madison \u00b7 Federalist No. 51",
+};
+
+/** The finished splash line as plain markup: for the shards, and if the animation cannot run. */
+function StaticQuote() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center px-8">
+      <p className="measure-snug text-center font-serif text-2xl leading-snug text-ink-inverse sm:text-4xl">
+        If men were angels, <span className="text-gold">no government would be necessary.</span>
+        <span className="mt-5 block font-sans text-[0.7rem] uppercase tracking-[0.22em] text-ink-inverse/60">
+          {QUOTE.cite}
+        </span>
+      </p>
+    </div>
+  );
+}
+
 /**
- * What the splash shows: the logo, the Madison line and the prompt.
+ * What the splash shows: the logo, the Madison line (formed from the engraving) and the prompt.
  *
  * It is its own component because it is drawn twice: once live, with its
  * entrance animations, and once per shard when the splash breaks apart (see
@@ -13,9 +35,9 @@ export function SplashBody({ still = false }: { still?: boolean }) {
 
   return (
     <>
-      {/* A quiet profile silhouette sits behind the content, low in contrast. */}
-      <div className="intro-portrait" aria-hidden="true" />
       <div className="intro-frame" aria-hidden="true" />
+      {/* Live: the engraving comes apart and becomes the line. Shards: the finished line. */}
+      {still ? <StaticQuote /> : <DissolveScene quote={QUOTE} fallback={<StaticQuote />} />}
 
       <img
         src="/brand/stacked-dark.webp"
@@ -26,25 +48,8 @@ export function SplashBody({ still = false }: { still?: boolean }) {
         style={delay(100)}
       />
 
-      <div className="relative flex w-full flex-col items-center gap-5">
-        {/* Holds the height the founder names used to take, so the quote sits
-            where it always has. */}
-        <div aria-hidden="true" className="type-caption invisible">
-          &nbsp;
-        </div>
-
-        <div className="my-4 h-px w-full bg-ink-inverse/20 md:my-6" aria-hidden="true" />
-
-        <p
-          className={`type-caption measure-snug text-center text-ink-inverse/90 ${anim("animate-[intro-label-in_500ms_cubic-bezier(0.16,1,0.3,1)_both]")}`}
-          style={delay(1600)}
-        >
-          If men were angels, no government would be necessary.
-          <span className="mt-3 block text-[0.7rem] uppercase tracking-[0.22em] text-ink-inverse/50">
-            James Madison · Federalist No. 51
-          </span>
-        </p>
-      </div>
+      {/* Keeps the logo at the top and the prompt at the bottom. */}
+      <div aria-hidden="true" />
 
       {/* "Click anywhere to continue". */}
       <p
