@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Container } from "@/components/site/Container";
 import { DiscriminationNotice } from "@/components/notices/DiscriminationNotice";
 import { CollegeBoardNotice } from "@/components/notices/CollegeBoardNotice";
+import { TimetableNotice } from "@/components/notices/TimetableNotice";
 import { BoardNotice } from "@/components/notices/BoardNotice";
 import { RestrictionsNotice } from "@/components/notices/RestrictionsNotice";
 import { PersonnelNotice } from "@/components/notices/PersonnelNotice";
@@ -137,6 +138,7 @@ export function NoticesPage() {
             ) : null}
 
             <div id="notice-panel" className="mt-8 flex min-w-0 scroll-mt-24 flex-col gap-5">
+              {selected === "timetable-research" && <TimetableNotice />}
               {selected === "college-board" && <CollegeBoardNotice />}
               {selected === "board" && <BoardNotice />}
               {selected === "discrimination" && <DiscriminationNotice />}
