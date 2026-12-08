@@ -41,6 +41,8 @@ export function SiteFooter() {
               <FooterLink to="/reports">Annual report</FooterLink>
               <FooterLink to="/about">About</FooterLink>
               <FooterLink to="/notices">Notices &amp; Publications</FooterLink>
+              <FooterLink to="/in-progress">Work in Progress</FooterLink>
+              <FooterLink to="/research/school-timetables">Research initiative</FooterLink>
               <FooterLink to="/report-a-concern">Report a Violation</FooterLink>
             </ul>
           </nav>
