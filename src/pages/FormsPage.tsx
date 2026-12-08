@@ -100,6 +100,20 @@ export function FormsPage() {
 
         <Rule tone="rule" className="mt-10 md:mt-12" />
 
+        {/* Visible without scrolling: a way into the Institute itself. */}
+        <Link
+          to="/recruits"
+          className="group mt-6 flex items-center justify-between gap-4 border border-rule-soft border-l-[5px] border-l-gold bg-bronze-wash px-4 py-3.5 transition-colors duration-300 hover:border-bronze sm:px-6"
+        >
+          <span className="min-w-0">
+            <span className="type-label block text-bronze-ink">Join the Institute</span>
+            <span className="type-caption mt-0.5 block text-ink-muted">Want to do more than answer a survey? Apply to become a member.</span>
+          </span>
+          <span className="type-ui shrink-0 font-semibold text-ink">
+            Join us <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </Link>
+
         {lang === null ? (
           <Reveal className="py-10 md:py-14" delayMs={60}>
             <section aria-labelledby="choose-language">
@@ -189,30 +203,6 @@ export function FormsPage() {
           </div>
         )}
 
-        <Rule />
-        <Reveal className="py-10 md:py-14" delayMs={60}>
-          <section
-            aria-labelledby="forms-join"
-            className="grid gap-6 border-y border-rule bg-bronze-wash px-5 py-8 sm:px-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10"
-          >
-            <div>
-              <p className="type-label text-bronze-ink">Join the Institute</p>
-              <h2 id="forms-join" className="mt-3 font-serif text-2xl leading-snug text-ink md:text-3xl">
-                Want to do more than answer a survey?
-              </h2>
-              <p className="type-body measure mt-3 text-ink-muted">
-                The Institute is welcoming new members who share its commitment to accountability. Apply through the
-                membership form.
-              </p>
-            </div>
-            <Link
-              to="/recruits"
-              className="type-ui inline-flex w-full items-center justify-center gap-2 border border-ink bg-ink px-6 py-3 text-ink-inverse transition-colors hover:bg-ink/90 md:w-auto"
-            >
-              Join us <span aria-hidden="true">&rarr;</span>
-            </Link>
-          </section>
-        </Reveal>
       </div>
     </Container>
   );
