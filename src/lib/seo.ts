@@ -83,6 +83,10 @@ export const SEO = {
     "About",
     `The Institute for Educational Accountability (IEA) advances transparency and accountability in education through field research, school investigations, student surveys, and evidence-based analysis.`,
   ),
+  timetableResearch: build(
+    "Beyond the Classroom: Extended School Timetables and Student Welfare",
+    "An IEA research initiative examining prolonged mandatory school attendance in Nepal, its effects on students and the educational outcomes it produces.",
+  ),
   inProgress: build(
     "Work in Progress",
     "What the Institute for Educational Accountability is working on now, where each effort stands, and recent updates.",
