@@ -98,11 +98,19 @@ export function TimetableResearchPage() {
               An institutional research initiative examining the implications of prolonged mandatory school attendance,
               its effects on students, and the educational outcomes it produces.
             </p>
-            <p className="type-label mt-8 inline-flex items-center gap-3 border-y border-rule-soft py-3 text-ink-faint">
-              Institute for Educational Accountability
-              <span aria-hidden="true" className="text-gold">&#9670;</span>
-              Currently in Phase I of IV
-            </p>
+            <dl className="mt-8 grid max-w-[44rem] grid-cols-2 gap-x-6 gap-y-4 border-y border-ink py-4 sm:grid-cols-4">
+              {[
+                ["Reference", "IEA/2026/05"],
+                ["Type", "Research initiative"],
+                ["Status", "Ongoing: Phase I of IV"],
+                ["Findings", "None published"],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="type-label text-[0.66rem] text-ink-faint">{k}</dt>
+                  <dd className="type-caption mt-1 font-semibold text-ink">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </header>
 
