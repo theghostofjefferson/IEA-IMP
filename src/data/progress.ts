@@ -28,6 +28,14 @@ export const WORK: readonly WorkItem[] = [
     link: { to: "/notices#discrimination", label: "Read the preliminary findings" },
   },
   {
+    id: "timetables",
+    title: "Research on extended school timetables",
+    status: "Phase I: identification",
+    stage: 0,
+    text: "A four-phase investigation into prolonged mandatory school attendance and student welfare, beginning with identifying schools with exceptionally long timetables.",
+    link: { to: "/research/school-timetables", label: "Read the announcement" },
+  },
+  {
     id: "litigation",
     title: "Public interest litigation",
     status: "Strategies developed",
