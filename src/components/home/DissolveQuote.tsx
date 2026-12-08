@@ -4,7 +4,7 @@ import { MadisonQuote, QUOTE_CITE, QUOTE_EMPHASIS, QUOTE_TEXT } from "@/componen
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { mulberry32 } from "@/components/sky/skyData";
 
-const FIGURE_SRC = "/images/madison/figure.png";
+const FIGURE_SRC = "/images/madison/engraving.webp";
 const HEADER_PAD = 24;
 /** Time the figure holds before it starts to come apart, then how long the change takes. */
 const HOLD_MS = 900;
@@ -88,8 +88,10 @@ function buildField(img: HTMLImageElement, W: number, H: number, dpr: number): F
   const usable = H - top;
 
   // 1. The figure, centred, about 72% of the usable height.
-  const figH = usable * 0.72;
-  const figW = (img.naturalWidth / img.naturalHeight) * figH;
+  // The engraving is landscape, so on a narrow screen its width, not its height, sets the size.
+  const aspect = img.naturalWidth / img.naturalHeight;
+  const figH = Math.min(usable * 0.72, (W * 0.94) / aspect);
+  const figW = aspect * figH;
   ctx.clearRect(0, 0, W, H);
   const fig0 = { x: (W - figW) / 2, y: top + (usable - figH) / 2, w: figW, h: figH };
   ctx.drawImage(img, fig0.x, fig0.y, fig0.w, fig0.h);
