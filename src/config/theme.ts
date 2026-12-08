@@ -23,4 +23,4 @@ export const THEME: Theme = "dark";
 export const isDarkTheme = (): boolean => THEME === "dark";
 
 /** Matches `--canvas` in each theme; used for the browser's address-bar colour. */
-export const THEME_COLOR: Record<Theme, string> = { light: "#f4ecd8", dark: "#101725" };
+export const THEME_COLOR: Record<Theme, string> = { light: "#f4ecd8", dark: "#0a0e16" };
