@@ -77,33 +77,13 @@ export function SiteFooter() {
             </div>
 
             <div className="mt-5 border-t border-ink-inverse/15 pt-4">
-              <p className="type-caption text-ink-inverse/65">
-                Interested in joining IEA? Find the membership form on our Instagram page.
-              </p>
-              <a
-                href="https://www.instagram.com/theinstituteforea?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw=="
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit the Institute for Educational Accountability on Instagram"
-                title="Instagram"
-                className="mt-3 inline-flex size-10 items-center justify-center border border-ink-inverse/30 text-ink-inverse/80 transition-colors hover:border-gold hover:text-gold"
+              <p className="type-caption text-ink-inverse/65">Interested in joining IEA?</p>
+              <Link
+                to="/recruits"
+                className="type-ui mt-3 inline-flex items-center gap-2 border border-ink-inverse/30 px-4 py-2 text-ink-inverse/90 transition-colors hover:border-gold hover:text-gold"
               >
-                <svg
-                  width="19"
-                  height="19"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
+                Join us <span aria-hidden="true">&rarr;</span>
+              </Link>
             </div>
           </section>
         </div>

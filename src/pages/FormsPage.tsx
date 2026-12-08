@@ -188,6 +188,31 @@ export function FormsPage() {
             </Reveal>
           </div>
         )}
+
+        <Rule />
+        <Reveal className="py-10 md:py-14" delayMs={60}>
+          <section
+            aria-labelledby="forms-join"
+            className="grid gap-6 border-y border-rule bg-bronze-wash px-5 py-8 sm:px-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10"
+          >
+            <div>
+              <p className="type-label text-bronze-ink">Join the Institute</p>
+              <h2 id="forms-join" className="mt-3 font-serif text-2xl leading-snug text-ink md:text-3xl">
+                Want to do more than answer a survey?
+              </h2>
+              <p className="type-body measure mt-3 text-ink-muted">
+                The Institute is welcoming new members who share its commitment to accountability. Apply through the
+                membership form.
+              </p>
+            </div>
+            <Link
+              to="/recruits"
+              className="type-ui inline-flex w-full items-center justify-center gap-2 border border-ink bg-ink px-6 py-3 text-ink-inverse transition-colors hover:bg-ink/90 md:w-auto"
+            >
+              Join us <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </section>
+        </Reveal>
       </div>
     </Container>
   );

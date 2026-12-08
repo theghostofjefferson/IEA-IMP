@@ -21,6 +21,7 @@ const LINKS = [
   { to: "/notices", label: "Notices & Publications" },
   { to: "/in-progress", label: "Work in Progress" },
   { to: "/report-a-concern", label: "Report a Violation" },
+  { to: "/recruits", label: "Join Us" },
 ] as const;
 
 /**
