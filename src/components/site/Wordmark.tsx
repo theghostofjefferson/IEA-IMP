@@ -1,3 +1,4 @@
+import { isDarkTheme } from "@/config/theme";
 import { cn } from "@/lib/utils";
 
 /**
@@ -22,7 +23,7 @@ export function Wordmark({
 }) {
   return (
     <img
-      src={`/brand/horizontal-${tone}.webp`}
+      src={`/brand/horizontal-${isDarkTheme() ? "dark" : tone}.webp`}
       alt="Institute for Educational Accountability"
       width={1000}
       height={136}
