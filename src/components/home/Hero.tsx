@@ -6,7 +6,6 @@ import { FindingsBand } from "@/components/home/FindingsBand";
 import { CountUp } from "@/components/site/CountUp";
 import { Reveal } from "@/components/site/Reveal";
 import { ScoreBar } from "@/components/data-display/ScoreBar";
-import { SectionHeader } from "@/components/data-display/SectionHeader";
 import { StatBlock } from "@/components/data-display/StatBlock";
 import { bandColor } from "@/lib/scoring";
 import { formatDate } from "@/lib/format";
@@ -78,26 +77,6 @@ export function Hero() {
             <Button asChild size="lg" className="w-full border border-gold bg-gold text-ink hover:bg-bronze-soft sm:w-auto">
               <Link to="/rankings">View the rankings</Link>
             </Button>
-            <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
-              <Link
-                to="/methodology"
-                className="type-caption text-bronze-ink underline decoration-1 underline-offset-4 hover:decoration-2"
-              >
-                Methodology
-              </Link>
-              <Link
-                to="/reports"
-                className="type-caption text-bronze-ink underline decoration-1 underline-offset-4 hover:decoration-2"
-              >
-                Annual report
-              </Link>
-              <Link
-                to="/about"
-                className="type-caption text-bronze-ink underline decoration-1 underline-offset-4 hover:decoration-2"
-              >
-                About us
-              </Link>
-            </div>
           </div>
         </div>
       </div>
@@ -113,12 +92,6 @@ export function Hero() {
       <Reveal className="min-w-0" delayMs={60}>
         <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <p className="type-label text-bronze-ink">The ranking · Edition {meta.edition}</p>
-          <Link
-            to="/rankings?view=all"
-            className="type-caption text-bronze-ink underline decoration-1 underline-offset-4 hover:decoration-2"
-          >
-            View the rankings &rarr;
-          </Link>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-0 border-y border-rule-soft md:grid-cols-4">
           <StatCell value={<CountUp to={totalSchools} />} label="schools rated" />
@@ -139,26 +112,10 @@ export function Hero() {
         </p>
       </Reveal>
 
-      {/* The findings: what students reported first, then what is under review. */}
-      <Reveal className="mt-14 md:mt-20" delayMs={100}>
-        <SectionHeader
-          eyebrow="The findings"
-          title="What students reported"
-          lede="Every school is scored from what its own students told us. Below are the highest-rated schools, and the institutions we have selected for review."
-        />
-      </Reveal>
-
-      <div className="grid gap-12 pt-8 md:grid-cols-2 md:gap-16">
+      <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-16">
         <Reveal className="order-2 min-w-0" delayMs={120}>
           <div className="red-flag-panel min-w-0 px-5 py-6 md:px-7">
-            <h2 className="type-label text-gold">
-              <Link
-                to="/rankings?view=redflags"
-                className="rounded-sm text-ink-faint underline decoration-1 underline-offset-4 transition-colors duration-[120ms] hover:text-bronze-ink"
-              >
-                Institutions under review <span aria-hidden="true">→</span>
-              </Link>
-            </h2>
+            <h2 className="type-label text-gold">Institutions under review</h2>
             {hidesUnderReview() ? (
               <p className="type-body mt-4 text-ink-inverse/80">{UNDER_REVIEW_NOTE}</p>
             ) : (
@@ -244,29 +201,6 @@ export function Hero() {
         </Reveal>
       </div>
 
-      {/* Where to go next: the three pages that explain the numbers. */}
-      <Reveal className="mt-16 md:mt-24" delayMs={60}>
-        <SectionHeader eyebrow="Continue reading" title="The work behind the numbers" />
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {[
-            { to: "/methodology", kicker: "Methodology", text: "How the survey, the weights and the scores were built." },
-            { to: "/reports", kicker: "Annual report", text: "The 2026 survey: its instrument, response rates and limitations." },
-            { to: "/about", kicker: "About the Institute", text: "Who we are, how we work, and what we answer for." },
-          ].map((c) => (
-            <Link
-              key={c.to}
-              to={c.to}
-              className="group flex flex-col rounded-md border border-rule-soft bg-surface/70 p-5 transition-[border-color,background-color,transform] duration-300 ease-brand hover:-translate-y-0.5 hover:border-bronze hover:bg-bronze-wash"
-            >
-              <span className="type-label text-bronze-ink">{c.kicker}</span>
-              <span className="type-body mt-2 text-ink-muted">{c.text}</span>
-              <span aria-hidden="true" className="mt-4 font-sans text-sm text-bronze-ink transition-transform duration-300 group-hover:translate-x-1">
-                &rarr;
-              </span>
-            </Link>
-          ))}
-        </div>
-      </Reveal>
     </section>
   );
 }

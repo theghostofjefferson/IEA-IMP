@@ -3,7 +3,6 @@ import { useEffect } from "react";
 import { Container } from "@/components/site/Container";
 import { RestrictedPhasePanel } from "@/components/home/RestrictedPhasePanel";
 import { Hero } from "@/components/home/Hero";
-import { LatestNotice } from "@/components/home/LatestNotice";
 import { ReportBanner } from "@/components/home/ReportBanner";
 import { DissolveQuote } from "@/components/home/DissolveQuote";
 import { SEO, applySeo } from "@/lib/seo";
@@ -24,7 +23,6 @@ export function HomePage() {
       <Container>
         <Hero />
         <RestrictedPhasePanel />
-        <LatestNotice />
         <ReportBanner />
       </Container>
       <DissolveQuote />
