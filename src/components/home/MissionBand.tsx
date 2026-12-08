@@ -6,7 +6,7 @@ const VERBS: { n: string; name: string; text: string; to: string }[] = [
   { n: "I", name: "Investigate", text: "Student testimony and field inquiry into the conduct of schools.", to: "/in-progress" },
   { n: "II", name: "Document", text: "Methods, sources and limitations, stated openly.", to: "/methodology" },
   { n: "III", name: "Evaluate", text: "Schools rated against documented evidence.", to: "/rankings" },
-  { n: "IV", name: "Publish", text: "An annual report, a ranking and public notices.", to: "/reports" },
+  { n: "IV", name: "Publish", text: "A ranking and public notices. The annual report is still in preparation.", to: "/reports" },
   { n: "V", name: "Pursue accountability", text: "Through lawful institutional mechanisms.", to: "/report-a-concern" },
 ];
 
