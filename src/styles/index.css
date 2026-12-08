@@ -894,8 +894,8 @@ html.intro-active {
 .intro-portrait {
   position: absolute;
   inset: 0;
-  background: url("/images/madison/figure.png") center 58% / auto 68% no-repeat;
-  opacity: 0.16;
+  background: url("/images/madison/engraving.webp") center 55% / min(108vw, 104vh) auto no-repeat;
+  opacity: 0.2;
 }
 
 .intro-frame {
