@@ -4,7 +4,7 @@ import { Container } from "@/components/site/Container";
 import { RestrictedPhasePanel } from "@/components/home/RestrictedPhasePanel";
 import { Hero } from "@/components/home/Hero";
 import { ReportBanner } from "@/components/home/ReportBanner";
-import { DissolveQuote } from "@/components/home/DissolveQuote";
+import { MadisonQuote } from "@/components/home/MadisonQuote";
 import { SEO, applySeo } from "@/lib/seo";
 
 /**
@@ -25,7 +25,7 @@ export function HomePage() {
         <RestrictedPhasePanel />
         <ReportBanner />
       </Container>
-      <DissolveQuote />
+      <MadisonQuote />
     </>
   );
 }
