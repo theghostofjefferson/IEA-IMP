@@ -9,6 +9,9 @@ import { SectionHeader } from "@/components/data-display/SectionHeader";
 import { Button } from "@/components/ui/button";
 import { TeamCard } from "@/components/site/TeamCard";
 import { ALL_NAMES_NOTE, hidesAllNames, hidesLeadership, LEADERSHIP_NOTE, PHOTO_NOTE, RESTRICTIONS, shownName } from "@/config/restrictions";
+import { MissionBand } from "@/components/home/MissionBand";
+import { ResearchRecord } from "@/components/home/ResearchRecord";
+import { InstitutionalStructure } from "@/components/home/InstitutionalStructure";
 import { TierHeader } from "@/components/about/TierHeader";
 import { CountUp } from "@/components/site/CountUp";
 import { useReveal } from "@/hooks/useReveal";
@@ -151,6 +154,13 @@ export function AboutPage() {
             </div>
           </section>
         </Reveal>
+
+        {/* --- mission, research record, governance ----------------------- */}
+        <div className="pb-12 md:pb-16">
+          <MissionBand />
+          <ResearchRecord />
+          <InstitutionalStructure showMembersLink={false} />
+        </div>
 
         <Rule />
 

@@ -22,7 +22,7 @@ const OFFICES: { name: string; text: string; to: string; stamp?: string }[] = [
 ];
 
 /** How the Institute is organised: its offices, as announced. */
-export function InstitutionalStructure() {
+export function InstitutionalStructure({ showMembersLink = true }: { showMembersLink?: boolean }) {
   return (
     <section aria-labelledby="structure-heading" className="ih">
       <Reveal delayMs={40}>
@@ -45,9 +45,11 @@ export function InstitutionalStructure() {
             </li>
           ))}
         </ul>
-        <p className="ih-more">
-          <Link to="/about">Members and the history of the Institute &rarr;</Link>
-        </p>
+        {showMembersLink ? (
+          <p className="ih-more">
+            <Link to="/about">Members and the history of the Institute &rarr;</Link>
+          </p>
+        ) : null}
       </Reveal>
     </section>
   );

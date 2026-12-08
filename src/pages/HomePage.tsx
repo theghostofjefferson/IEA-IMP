@@ -3,9 +3,6 @@ import { useEffect } from "react";
 import { Container } from "@/components/site/Container";
 import { RestrictedPhasePanel } from "@/components/home/RestrictedPhasePanel";
 import { Hero } from "@/components/home/Hero";
-import { MissionBand } from "@/components/home/MissionBand";
-import { ResearchRecord } from "@/components/home/ResearchRecord";
-import { InstitutionalStructure } from "@/components/home/InstitutionalStructure";
 import { LatestNotice } from "@/components/home/LatestNotice";
 import { ReportBanner } from "@/components/home/ReportBanner";
 import { DissolveQuote } from "@/components/home/DissolveQuote";
@@ -27,10 +24,7 @@ export function HomePage() {
       <Container>
         <Hero />
         <RestrictedPhasePanel />
-        <MissionBand />
-        <ResearchRecord />
         <LatestNotice />
-        <InstitutionalStructure />
         <ReportBanner />
       </Container>
       <DissolveQuote />
