@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { useEffect } from "react";
 
+import { ConcernForm } from "@/components/site/ConcernForm";
 import { Container } from "@/components/site/Container";
 import { Reveal } from "@/components/site/Reveal";
 import { Rule, AccentRule } from "@/components/site/Rule";
@@ -204,12 +205,9 @@ export function TimetableResearchPage() {
             <div className="flex max-w-[44rem] flex-col gap-4">
               <p className="type-body text-ink">
                 We will publish what we establish, and how we established it, as each phase concludes. Students with
-                concerns about their own school may write to{" "}
-                <a href="mailto:help@ieainstitute.org" className="font-semibold text-bronze-ink underline underline-offset-4">
-                  help@ieainstitute.org
-                </a>
-                .
+                concerns about their own school may use the form below.
               </p>
+              <ConcernForm />
               <p className="type-caption">
                 <Link to="/in-progress" className="font-semibold text-bronze-ink underline underline-offset-4 hover:decoration-2">
                   See all work in progress &rarr;

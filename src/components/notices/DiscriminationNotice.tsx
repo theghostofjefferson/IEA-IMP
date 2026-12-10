@@ -1,5 +1,7 @@
 import { Link } from "react-router";
 
+import { ConcernForm } from "@/components/site/ConcernForm";
+
 import { PreliminaryFindings } from "@/components/notices/PreliminaryFindings";
 import { DISCRIMINATION_NOTICE } from "@/data/notices";
 
@@ -115,12 +117,10 @@ export function DiscriminationNotice() {
             <Link to="/report-a-concern" className="font-bold text-gold underline underline-offset-4">
               our portal
             </Link>{" "}
-            or write directly to{" "}
-            <a href="mailto:help@ieainstitute.org" className="font-bold text-gold underline underline-offset-4">
-              help@ieainstitute.org
-            </a>
-            .
+            or use the form below.
           </p>
+
+          <ConcernForm onDark />
         </div>
       </article>
     </details>
