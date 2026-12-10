@@ -26,8 +26,8 @@ export function FindingsBand() {
       <ul className="mt-3 grid grid-cols-3 border-y border-rule-soft">
         {FINDINGS.filter((f) => f.home).map((f, i) => (
           <li key={f.value} className={i > 0 ? "min-w-0 border-l border-rule-soft px-3 py-4 sm:px-5" : "min-w-0 py-4 pl-0 pr-3 sm:pr-5"}>
-            <p className="type-caption h-4 text-[0.6rem] uppercase tracking-[0.12em] text-ink-faint sm:text-[0.65rem]">
-              {f.lead}
+            <p className="type-caption min-h-4 text-[0.6rem] uppercase tracking-[0.12em] text-ink-faint sm:text-[0.65rem]">
+              {f.lead.replace(/ students$/i, "")}
             </p>
             <p className="mt-0.5 font-serif text-3xl font-bold leading-none text-bronze-ink sm:text-5xl">
               <CountUp to={f.value} decimals={1} suffix="%" durationMs={1600} delayMs={i * 160} />
