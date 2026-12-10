@@ -27,7 +27,7 @@ export function MethodologyPage() {
   const steps = [
     {
       title: "Who answered",
-      body: `${formatCountPlus(meta.totalResponses)} students across the ${meta.location}, reached through student networks rather than schools. Each rated the school they or their peers attended.`,
+      body: `Total student outreach of ${formatCountPlus(meta.totalResponses)} students across the ${meta.location}, reached through student networks rather than schools. Respondents rated the school they or their peers attended.`,
     },
     {
       title: "What was asked",
@@ -128,7 +128,7 @@ export function MethodologyPage() {
                     <Datum term="Source" value={meta.source} />
                     <Datum term="Respondent identities" value="Known to IEA; held confidentially and not disclosed publicly." />
                     <Datum term="Scope" value="Kathmandu Valley; +2, A-level, and IB schools" />
-                    <Datum term="Responses" value={formatCountPlus(meta.totalResponses)} />
+                    <Datum term="Total student outreach" value={formatCountPlus(meta.totalResponses)} />
                   </dl>
                 }
               />

@@ -95,7 +95,7 @@ export function Hero() {
         </div>
         <div className="mt-3 grid grid-cols-2 gap-0 border-y border-rule-soft md:grid-cols-4">
           <StatCell value={<CountUp to={totalSchools} />} label="schools rated" />
-          <StatCell value={<CountUp to={meta.totalResponses} suffix="+" delayMs={120} />} label="responses" border />
+          <StatCell value={<CountUp to={meta.totalResponses} suffix="+" delayMs={120} />} label="total student outreach" border />
           <StatCell value={<CountUp to={redFlags.length} delayMs={240} />} label="under review" border />
           <StatCell value={formatDate(meta.publicationDate)} label="ranking published" border />
         </div>

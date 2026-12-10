@@ -123,7 +123,7 @@ export function AboutPage() {
             />
             <StatBlock
               value={<CountUp to={meta.totalResponses} suffix="+" />}
-              label="students answered"
+              label="total student outreach"
               sublabel={`mean ${meanResponses} per school`}
             />
             <StatBlock

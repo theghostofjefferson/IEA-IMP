@@ -11,45 +11,55 @@ export type Finding = {
   text: string;
   /** A shorter caption for tight spaces, such as the front-page band. Same claim, fewer words. */
   short: string;
+  /** The base the percentage rests on, in the Institute\u2019s words. */
+  detail: string;
   /** Shown in the front-page band, which has room for three. */
   home?: boolean;
 };
 
 export const FINDINGS: Finding[] = [
   {
-    value: 79.8,
-    lead: "Nearly 4 in 5",
-    text: "of surveyed students reported observing teachers give preferential treatment to particular students, either sometimes or regularly.",
+    value: 80.0,
+    lead: "4 in 5 students",
+    text: "reported observing teachers give preferential treatment to particular students, either sometimes or regularly.",
+    detail: "96 of 120 respondents.",
     short: "of surveyed students observed teachers give preferential treatment, sometimes or regularly",
     home: true,
   },
   {
-    value: 69.8,
-    lead: "Nearly 7 in 10",
-    text: "believe that eliminating unequal treatment and disparities would produce at least moderate improvements in their school\u2019s academic environment, including 53.5% who anticipate considerable or significant academic gains.",
+    value: 65.5,
+    lead: "Nearly 2 in 3 students",
+    text: "believe that eliminating unequal treatment and disparities would produce at least moderate improvements in their school\u2019s academic environment.",
+    detail: "38 of 58 respondents to the improvement question. 51.7% anticipate considerable or significant improvements, including a substantially better academic environment.",
     short: "believe ending unequal treatment would improve their school\u2019s academic environment",
   },
   {
-    value: 61.7,
-    lead: "More than 3 in 5",
-    text: "reported personally feeling that a teacher treated them less favourably than their peers.",
+    value: 59.2,
+    lead: "Nearly 3 in 5 students",
+    text: "reported personally feeling that a teacher treated them less favourably than their peers, either sometimes or regularly.",
+    detail: "71 of 120 respondents.",
     short: "personally felt a teacher treated them less favourably than their peers",
     home: true,
   },
   {
-    value: 41.5,
-    lead: "Over 2 in 5",
-    text: "reported observing or experiencing differences in teacher treatment they believed were linked to skin colour, ethnicity, or geographical background.",
+    value: 38.3,
+    lead: "Nearly 2 in 5 students",
+    text: "reported observing or experiencing differences in teacher treatment that they believed may be associated with skin colour, ethnicity or geographical background.",
+    detail: "46 of 120 respondents.",
     short: "observed or experienced treatment they linked to skin colour, ethnicity or background",
     home: true,
   },
   {
-    value: 42.6,
-    lead: "Nearly half",
-    text: "reported that teachers fail to provide consistent, equal academic assistance and attention to all students regardless of background.",
+    value: 40.8,
+    lead: "2 in 5 students",
+    text: "reported that teachers do not consistently provide equal academic assistance and attention to students, regardless of their background.",
+    detail: "49 of 120 respondents answered either \u201cNo\u201d or \u201cSometimes\u201d when asked whether teachers provide equal assistance.",
     short: "said teachers do not give all students consistent, equal attention",
   },
 ];
+
+/** When the figures were last updated, and the number of completed submissions they rest on. */
+export const FINDINGS_UPDATED = "Updated December 10, 2026 \u00b7 120 completed submissions";
 
 /**
  * The headline figures of the discrimination research, set as large as the
@@ -63,12 +73,21 @@ export function PreliminaryFindings() {
       <h3 id="prelim-heading" className="type-label text-gold">
         Preliminary findings
       </h3>
+      <p className="type-caption mt-2 text-ink-inverse/70">{FINDINGS_UPDATED}</p>
 
       <ul className="mt-6 grid gap-8 md:grid-cols-2 md:gap-x-10 md:gap-y-10 lg:grid-cols-3">
         {FINDINGS.map((f, i) => (
           <Stat key={f.value} finding={f} index={i} />
         ))}
       </ul>
+
+      <div className="mt-8 border-l-2 border-gold/70 pl-4">
+        <h4 className="type-label text-gold">The substantial improvement finding</h4>
+        <p className="type-body measure mt-2 text-ink-inverse/90">
+          This deserves particular attention because the responses distinguish between students who anticipate minor
+          improvements and those who expect meaningful institutional change.
+        </p>
+      </div>
 
       <p className="type-body-lg measure mt-8 text-ink-inverse/90">
         Taken together, these preliminary figures demonstrate that classroom disparities are not merely an abstract
@@ -99,6 +118,7 @@ function Stat({ finding, index }: { finding: Finding; index: number }) {
       <p className="type-body mt-4 text-ink-inverse">
         {finding.text}
       </p>
+      <p className="type-caption mt-2 text-ink-inverse/70">{finding.detail}</p>
     </li>
   );
 }
