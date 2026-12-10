@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useMemo, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router";
 
 import { Monogram } from "@/components/data-display/Monogram";
@@ -46,24 +46,13 @@ export function RedFlagList() {
   // Shuffled once per mount. A full page reload is a new mount, so the order
   // changes on every reload — the behaviour the page is specified to have.
   const list = useMemo(() => shuffled(redFlags), []);
-  const [layout, setLayout] = useState<"grid" | "rows">("grid");
-  const listClass = layout === "rows" ? "red-flag-list rf-rows" : "red-flag-list rf-grid";
-  const toggle = (
-    <div className="rf-layout" role="group" aria-label="Layout">
-      {(["grid", "rows"] as const).map((l) => (
-        <button key={l} type="button" aria-pressed={layout === l} onClick={() => setLayout(l)}>
-          {l === "grid" ? "Grid" : "Rows"}
-        </button>
-      ))}
-    </div>
-  );
+  const listClass = "red-flag-list rf-grid";
 
   // Restricted: the institutions stay counted but unnamed, with no link and no reasons.
   if (hidesUnderReview()) {
     return (
       <div>
         <p className="type-body-lg measure text-ink-inverse/90">{UNDER_REVIEW_NOTE}</p>
-        <div className="mt-6">{toggle}</div>
         <ul className={cn(listClass, "mt-6")}>
           {list.map((r, i) => (
             <RedFlagItem key={r.id} column={i % 3}>
@@ -95,8 +84,6 @@ export function RedFlagList() {
   }
 
   return (
-    <div>
-    {toggle}
     <ul className={cn(listClass, "mt-6")}>
       {list.map((redFlag, i) => (
         <RedFlagItem key={redFlag.id} column={i % 3}>
@@ -120,6 +107,5 @@ export function RedFlagList() {
         </RedFlagItem>
       ))}
     </ul>
-    </div>
   );
 }
