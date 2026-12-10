@@ -67,7 +67,7 @@ export function RankingsPage() {
                   <dt>Source</dt>
                   <dd>
                     <small style={{ marginTop: 0, fontSize: "0.8rem" }}>
-                      {view === "redflags" ? "Student submissions and public-source feedback" : meta.source}
+                      {meta.source}
                     </small>
                   </dd>
                 </div>
