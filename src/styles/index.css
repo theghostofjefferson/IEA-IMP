@@ -2002,3 +2002,38 @@ body {
 .ih-stamp { display: inline-block; margin-top: .75rem; padding: .2rem .55rem; border: 1px solid var(--bronze); font-family: var(--font-sans); font-size: .64rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--bronze-ink); }
 .ih-more { margin: 1.5rem 0 0; font-family: var(--font-sans); font-size: .85rem; }
 .ih-more a { color: var(--bronze-ink); font-weight: 600; text-underline-offset: 4px; }
+
+/* ---- Rankings page: modern header, stat tiles, disclosure, table frame ---- */
+.rk-hero { padding-top: 3rem; }
+@media (min-width: 48rem) { .rk-hero { padding-top: 5rem; } }
+.rk-eyebrow { display: flex; align-items: center; gap: .75rem; font-family: var(--font-sans); font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze-ink); }
+.rk-eyebrow::before { content: ""; width: 2rem; height: 2px; background: var(--gold); }
+.rk-title { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.02; letter-spacing: -.01em; color: var(--ink); margin: 1rem 0 0; outline: none; }
+.rk-lede { font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.55; color: var(--ink-muted); max-width: 40rem; margin: 1rem 0 0; }
+.rk-tiles { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid var(--rule-soft); border-radius: .5rem; background: var(--surface); overflow: hidden; }
+@media (min-width: 48rem) { .rk-tiles { grid-template-columns: repeat(4, 1fr); } }
+.rk-tile { padding: 1rem 1.1rem 1.15rem; border-right: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); min-width: 0; }
+.rk-tile:nth-child(2n) { border-right: 0; }
+.rk-tile:nth-last-child(-n+2) { border-bottom: 0; }
+@media (min-width: 48rem) { .rk-tile { border-bottom: 0; border-right: 1px solid var(--rule-soft) !important; } .rk-tile:last-child { border-right: 0 !important; } }
+.rk-tile dt { font-family: var(--font-sans); font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-faint); }
+.rk-tile dd { margin: .4rem 0 0; font-family: var(--font-serif); font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 700; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rk-tile dd small { display: block; margin-top: .3rem; font-family: var(--font-sans); font-size: .72rem; font-weight: 400; color: var(--ink-muted); line-height: 1.35; }
+
+/* "What this ranking is": a collapsed disclosure, so the table sits higher */
+.rk-about { margin-top: 1.25rem; border: 1px solid var(--rule-soft); border-left: 4px solid var(--letter); border-radius: .375rem; background: var(--surface); }
+.rk-about > summary { display: flex; align-items: center; gap: .75rem; padding: .9rem 1.1rem; cursor: pointer; list-style: none; font-family: var(--font-sans); font-size: .9rem; color: var(--ink); }
+.rk-about > summary::-webkit-details-marker { display: none; }
+.rk-about > summary b { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--letter); }
+.rk-about > summary span { flex: 1; color: var(--ink-muted); }
+.rk-about > summary::after { content: "+"; font-size: 1.2rem; color: var(--bronze-ink); transition: transform .3s var(--ease-brand); }
+.rk-about[open] > summary::after { transform: rotate(45deg); }
+.rk-about > div { padding: 0 1.1rem 1.1rem; font-family: var(--font-sans); font-size: .92rem; line-height: 1.6; color: var(--ink-muted); max-width: 52rem; }
+.rk-about > summary:focus-visible { outline: 2px solid var(--bronze); outline-offset: -2px; }
+
+/* The table, framed as a single panel with a quieter header and a clear row hover */
+.rk-table-wrap { border: 1px solid var(--rule-soft); border-radius: .5rem; background: var(--canvas); padding: 0 1rem; }
+.rk-table-wrap thead th { border-bottom: 2px solid var(--ink) !important; }
+.rk-table-wrap tbody tr { transition: background-color .2s; }
+.rk-table-wrap tbody tr:hover > td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+@media (max-width: 63.99rem) { .rk-list { border: 1px solid var(--rule-soft); border-radius: .5rem; background: var(--canvas); padding: 0 1rem; } }

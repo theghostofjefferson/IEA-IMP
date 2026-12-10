@@ -15,7 +15,7 @@ import { EmptyState } from "@/components/rankings/EmptyState";
 import { RedFlagList } from "@/components/red-flags/RedFlagList";
 import { RedFlagLegalNotice } from "@/components/red-flags/RedFlagLegalNotice";
 import { useRankings } from "@/hooks/useRankings";
-import { meta } from "@/lib/data";
+import { meta, totalSchools } from "@/lib/data";
 import { SEO, applySeo } from "@/lib/seo";
 import { formatCountPlus, formatDate } from "@/lib/format";
 
@@ -41,26 +41,35 @@ export function RankingsPage() {
   return (
     <Container>
       <div className={view === "redflags" ? "animate-route-in red-flag-collection-page" : "animate-route-in"}>
-        <header className={view === "redflags" ? "red-flag-index-header" : "pt-12 md:pt-20"}>
+        <header className={view === "redflags" ? "red-flag-index-header" : "rk-hero"}>
           <Reveal staggerMs={60}>
-            <h1 tabIndex={-1} className="type-title text-ink outline-none">
+            <p className="rk-eyebrow">{view === "redflags" ? "Under review" : `Edition ${meta.edition}`}</p>
+            <h1 tabIndex={-1} className="rk-title">
               {view === "redflags" ? "Institutions under review" : "Rankings"}
             </h1>
 
-            <dl className="type-caption mt-6 flex flex-wrap gap-x-8 gap-y-1 text-ink-faint">
-              <div className="flex gap-2">
+            <dl className="rk-tiles">
+              <div className="rk-tile">
                 <dt>Published</dt>
-                <dd className="text-ink-muted">
+                <dd>
                   <time dateTime={meta.publicationDate}>{formatDate(meta.publicationDate)}</time>
                 </dd>
               </div>
-              <div className="flex gap-2">
-                <dt>Total student outreach</dt>
-                <dd className="text-ink-muted">{formatCountPlus(meta.totalResponses)}</dd>
+              <div className="rk-tile">
+                <dt>Schools rated</dt>
+                <dd>{totalSchools}</dd>
               </div>
-              <div className="flex gap-2">
+              <div className="rk-tile">
+                <dt>Total student outreach</dt>
+                <dd>{formatCountPlus(meta.totalResponses)}</dd>
+              </div>
+              <div className="rk-tile">
                 <dt>Source</dt>
-                <dd className="text-ink-muted">{view === "redflags" ? "Student submissions and public-source feedback" : meta.source}</dd>
+                <dd>
+                  <small style={{ marginTop: 0, fontSize: "0.8rem" }}>
+                    {view === "redflags" ? "Student submissions and public-source feedback" : meta.source}
+                  </small>
+                </dd>
               </div>
             </dl>
           </Reveal>
@@ -75,8 +84,13 @@ export function RankingsPage() {
               {SCHOOL_NAMES_NOTE}
             </Notice>
           ) : null}
-          <Notice tone="info" label="What this ranking is, and is not">
-            <p>
+          <details className="rk-about">
+            <summary>
+              <b>About this ranking</b>
+              <span>What it is, and what it is not</span>
+            </summary>
+            <div>
+              <p>
               This is not a guide to which school is academically best, and it does not weigh test scores or
               reputation the way a general league table does. The Institute exists to show what students say these
               schools are really like, including practices institutions would rather not advertise. The ranking is
@@ -87,7 +101,8 @@ export function RankingsPage() {
               </Link>
               .
             </p>
-          </Notice>
+            </div>
+          </details>
         </Reveal>
 
         {view === "redflags" ? (
@@ -136,7 +151,7 @@ export function RankingsPage() {
             <>
               {/* Desktop: the real table. Shown only on large screens so the
                   eight columns never force a horizontal scroll on a tablet. */}
-              <div className="hidden lg:block">
+              <div className="rk-table-wrap hidden lg:block">
                 <RankingsTable
                   rows={rows}
                   columns={columns}
@@ -148,7 +163,7 @@ export function RankingsPage() {
 
               {/* Stacked list below `lg`: a 9-column table on a narrow screen
                   is unusable, so the metrics move into a compact grid. */}
-              <ul className="lg:hidden">
+              <ul className="rk-list lg:hidden">
                 {rows.map((school) => (
                   <SchoolListRow key={school.id} school={school} />
                 ))}
