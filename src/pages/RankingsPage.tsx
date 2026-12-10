@@ -55,7 +55,7 @@ export function RankingsPage() {
                 </dd>
               </div>
               <div className="flex gap-2">
-                <dt>Responses</dt>
+                <dt>Total student outreach</dt>
                 <dd className="text-ink-muted">{formatCountPlus(meta.totalResponses)}</dd>
               </div>
               <div className="flex gap-2">

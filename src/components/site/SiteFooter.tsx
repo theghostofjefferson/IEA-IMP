@@ -51,7 +51,7 @@ export function SiteFooter() {
             <FooterHeading>Data</FooterHeading>
             <dl className="mt-5 divide-y divide-ink-inverse/10 border-y border-ink-inverse/10">
               <Datum term="Schools" value={formatCount(totalSchools)} />
-              <Datum term="Responses" value={formatCountPlus(meta.totalResponses)} />
+              <Datum term="Total student outreach" value={formatCountPlus(meta.totalResponses)} />
               <Datum term="Published" value={formatDate(meta.publicationDate)} />
             </dl>
           </div>
