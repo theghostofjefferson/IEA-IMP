@@ -121,6 +121,7 @@ const STATIC_ROUTES = [
   { path: "/notices", priority: "0.6", changefreq: "monthly" },
   { path: "/research/school-timetables", priority: "0.6", changefreq: "monthly" },
   { path: "/in-progress", priority: "0.5", changefreq: "weekly" },
+  { path: "/student-concern", priority: "0.5", changefreq: "monthly" },
   { path: "/report-a-concern", priority: "0.5", changefreq: "monthly" },
   // Team profile pages. Keep in step with PROFILE_IDS in src/data/profiles.ts.
   ...[

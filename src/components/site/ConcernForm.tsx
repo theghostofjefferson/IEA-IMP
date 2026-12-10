@@ -1,9 +1,9 @@
 import { Link } from "react-router";
 
-const HREF = "/report-a-concern";
+const HREF = "/student-concern";
 
 /**
- * Link to the on-site concern report page (`/report-a-concern`), which carries
+ * Link to the on-site concern report page (`/student-concern`), which carries
  * the form. Pages show a single button rather than the embedded form.
  */
 export function ConcernForm({ onDark = false }: { onDark?: boolean }) {

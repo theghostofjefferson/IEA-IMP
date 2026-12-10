@@ -91,6 +91,10 @@ export const SEO = {
     "Work in Progress",
     "What the Institute for Educational Accountability is working on now, where each effort stands, and recent updates.",
   ),
+  studentConcern: build(
+    "Student Concern Report",
+    "A form for students to tell the Institute for Educational Accountability about a concern at their school.",
+  ),
   notices: build(
     "Notices & Publications",
     "Statements issued by the Institute for Educational Accountability, with its annual report and methodology.",
