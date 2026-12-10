@@ -1252,7 +1252,7 @@ html.intro-active {
   isolation: isolate;
   background-image:
     linear-gradient(180deg, rgb(244 236 216 / 0.82), rgb(244 236 216 / 0.88)),
-    url("/images/orwell.png");
+    url("/images/under-review.jpg");
   background-position: center top, center top;
   background-size: cover, cover;
   background-repeat: no-repeat, no-repeat;
@@ -1306,7 +1306,7 @@ html.intro-active {
   background-color: var(--claret);
   background-image:
     linear-gradient(180deg, rgb(107 31 42 / 0.62), rgb(19 10 15 / 0.7)),
-    url("/images/orwell.png");
+    url("/images/under-review.jpg");
 }
 
 .red-flag-collection-page > div[aria-hidden="true"] {
@@ -1358,7 +1358,7 @@ html.intro-active {
   .red-flag-collection-page {
     background-image:
       linear-gradient(180deg, rgb(107 31 42 / 0.62), rgb(19 10 15 / 0.7)),
-      url("/images/orwell.png");
+      url("/images/under-review.jpg");
   }
 }
 
@@ -1376,7 +1376,7 @@ html.intro-active {
   background-color: var(--claret);
   background-image:
     linear-gradient(180deg, rgb(107 31 42 / 0.62), rgb(19 10 15 / 0.7)),
-    url("/images/orwell.png");
+    url("/images/under-review.jpg");
   background-position: center top, center 7rem;
   background-size: cover, cover;
   background-repeat: no-repeat, no-repeat;
@@ -1388,7 +1388,7 @@ html.intro-active {
   .red-flag-collection-page::before {
     background-image:
       linear-gradient(180deg, rgb(107 31 42 / 0.54), rgb(19 10 15 / 0.66)),
-      url("/images/orwell.png");
+      url("/images/under-review.jpg");
     background-position: center top, center 9rem;
     background-size: cover, auto 100vh;
     background-attachment: scroll, fixed;
