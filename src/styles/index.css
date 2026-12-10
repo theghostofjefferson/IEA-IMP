@@ -1267,37 +1267,13 @@ html.intro-active {
 }
 
 
-/* Publication details for the red-flag index sit in a full-bleed navy band. */
-.red-flag-index-header {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin-inline: calc(50% - 50vw);
-  padding: 2.75rem max(1rem, calc(50vw - 600px + 1.5rem)) 2.25rem;
-  border-block: 1px solid rgb(201 164 92 / 0.32);
-  background:
-    radial-gradient(ellipse at 88% -20%, rgb(201 164 92 / 0.12), transparent 52%),
-    linear-gradient(
-      112deg,
-      color-mix(in srgb, var(--ink) 78%, var(--ink)) 0%,
-      var(--ink) 58%,
-      color-mix(in srgb, var(--ink) 82%, var(--ink)) 100%
-    );
-}
-
-.red-flag-index-header .text-ink {
-  color: var(--ink-inverse);
-}
-
-.red-flag-index-header .text-ink-muted,
-.red-flag-index-header .text-ink-faint {
-  color: rgb(244 236 216 / 0.76);
-}
+/* Red-flag index header: no band, just the eyebrow and title on the page wash. */
+.red-flag-index-header { padding: 2.5rem 0 1rem; }
+.red-flag-index-header .rk-title { color: var(--ink-inverse); margin-top: .75rem; }
+.red-flag-index-header .rk-eyebrow { color: rgb(201 164 92); }
 
 @media (max-width: 48rem) {
-  .red-flag-index-header {
-    padding-block: 2.25rem 1.75rem;
-  }
+  .red-flag-index-header { padding-block: 1.75rem .75rem; }
 }
 
 
@@ -2053,7 +2029,6 @@ body {
 html[data-theme="dark"] .rk-pod { background-image: linear-gradient(180deg, rgb(244 236 216 / .05), transparent 55%); }
 
 /* Dark theme: the navy bands use --ink, which is ivory there. Keep them deep navy. */
-html[data-theme="dark"] .red-flag-index-header { background: linear-gradient(112deg, #0b101b, var(--panel)); }
 html[data-theme="dark"] .red-flag-collection-page::before { background-color: var(--panel); }
 
 
