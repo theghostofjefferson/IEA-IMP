@@ -7,7 +7,6 @@ import { hidesSchoolNames, SCHOOL_NAMES_NOTE } from "@/config/restrictions";
 import { Reveal } from "@/components/site/Reveal";
 import { Rule } from "@/components/site/Rule";
 import { BandBar } from "@/components/rankings/BandBar";
-import { Podium } from "@/components/rankings/Podium";
 import { RankingsTable } from "@/components/rankings/RankingsTable";
 import { RankingsToolbar } from "@/components/rankings/RankingsToolbar";
 import { SchoolListRow } from "@/components/rankings/SchoolListRow";
@@ -33,14 +32,10 @@ export function RankingsPage() {
 
   const { rows, filters, sort, columns, view, setSort, setView, toggleColumn, reset, shown, total, isFiltered } = state;
 
-  // "Top three" is only honest while nothing narrows the list. (`isFiltered` also
-  // trips on a changed sort or column set, which do not change who is top.)
-  const narrowed = filters.q !== "" || filters.type !== "all" || filters.band !== "all";
-
   return (
     <Container>
       <div className={view === "redflags" ? "animate-route-in red-flag-collection-page" : "animate-route-in"}>
-        <header className={view === "redflags" ? "red-flag-index-header" : "rk-hero"}>
+        <header key={view} className={`rk-swap ${view === "redflags" ? "red-flag-index-header" : "rk-hero"}`}>
           <Reveal staggerMs={60}>
             <p className="rk-eyebrow">{view === "redflags" ? "Under review" : `Edition ${meta.edition}`}</p>
             <h1 tabIndex={-1} className="rk-title">
@@ -111,8 +106,6 @@ export function RankingsPage() {
 
         {view !== "redflags" ? (
           <>
-            {/* Hidden while a search or filter is active: "top three" would mislead. */}
-            {!narrowed ? <Podium /> : null}
             <BandBar band={filters.band} onBand={state.setBand} />
           </>
         ) : null}
@@ -139,6 +132,7 @@ export function RankingsPage() {
         <Rule />
 
         <Reveal delayMs={120}>
+          <div key={view} className="rk-swap rk-swap-late">
           {view === "redflags" ? (
             /* The curated red-flag list. No rank, no score, shuffled on load —
                see RedFlagList for why it is not a filtered table. */
@@ -175,6 +169,7 @@ export function RankingsPage() {
               </p>
             </>
           )}
+          </div>
         </Reveal>
       </div>
     </Container>
