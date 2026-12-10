@@ -2037,3 +2037,16 @@ body {
 .rk-table-wrap tbody tr { transition: background-color .2s; }
 .rk-table-wrap tbody tr:hover > td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
 @media (max-width: 63.99rem) { .rk-list { border: 1px solid var(--rule-soft); border-radius: .5rem; background: var(--canvas); padding: 0 1rem; } }
+
+/* ---- Rankings, second pass: podium cards, glass header row, calmer rows ---- */
+.rk-hero { position: relative; isolation: isolate; }
+.rk-hero::before { content: ""; position: absolute; z-index: -1; inset: -1rem -2rem auto auto; width: min(34rem, 80%); height: 16rem; background: radial-gradient(closest-side, rgb(201 164 92 / .22), transparent); pointer-events: none; }
+.rk-pod { border-radius: .75rem; background-image: linear-gradient(180deg, rgb(255 255 255 / .35), transparent 55%); box-shadow: 0 1px 0 rgb(19 26 44 / .04), 0 18px 36px -24px rgb(19 26 44 / .35); }
+.rk-pod:hover { box-shadow: 0 1px 0 rgb(19 26 44 / .04), 0 26px 44px -22px rgb(19 26 44 / .45); }
+.rk-pod-first { border-color: rgb(201 164 92 / .75); box-shadow: 0 0 0 1px rgb(201 164 92 / .35), 0 24px 48px -24px rgb(138 106 53 / .55); }
+.rk-table-wrap thead th { background-color: color-mix(in srgb, var(--canvas) 86%, transparent) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.rk-table-wrap thead th, .rk-table-wrap thead th button { font-size: .68rem; letter-spacing: .14em; }
+.rk-table-wrap tbody td { padding-top: 1rem; padding-bottom: 1rem; }
+.rk-table-wrap tbody tr { border-bottom-color: color-mix(in srgb, var(--rule-soft) 70%, transparent); }
+.rk-list > li { padding-block: .15rem; }
+html[data-theme="dark"] .rk-pod { background-image: linear-gradient(180deg, rgb(244 236 216 / .05), transparent 55%); }
