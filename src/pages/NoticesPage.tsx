@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Container } from "@/components/site/Container";
 import { DiscriminationNotice } from "@/components/notices/DiscriminationNotice";
 import { CollegeBoardNotice } from "@/components/notices/CollegeBoardNotice";
+import { ConcernForm } from "@/components/site/ConcernForm";
 import { TimetableNotice } from "@/components/notices/TimetableNotice";
 import { BoardNotice } from "@/components/notices/BoardNotice";
 import { RestrictionsNotice } from "@/components/notices/RestrictionsNotice";
@@ -262,15 +263,10 @@ export function NoticesPage() {
 
               <p className="type-body measure border-l-2 border-gold/70 pl-4">
                 Students seeking advice, assistance, or guidance concerning their rights may contact
-                us at{" "}
-                <a
-                  href="mailto:help@ieainstitute.org"
-                  className="font-bold text-gold underline underline-offset-4"
-                >
-                  help@ieainstitute.org
-                </a>
-                .
+                us using the form below.
               </p>
+
+              <ConcernForm onDark />
 
               <blockquote className="type-heading measure border-t border-claret/50 pt-6 text-ink-inverse">
                 <strong>
