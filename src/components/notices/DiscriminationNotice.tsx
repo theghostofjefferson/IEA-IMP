@@ -117,7 +117,7 @@ export function DiscriminationNotice() {
             <Link to="/report-a-concern" className="font-bold text-gold underline underline-offset-4">
               our portal
             </Link>{" "}
-            or use the form below.
+            or use the button below.
           </p>
 
           <ConcernForm onDark />

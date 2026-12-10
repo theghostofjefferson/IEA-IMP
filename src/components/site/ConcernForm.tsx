@@ -1,20 +1,24 @@
-import { TallyEmbed } from "@/components/site/TallyEmbed";
-
-const SRC = "https://tally.so/embed/WJNKbj?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1";
+const HREF = "https://tally.so/r/WJNKbj";
 
 /**
- * The student concern report form, for places that used to point students at an
- * email address. On a dark panel it sits in an ivory inset, because the form
- * draws its own dark text on a transparent background and would otherwise be
- * unreadable (and would stay so if the dark theme is on).
+ * Link to the student concern report form. The form itself opens on Tally, so
+ * pages carry a single button rather than the embedded form.
  */
 export function ConcernForm({ onDark = false }: { onDark?: boolean }) {
   return (
-    <div
-      className={onDark ? "mt-6 rounded-sm p-4 sm:p-6" : "mt-6"}
-      style={onDark ? { backgroundColor: "#f4ecd8", colorScheme: "light" } : undefined}
-    >
-      <TallyEmbed src={SRC} title="IEA Student Concern Report" reservedHeight={420} />
+    <div className="mt-6">
+      <a
+        href={HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={
+          onDark
+            ? "inline-flex items-center gap-2 rounded-full border border-gold/60 bg-[#f4ecd8] px-6 py-3 font-sans text-sm font-bold uppercase tracking-[0.14em] text-[#131a2c] transition-opacity hover:opacity-90"
+            : "inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-sans text-sm font-bold uppercase tracking-[0.14em] text-ink-inverse transition-opacity hover:opacity-90"
+        }
+      >
+        Report a concern <span aria-hidden="true">→</span>
+      </a>
     </div>
   );
 }

@@ -205,7 +205,7 @@ export function TimetableResearchPage() {
             <div className="flex max-w-[44rem] flex-col gap-4">
               <p className="type-body text-ink">
                 We will publish what we establish, and how we established it, as each phase concludes. Students with
-                concerns about their own school may use the form below.
+                concerns about their own school may use the button below.
               </p>
               <ConcernForm />
               <p className="type-caption">

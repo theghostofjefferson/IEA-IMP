@@ -263,7 +263,7 @@ export function NoticesPage() {
 
               <p className="type-body measure border-l-2 border-gold/70 pl-4">
                 Students seeking advice, assistance, or guidance concerning their rights may contact
-                us using the form below.
+                us using the button below.
               </p>
 
               <ConcernForm onDark />
