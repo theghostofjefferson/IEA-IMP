@@ -60,8 +60,8 @@ function PodiumCard({ school, place }: { school: School; place: number }) {
         to={`/school/${school.id}`}
         aria-label={`${school.name}, rank ${school.rank}, overall ${school.overallScore.toFixed(1)}`}
         className={cn(
-          "group relative block overflow-hidden border border-rule-soft bg-surface transition-[border-color,background-color,transform] duration-300 ease-brand hover:-translate-y-0.5 hover:border-bronze hover:bg-bronze-wash",
-          first ? "px-6 pb-8 pt-8 md:pb-12 md:pt-10" : "px-6 pb-6 pt-7",
+          "rk-pod group relative block overflow-hidden border border-rule-soft bg-surface transition-[border-color,background-color,transform] duration-300 ease-brand hover:-translate-y-0.5 hover:border-bronze hover:bg-bronze-wash",
+          first ? "rk-pod-first px-6 pb-8 pt-8 md:pb-12 md:pt-10" : "px-6 pb-6 pt-7",
         )}
       >
         <span aria-hidden="true" className={cn("absolute inset-x-0 top-0 h-[3px]", ACCENT[place])} />
