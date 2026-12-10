@@ -13,7 +13,6 @@ import { RankingsToolbar } from "@/components/rankings/RankingsToolbar";
 import { SchoolListRow } from "@/components/rankings/SchoolListRow";
 import { EmptyState } from "@/components/rankings/EmptyState";
 import { RedFlagList } from "@/components/red-flags/RedFlagList";
-import { RedFlagLegalNotice } from "@/components/red-flags/RedFlagLegalNotice";
 import { useRankings } from "@/hooks/useRankings";
 import { meta, totalSchools } from "@/lib/data";
 import { SEO, applySeo } from "@/lib/seo";
@@ -48,30 +47,32 @@ export function RankingsPage() {
               {view === "redflags" ? "Institutions under review" : "Rankings"}
             </h1>
 
-            <dl className="rk-tiles">
-              <div className="rk-tile">
-                <dt>Published</dt>
-                <dd>
-                  <time dateTime={meta.publicationDate}>{formatDate(meta.publicationDate)}</time>
-                </dd>
-              </div>
-              <div className="rk-tile">
-                <dt>Schools rated</dt>
-                <dd>{totalSchools}</dd>
-              </div>
-              <div className="rk-tile">
-                <dt>Total student outreach</dt>
-                <dd>{formatCountPlus(meta.totalResponses)}</dd>
-              </div>
-              <div className="rk-tile">
-                <dt>Source</dt>
-                <dd>
-                  <small style={{ marginTop: 0, fontSize: "0.8rem" }}>
-                    {view === "redflags" ? "Student submissions and public-source feedback" : meta.source}
-                  </small>
-                </dd>
-              </div>
-            </dl>
+            {view !== "redflags" ? (
+              <dl className="rk-tiles">
+                <div className="rk-tile">
+                  <dt>Published</dt>
+                  <dd>
+                    <time dateTime={meta.publicationDate}>{formatDate(meta.publicationDate)}</time>
+                  </dd>
+                </div>
+                <div className="rk-tile">
+                  <dt>Schools rated</dt>
+                  <dd>{totalSchools}</dd>
+                </div>
+                <div className="rk-tile">
+                  <dt>Total student outreach</dt>
+                  <dd>{formatCountPlus(meta.totalResponses)}</dd>
+                </div>
+                <div className="rk-tile">
+                  <dt>Source</dt>
+                  <dd>
+                    <small style={{ marginTop: 0, fontSize: "0.8rem" }}>
+                      {meta.source}
+                    </small>
+                  </dd>
+                </div>
+              </dl>
+            ) : null}
           </Reveal>
         </header>
 
@@ -84,32 +85,29 @@ export function RankingsPage() {
               {SCHOOL_NAMES_NOTE}
             </Notice>
           ) : null}
-          <details className="rk-about">
-            <summary>
-              <b>About this ranking</b>
-              <span>What it is, and what it is not</span>
-            </summary>
-            <div>
-              <p>
-              This is not a guide to which school is academically best, and it does not weigh test scores or
-              reputation the way a general league table does. The Institute exists to show what students say these
-              schools are really like, including practices institutions would rather not advertise. The ranking is
-              one part of our method, and a way of reaching students and gathering the responses behind our wider
-              research.{" "}
-              <Link to="/methodology" className="text-bronze-ink underline decoration-1 underline-offset-4 hover:decoration-2">
-                How we work
-              </Link>
-              .
-            </p>
-            </div>
-          </details>
+          {view !== "redflags" ? (
+            <details className="rk-about">
+              <summary>
+                <b>About this ranking</b>
+                <span>What it is, and what it is not</span>
+              </summary>
+              <div>
+                <p>
+                This is not a guide to which school is academically best, and it does not weigh test scores or
+                reputation the way a general league table does. The Institute exists to show what students say these
+                schools are really like, including practices institutions would rather not advertise. The ranking is
+                one part of our method, and a way of reaching students and gathering the responses behind our wider
+                research.{" "}
+                <Link to="/methodology" className="text-bronze-ink underline decoration-1 underline-offset-4 hover:decoration-2">
+                  How we work
+                </Link>
+                .
+              </p>
+              </div>
+            </details>
+          ) : null}
         </Reveal>
 
-        {view === "redflags" ? (
-          <Reveal className="pt-4" delayMs={30}>
-            <RedFlagLegalNotice />
-          </Reveal>
-        ) : null}
 
         {view !== "redflags" ? (
           <>

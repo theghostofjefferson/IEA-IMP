@@ -1266,7 +1266,7 @@ html.intro-active {
 }
 
 
-/* Publication details for the red-flag index sit in a full-bleed claret band. */
+/* Publication details for the red-flag index sit in a full-bleed navy band. */
 .red-flag-index-header {
   position: relative;
   isolation: isolate;
@@ -1278,9 +1278,9 @@ html.intro-active {
     radial-gradient(ellipse at 88% -20%, rgb(201 164 92 / 0.12), transparent 52%),
     linear-gradient(
       112deg,
-      color-mix(in srgb, var(--claret) 78%, var(--ink)) 0%,
-      var(--claret) 58%,
-      color-mix(in srgb, var(--claret) 82%, var(--ink)) 100%
+      color-mix(in srgb, var(--ink) 78%, var(--ink)) 0%,
+      var(--ink) 58%,
+      color-mix(in srgb, var(--ink) 82%, var(--ink)) 100%
     );
 }
 
@@ -1300,12 +1300,12 @@ html.intro-active {
 }
 
 
-/* Carry the claret treatment across the full red-flag index. The image remains
-   visible beneath a red wash, with translucent ink cards above it. */
+/* Carry the navy treatment across the full red-flag index. The image remains
+   visible beneath a navy wash, with translucent ink cards above it. */
 .red-flag-collection-page {
-  background-color: var(--claret);
+  background-color: var(--ink);
   background-image:
-    linear-gradient(180deg, rgb(107 31 42 / 0.62), rgb(19 10 15 / 0.7)),
+    linear-gradient(180deg, rgb(19 26 44 / 0.62), rgb(11 16 28 / 0.7)),
     url("/images/under-review.jpg");
 }
 
@@ -1315,7 +1315,7 @@ html.intro-active {
 
 .red-flag-view-toolbar [data-slot="toggle-group"] {
   border: 1px solid rgb(201 164 92 / 0.42);
-  background-color: rgb(19 10 15 / 0.38);
+  background-color: rgb(11 16 28 / 0.38);
 }
 
 .red-flag-view-toolbar [data-slot="toggle-group-item"] {
@@ -1325,24 +1325,24 @@ html.intro-active {
 }
 
 .red-flag-view-toolbar [data-slot="toggle-group-item"]:hover {
-  background-color: rgb(107 31 42 / 0.72);
+  background-color: rgb(19 26 44 / 0.72);
 }
 
 .red-flag-view-toolbar [data-slot="toggle-group-item"][data-state="on"] {
   color: var(--ink-inverse);
-  background-color: var(--claret);
+  background-color: var(--ink);
   box-shadow: inset 0 0 0 1px rgb(201 164 92 / 0.42);
 }
 
 .red-flag-collection-page .red-flag-card {
   border-color: rgb(201 164 92 / 0.42);
   color: var(--ink-inverse);
-  background-color: rgb(19 10 15 / 0.32);
+  background-color: rgb(11 16 28 / 0.32);
 }
 
 .red-flag-collection-page .red-flag-card:hover {
   border-color: rgb(201 164 92 / 0.72);
-  background-color: rgb(107 31 42 / 0.46);
+  background-color: rgb(19 26 44 / 0.46);
 }
 
 .red-flag-collection-page .red-flag-card .text-ink {
@@ -1357,13 +1357,13 @@ html.intro-active {
 @media (max-width: 48rem) {
   .red-flag-collection-page {
     background-image:
-      linear-gradient(180deg, rgb(107 31 42 / 0.62), rgb(19 10 15 / 0.7)),
+      linear-gradient(180deg, rgb(19 26 44 / 0.62), rgb(11 16 28 / 0.7)),
       url("/images/under-review.jpg");
   }
 }
 
 
-/* Extend the red-flag image and claret wash through the viewport gutters. */
+/* Extend the red-flag image and navy wash through the viewport gutters. */
 .red-flag-collection-page {
   background: transparent;
 }
@@ -1373,9 +1373,9 @@ html.intro-active {
   position: absolute;
   inset: 0 calc(50% - 50vw);
   z-index: -1;
-  background-color: var(--claret);
+  background-color: var(--ink);
   background-image:
-    linear-gradient(180deg, rgb(107 31 42 / 0.62), rgb(19 10 15 / 0.7)),
+    linear-gradient(180deg, rgb(19 26 44 / 0.62), rgb(11 16 28 / 0.7)),
     url("/images/under-review.jpg");
   background-position: center top, center 7rem;
   background-size: cover, cover;
@@ -1387,7 +1387,7 @@ html.intro-active {
 @media (max-width: 48rem) {
   .red-flag-collection-page::before {
     background-image:
-      linear-gradient(180deg, rgb(107 31 42 / 0.54), rgb(19 10 15 / 0.66)),
+      linear-gradient(180deg, rgb(19 26 44 / 0.54), rgb(11 16 28 / 0.66)),
       url("/images/under-review.jpg");
     background-position: center top, center 9rem;
     background-size: cover, auto 100vh;
@@ -1395,7 +1395,7 @@ html.intro-active {
   }
 
   .red-flag-collection-page .red-flag-card {
-    background-color: rgb(19 10 15 / 0.42);
+    background-color: rgb(11 16 28 / 0.42);
   }
 }
 
@@ -2050,3 +2050,7 @@ body {
 .rk-table-wrap tbody tr { border-bottom-color: color-mix(in srgb, var(--rule-soft) 70%, transparent); }
 .rk-list > li { padding-block: .15rem; }
 html[data-theme="dark"] .rk-pod { background-image: linear-gradient(180deg, rgb(244 236 216 / .05), transparent 55%); }
+
+/* Dark theme: the navy bands use --ink, which is ivory there. Keep them deep navy. */
+html[data-theme="dark"] .red-flag-index-header { background: linear-gradient(112deg, #0b101b, var(--panel)); }
+html[data-theme="dark"] .red-flag-collection-page::before { background-color: var(--panel); }
