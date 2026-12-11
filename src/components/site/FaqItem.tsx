@@ -10,11 +10,10 @@ import { cn } from "@/lib/utils";
  * until it is opened. `aria-expanded` on the button and `aria-hidden` on the
  * answer keep the state announced; the chevron is decorative.
  *
- * Items start closed, so a page never opens with a wall of caveats. This is why
- * the dimensions on `/methodology` are a FAQ rather than an always-open list.
+ * Items start closed unless a page marks one as its default opening answer.
  */
-export function FaqItem({ question, answer }: { question: string; answer: ReactNode }) {
-  const [open, setOpen] = useState(false);
+export function FaqItem({ question, answer, defaultOpen = false }: { question: string; answer: ReactNode; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
     <div className="border-b border-rule-soft last:border-b-0">
@@ -27,12 +26,9 @@ export function FaqItem({ question, answer }: { question: string; answer: ReactN
         <span className="type-heading flex-1 text-ink">{question}</span>
         <span
           aria-hidden="true"
-          className={cn(
-            "type-caption shrink-0 text-ink-faint transition-transform duration-200",
-            open && "rotate-180",
-          )}
+          className="inline-flex size-7 shrink-0 items-center justify-center font-sans text-2xl leading-none text-bronze-ink"
         >
-          ▾
+          {open ? "−" : "+"}
         </span>
       </button>
 

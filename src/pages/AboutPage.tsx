@@ -4,11 +4,9 @@ import { Link, useLocation } from "react-router";
 import { Container } from "@/components/site/Container";
 import { Reveal } from "@/components/site/Reveal";
 import { Rule, AccentRule } from "@/components/site/Rule";
-import { StatBlock, StatRow } from "@/components/data-display/StatBlock";
-import { SectionHeader } from "@/components/data-display/SectionHeader";
 import { Button } from "@/components/ui/button";
 import { TeamCard } from "@/components/site/TeamCard";
-import { ALL_NAMES_NOTE, hidesAllNames, hidesLeadership, LEADERSHIP_NOTE, PHOTO_NOTE, RESTRICTIONS, shownName } from "@/config/restrictions";
+import { hidesAllNames, hidesLeadership, isHiddenName, RESTRICTIONS, shownName } from "@/config/restrictions";
 import { MissionBand } from "@/components/home/MissionBand";
 import { ResearchRecord } from "@/components/home/ResearchRecord";
 import { InstitutionalStructure } from "@/components/home/InstitutionalStructure";
@@ -21,10 +19,37 @@ import { FaqItem } from "@/components/site/FaqItem";
 import { MessageModal } from "@/components/site/MessageModal";
 import { founderMessage, presidentMessage, redactBlocks } from "@/data/messages";
 import { contributors } from "@/data/contributors";
+import type { Contributor } from "@/lib/types";
 import { profilePathByName } from "@/data/profiles";
 import { SEO, applySeo } from "@/lib/seo";
-import { bandCounts, meanResponses, meta, totalSchools } from "@/lib/data";
+import { meta, totalSchools } from "@/lib/data";
 import { formatDate } from "@/lib/format";
+
+const FORMER_MEMBER_IDS = new Set([
+  "prajjwal-dhakal",
+  "aishani-rai",
+  "nischal-ghimire",
+  "kaustuv-rimal",
+  "aaditya-jha",
+  "aadarsha-pandey",
+  "piyush-joshi",
+  "pratyush-neupane",
+  "sambriddhi-bhattarai",
+  "kashyap-shrestha",
+]);
+
+const TEAM_TIERS = [
+  { label: "Leadership", ids: ["aarohan-baral", "s-lamichhane", "tikaram-sharma", "d-rijal", "prajjwal-dhakal"] },
+  { label: "Editorial and research leads", ids: ["aishani-rai", "ashmit-pandey", "abhinash-poudel", "krinjal-timalsina"] },
+  { label: "Research executives", ids: ["nischal-ghimire", "kaustuv-rimal", "aaditya-jha"] },
+  { label: "Research analysts", ids: ["aadarsha-pandey", "piyush-joshi", "pratyush-neupane", "sambriddhi-bhattarai", "paul-thapa", "kashyap-shrestha"] },
+  { label: "Other analysts", ids: ["sadbhab-timalsina"] },
+] as const;
+
+const ROSTER_MEMBERS: Contributor[] = [
+  ...contributors,
+  { id: "sadbhab-timalsina", name: "Sadbhab Timilsina", role: "Data Analyst" },
+];
 
 /**
  * The institute, the numbers, the people.
@@ -60,98 +85,71 @@ export function AboutPage() {
   return (
     <Container>
       <div className="animate-route-in">
-        <header className="relative isolate pt-12 md:pt-20">
-          <div aria-hidden="true" className="ab-aurora" />
+        <header className="pt-12 md:pt-20">
           <Reveal staggerMs={60}>
-            <div className="flex items-center gap-3">
-              <AccentRule />
-              <span className="type-label text-bronze-ink">The institute</span>
+            <div className="about-hero">
+              <div className="about-hero-copy">
+                <div className="flex items-center gap-3">
+                  <AccentRule />
+                  <span className="type-label text-bronze-ink">About the Institute</span>
+                </div>
+                <h1 tabIndex={-1} className="type-display mt-5 max-w-[13ch] text-ink outline-none">
+                  An independent examination of Nepali schools.
+                </h1>
+                <p className="type-body-lg mt-7 max-w-[62ch] text-ink">
+                  The Institute for Educational Accountability (IEA) advances transparency and
+                  accountability in education through field research, school investigations,
+                  online research, student surveys, and evidence-based analysis.
+                </p>
+                <p className="type-body mt-4 max-w-[62ch] text-ink-muted">
+                  We seek to highlight institutional shortcomings, not manufacture accusations.
+                  Our conclusions remain proportionate to what the evidence establishes; where
+                  necessary, we pursue appropriate institutional and legal avenues for change.
+                </p>
+                <blockquote className="mt-7 max-w-[62ch] border-l-2 border-bronze pl-5 text-ink">
+                  <p className="type-body-lg">
+                    Guided by the principle that power must be accompanied by accountability, we
+                    hold our own work to the standards of fairness, evidence, and transparency we
+                    expect of institutions.
+                  </p>
+                </blockquote>
+              </div>
+
+              <aside className="about-hero-record" aria-label="Research at a glance">
+                <p className="type-label text-bronze-ink">Research at a glance</p>
+                <dl className="about-hero-stats">
+                  <div>
+                    <dt>Institutions rated</dt>
+                    <dd><CountUp to={totalSchools} /></dd>
+                  </div>
+                  <div>
+                    <dt>Student outreach</dt>
+                    <dd><CountUp to={meta.totalResponses} suffix="+" /></dd>
+                  </div>
+                  <div>
+                    <dt>Scored dimensions</dt>
+                    <dd><CountUp to={Object.values(meta.weights).filter((weight) => weight > 0).length} /></dd>
+                  </div>
+                </dl>
+                <p className="type-caption mt-4 text-ink-muted">
+                  Ranking published {formatDate(meta.publicationDate)}.
+                </p>
+                <p className="about-marginalia mt-6">
+                  Survey respondents provide their identities to IEA. Those identities and
+                  individual responses are not disclosed publicly.
+                </p>
+              </aside>
             </div>
-
-            <h1
-              tabIndex={-1}
-              className="type-title measure-tight mt-5 text-ink outline-none"
-            >
-              About Us
-            </h1>
-
-            <div className="mt-8 flex flex-col gap-6">
-              <p className="type-body-lg measure text-ink-muted">
-                The{" "}
-                <strong className="font-bold text-ink">
-                  Institute for Educational Accountability (IEA)
-                </strong>{" "}
-                advances transparency and accountability in education through
-                field research, school investigations, online research, student
-                surveys, and evidence-based analysis.
-              </p>
-              <p className="type-body-lg measure text-ink-muted">
-                We seek to highlight institutional shortcomings, not manufacture
-                accusations. Our claims are grounded in evidence, and our
-                conclusions remain proportionate to what that evidence
-                establishes.
-              </p>
-              <p className="type-body-lg measure text-ink-muted">
-                Where necessary, we pursue appropriate institutional and legal
-                avenues to seek meaningful change.
-              </p>
-            </div>
-
-            {/* The principle, set as a pull quote: same type size, but ruled
-                and tinted so it reads as the sentence the page stands on. */}
-            <blockquote className="mt-10 max-w-[46rem] border-l-[3px] border-bronze bg-bronze-soft/30 py-6 pr-6 pl-6 md:pl-8">
-              <p className="type-body-lg text-ink">
-                Guided by the principle that power must be accompanied by
-                accountability, we strive to ensure that educational institutions
-                remain answerable to the students they serve, while holding our
-                own work to the same standards of fairness, evidence, and
-                transparency.
-              </p>
-            </blockquote>
           </Reveal>
         </header>
-
-        <Rule tone="rule" className="mt-10" />
-
-        {/* --- the project in numbers ------------------------------------- */}
-        <Reveal className="py-12 md:py-16" delayMs={60}>
-          <StatRow>
-            <StatBlock
-              value={<CountUp to={totalSchools} />}
-              label="schools rated"
-              sublabel={`${formatDate(meta.publicationDate)}`}
-            />
-            <StatBlock
-              value={<CountUp to={meta.totalResponses} suffix="+" />}
-              label="total student outreach"
-              sublabel={`mean ${meanResponses} per school`}
-            />
-            <StatBlock
-              value={<CountUp to={bandCounts.strong} />}
-              label="rated strong"
-              sublabel={`${bandCounts.fair} fair, ${bandCounts.weak} weak`}
-            />
-          </StatRow>
-
-          <Notice tone="info" label="Respondent confidentiality" className="mt-8 max-w-[46rem]">
-            Survey respondents provided their identities to IEA. Those identities are held
-            confidentially and are not disclosed publicly.
-          </Notice>
-        </Reveal>
 
         <Rule />
 
         {/* --- research timeline ------------------------------------------- */}
         <Reveal className="py-12 md:py-16" delayMs={120}>
-          <section className="relative isolate overflow-hidden rounded-2xl border-2 border-ink/20 bg-white px-6 py-8 shadow-sm md:px-10 md:py-10">
-            <div className="relative z-10">
-          <div className="flex items-center gap-3">
-            <AccentRule />
-            <span className="type-label text-bronze-ink">Research and development</span>
-          </div>
-          <h2 className="type-heading mt-4 text-ink">How the work has developed</h2>
-          <Timeline />
-            </div>
+          <section className="about-timeline">
+            <AboutSectionHeader label="Research and development" title="How the work has developed" />
+            <Timeline />
           </section>
         </Reveal>
 
@@ -167,29 +165,17 @@ export function AboutPage() {
         {/* --- people ------------------------------------------------------ */}
         <Reveal className="py-8 md:py-20" delayMs={180}>
           <div ref={teamRef}>
-          <div className="mb-4 text-center md:mb-6">
-            <h2 className="type-title text-ink mb-6 bg-clip-text text-transparent bg-gradient-to-r from-ink via-bronze to-ink">
-              The team
-            </h2>
-          </div>
-
-          <Notice tone="info" label="Changes to the team" className="mx-auto mt-2 max-w-[46rem]">
-            Several members have left the Institute and are marked as former members below. The
-            Office of the Founder has issued a notice on the reconstitution of its personnel.
-            {RESTRICTIONS.blurMemberPhotos ? ` ${PHOTO_NOTE}` : ""}{" "}
-            <Link to="/notices#personnel" className="font-semibold text-bronze-ink underline underline-offset-4 hover:decoration-2">
-              Read the notice &rarr;
-            </Link>
-          </Notice>
+          <AboutSectionHeader label="People and roles" title="The team" lede="Leadership and working groups, arranged by institutional tier." />
 
           <TierHeader label="Founders" className="!mt-8" />
           {hidesAllNames() || hidesLeadership() ? (
-            <Notice tone="info" label="Temporarily restricted" className="mx-auto mb-8 max-w-[46rem]">
-              {hidesAllNames() ? ALL_NAMES_NOTE : LEADERSHIP_NOTE}{" "}
-              <Link to="/notices#restrictions" className="font-semibold text-bronze-ink underline underline-offset-4 hover:decoration-2">
-                Read the notice &rarr;
-              </Link>
-            </Notice>
+            <p className="about-marginalia mb-6 mt-5 max-w-[40rem] type-caption text-ink-muted">
+              Member names are withheld under the current personnel notice. Roles and former-member
+              status remain visible{RESTRICTIONS.blurMemberPhotos ? ", and portraits are blurred." : "."}{" "}
+              <Link to="/notices#restrictions" className="text-bronze-ink underline underline-offset-4">Read the notice</Link>.
+              {" "}The Office of the Founder has also issued a notice on personnel changes{" "}
+              <Link to="/notices#personnel" className="text-bronze-ink underline underline-offset-4">here</Link>.
+            </p>
           ) : null}
           <section className="relative mb-6 md:mb-10">
             <div className="absolute inset-0 -z-10 bg-bronze-soft/40 rounded-2xl blur-3xl" />
@@ -226,106 +212,32 @@ export function AboutPage() {
             </div>
           </section>
 
-          <TierHeader label="Leadership" />
+          <MemberRoster />
 
-          {/* Leadership — Aarohan, S. Lamichhane, Tikaram, Prajjwal (Management Advisor) */}
-          <section className="mb-6 md:mb-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 items-start justify-items-center">
-              <TeamCard index={0} name="Aarohan Baral" to={profilePathByName("Aarohan Baral")} role="Founding Member & Lead Developer" photo={photoByName.get("Aarohan Baral")} />
-              <TeamCard index={1} name="S. Lamichhane" to={profilePathByName("S. Lamichhane")} role="Founding Member & Vice President" photo={photoByName.get("S. Lamichhane")} />
-              <TeamCard index={2} name="Tikaram Sharma" to={profilePathByName("Tikaram Sharma")} role="Co-Founder & Statistical Analyst" photo={photoByName.get("Tikaram Sharma")} />
-              <TeamCard index={3} name="D. Rijal" to={profilePathByName("D. Rijal")} role="Managing Executive" photo={photoByName.get("D. Rijal")} />
-              <TeamCard index={4} name="Prajjwal Dhakal" former to={profilePathByName("Prajjwal Dhakal")} role="Management Advisor" photo={photoByName.get("Prajjwal Dhakal")} />
-            </div>
-          </section>
-
-          <TierHeader label="Editorial and research leads" />
-
-          {/* Editorial and research leadership: editors, then the research leads. */}
-          <section className="mb-6 md:mb-10">
-            <div className="mx-auto flex max-w-3xl flex-col gap-10 md:gap-14">
-              <div className="grid grid-cols-2 items-start justify-items-center gap-4 sm:gap-8 md:gap-12">
-                <TeamCard index={4} name="Aishani Rai" former to={profilePathByName("Aishani Rai")} role="Editorial Lead" photo={photoByName.get("Aishani Rai")} />
-                <TeamCard index={5} name="Ashmit Pandey" to={profilePathByName("Ashmit Pandey")} role="Managing Editor and Associate Researcher" photo={photoByName.get("Ashmit Pandey")} />
-              </div>
-              <div className="grid grid-cols-2 items-start justify-items-center gap-4 sm:gap-8 md:gap-12">
-                <TeamCard index={6} name="Abinash Poudel" to={profilePathByName("Abinash Poudel")} role="Lead of Online Research" photo={photoByName.get("Abinash Poudel")} />
-                <TeamCard index={7} name="Krinjal Timalsina" to={profilePathByName("Krinjal Timalsina")} role="Lead Researcher" photo={photoByName.get("Krinjal Timalsina")} />
-              </div>
-            </div>
-          </section>
-
-          <TierHeader label="Research team" />
-
-          {/* Research Executives, with the Research Analysts set beneath them in a
-              bracketed panel so the reporting line reads at a glance. */}
-          <section className="mb-6 md:mb-10" aria-label="Research Executives and the Research Analysts working under them">
-            <div className="mx-auto grid max-w-3xl grid-cols-3 items-start justify-items-center gap-3 sm:gap-8 md:gap-10">
-              <TeamCard index={8} name="Nischal Ghimire" former to={profilePathByName("Nischal Ghimire")} role="Research Executive" photo={photoByName.get("Nischal Ghimire")} />
-              <TeamCard index={9} name="Kaustuv Rimal" former to={profilePathByName("Kaustuv Rimal")} role="Research Executive" emphasis />
-              <TeamCard index={10} name="Aaditya Jha" former to={profilePathByName("Aaditya Jha")} role="Research Executive" photo={photoByName.get("Aaditya Jha")} />
-            </div>
-
-            {/* Stem from the executives down into the analysts' panel. */}
-            <div aria-hidden="true" className="mx-auto mt-8 flex flex-col items-center">
-              <span className="size-1.5 rounded-full bg-bronze" />
-              <span className="h-10 w-px bg-gradient-to-b from-bronze/70 to-bronze/25 md:h-14" />
-            </div>
-
-            <div className="relative rounded-2xl border border-bronze/30 bg-bronze-wash/40 px-4 pb-10 pt-12 md:px-10">
-              <span className="type-label absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-bronze/40 bg-surface px-4 py-1.5 text-bronze-ink">
-                Research Analysts
-              </span>
-              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-6 md:gap-8 justify-items-center">
-                <TeamCard index={11} name="Aadarsha Pandey" former to={profilePathByName("Aadarsha Pandey")} role="Research Analyst" />
-                <TeamCard index={12} name="Piyush Joshi" former to={profilePathByName("Piyush Joshi")} role="Research Analyst" photo={photoByName.get("Piyush Joshi")} />
-                <TeamCard index={13} name="Pratyush Neupane" former to={profilePathByName("Pratyush Neupane")} role="Research Analyst" photo={photoByName.get("Pratyush Neupane")} />
-                <TeamCard index={14} name="Sambriddhi Bhattarai" former to={profilePathByName("Sambriddhi Bhattarai")} role="Research Analyst" photo={photoByName.get("Sambriddhi Bhattarai")} />
-                <TeamCard index={15} name="Paul Thapa" to={profilePathByName("Paul Thapa")} role="Research Analyst" />
-                <TeamCard index={16} name="Kashyap Shrestha" former to={profilePathByName("Kashyap Shrestha")} role="Research Analyst" photo={photoByName.get("Kashyap Shrestha")} />
-              </div>
-            </div>
-
-            {/* A second, matching panel for analysts outside the research team. */}
-            <div className="relative mt-12 rounded-2xl border border-bronze/30 bg-bronze-wash/40 px-4 pb-10 pt-12 md:px-10">
-              <span className="type-label absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-bronze/40 bg-surface px-4 py-1.5 text-bronze-ink">
-                Other Analysts
-              </span>
-              <div className="flex flex-wrap items-start justify-center gap-8 sm:gap-12">
-                <TeamCard index={17} name="Sadbhab Timilsina" role="Data Analyst" />
-              </div>
-            </div>
-          </section>
           </div>
         </Reveal>
-
-        {hidesAllNames() ? null : (
-          <Notice tone="info" label="A note on names" className="mt-6 max-w-[46rem]">
-            Some names on this page are shown in part rather than in full. This
-            is done to protect members who might otherwise be put at risk.
-          </Notice>
-        )}
-
-        <Notice tone="info" label="With thanks" className="mt-6 max-w-[46rem]">
-          We want to show our gratitude to all those who answered the surveys
-          honestly and made this possible. Their names and individual
-          responses, however, will not be published anywhere, to maintain their
-          anonymity.
-        </Notice>
 
         <Rule />
 
         {/* --- independence ------------------------------------------------- */}
         <Reveal className="py-12 md:py-16" delayMs={220}>
-          <div className="flex items-center gap-3">
-            <AccentRule />
-            <span className="type-label text-bronze-ink">Institutional independence</span>
-          </div>
-          <h2 className="type-heading mt-4 text-ink">Who we answer to</h2>
-          <p className="type-body-lg mt-6 max-w-[46rem] text-ink">
-            IEA does not accept donations or receive funding from foreign
-            organisations. Every member of the Institute was born in Nepal.
-          </p>
+          <section aria-labelledby="independence-heading">
+            <AboutSectionHeader id="independence-heading" label="Institutional independence" title="Who we answer to" />
+            <ul className="about-independence-list">
+              <li>
+                <span>Funding</span>
+                <p>The Institute accepts no donations.</p>
+              </li>
+              <li>
+                <span>Foreign organisations</span>
+                <p>The Institute receives no funding from foreign organisations.</p>
+              </li>
+              <li>
+                <span>Membership</span>
+                <p>Every member of the Institute was born in Nepal.</p>
+              </li>
+            </ul>
+          </section>
         </Reveal>
 
         <Rule />
@@ -334,13 +246,9 @@ export function AboutPage() {
             Follows "Who we answer to": independence says who we answer to, this
             says what we answer by. Kept quiet - context, not a headline. */}
         <section className="py-10 md:py-12">
-          <div className="flex items-center gap-3">
-            <AccentRule />
-            <span className="type-label text-bronze-ink">Intellectual foundations</span>
-          </div>
-          <h2 className="type-subheading mt-3 font-bold text-ink">The Madisonian tradition</h2>
-          <div className="mt-4 flex flex-col gap-3">
-            <p className="type-body measure text-ink-muted">
+          <AboutSectionHeader label="Intellectual foundations" title="The Madisonian tradition" />
+          <div className="about-madison-copy mt-6">
+            <p className="type-body-lg measure text-ink">
               The founder holds that the ideas of James Madison remain central to how
               freedom is understood and protected around the world: that power must be
               checked, that those who hold it must answer to the people it affects, and
@@ -358,8 +266,8 @@ export function AboutPage() {
             One place for everything the reader should know before relying on, or
             contacting, the Institute. */}
         <Reveal className="py-12 md:py-16" delayMs={240}>
-          <SectionHeader
-            eyebrow="Please note"
+          <AboutSectionHeader
+            label="Please note"
             title="Notices and our legal position"
             lede="How communications with the Institute are handled, and where we stand on legal action."
           />
@@ -419,14 +327,15 @@ export function AboutPage() {
         <Rule />
         <Reveal className="py-12 md:py-16" delayMs={340}>
           <section aria-label="Frequently asked questions">
-            <SectionHeader
-              eyebrow="Answers"
+            <AboutSectionHeader
+              label="Answers"
               title="Frequently asked questions"
               lede="More detail on the Institute, its research, and the people behind it."
             />
             <div className="mt-6 max-w-[52rem]">
               <FaqItem
                 question="What is the Institute for Educational Accountability?"
+                defaultOpen
                 answer={
                   <p className="type-body measure-snug text-ink-muted">
                     The Institute for Educational Accountability (IEA) conducts research on
@@ -523,6 +432,74 @@ export function AboutPage() {
         />
       </div>
     </Container>
+  );
+}
+
+function MemberRoster() {
+  return (
+    <div className="mt-8">
+      {TEAM_TIERS.map((tier) => {
+        const members = tier.ids
+          .map((id) => ROSTER_MEMBERS.find((member) => member.id === id))
+          .filter((member): member is Contributor => Boolean(member));
+        if (members.length === 0) return null;
+
+        return (
+          <section key={tier.label} className="roster-tier" aria-label={tier.label}>
+            <h3 className="type-label text-bronze-ink">{tier.label}</h3>
+            <ul className="roster-list">
+              {members.map((member) => {
+                const hidden = hidesAllNames() || isHiddenName(member.name);
+                const former = FORMER_MEMBER_IDS.has(member.id);
+                const hasProfile = contributors.some((contributor) => contributor.id === member.id);
+                const profilePath = hasProfile ? profilePathByName(member.name) : undefined;
+                return (
+                  <li key={member.id} className="roster-row">
+                    <span className="roster-person">
+                      {hidden ? (
+                        <span aria-label="Name withheld" className="roster-redaction" />
+                      ) : profilePath ? (
+                        <Link to={profilePath}>{member.name}</Link>
+                      ) : member.name}
+                    </span>
+                    <span className="roster-role">{member.role}</span>
+                    <span className={"roster-status " + (former ? "roster-status--former" : "")}>
+                      <i aria-hidden="true" />{former ? "Former" : "Serving"}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+      <p className="about-marginalia mt-7 max-w-[42rem] type-caption text-ink-muted">
+        We thank the students who took part in the surveys. Respondent identities and individual responses are not
+        published publicly.
+      </p>
+    </div>
+  );
+}
+
+function AboutSectionHeader({
+  id,
+  label,
+  title,
+  lede,
+}: {
+  id?: string;
+  label: string;
+  title: string;
+  lede?: string;
+}) {
+  return (
+    <div className="about-section-head">
+      <p className="about-section-label">{label}</p>
+      <div>
+        <h2 id={id} className="about-section-title">{title}</h2>
+        {lede ? <p className="about-section-lede">{lede}</p> : null}
+      </div>
+    </div>
   );
 }
 

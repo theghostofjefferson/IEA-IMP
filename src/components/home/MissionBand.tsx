@@ -9,13 +9,10 @@ export function MissionBand() {
           <h2 id="mission-heading" className="ih-eyebrow">The Institute</h2>
           <div>
             <p className="ih-statement">
-              An independent examination of Nepali schools, grounded in verified student testimony, field inquiry and
-              credible public sources &mdash; <em>undertaken to illuminate the institutions entrusted with educating the
-              next generation.</em>
+              A public research record, grounded in student testimony, field inquiry and credible public sources.
             </p>
             <p className="ih-sub">
-              We keep a research record, publish our methods, and separate what is verified from what is still being
-              examined.
+              We publish our methods and distinguish established evidence from material that remains under examination.
             </p>
           </div>
         </div>
