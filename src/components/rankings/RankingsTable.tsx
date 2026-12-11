@@ -196,7 +196,7 @@ function headerLabel(column: ColumnKey): string {
     case "infra":
       return "Infrastructure";
     case "cost":
-      return "Net Cost (lower is better)";
+      return "Net Cost rating (higher is better)";
     case "benefit":
       return "Net Benefit";
     case "score":
@@ -275,7 +275,7 @@ function cell(school: School, col: ColumnKey) {
     case "infra":
       return <ScoreCell value={school.categories.infrastructure} bar />;
     case "cost":
-      return <ScoreCell value={school.metrics.cost} invert bar />;
+      return <ScoreCell value={school.metrics.cost} costRating bar />;
     case "benefit":
       return <ScoreCell value={school.categories.benefit} bar />;
     case "score":

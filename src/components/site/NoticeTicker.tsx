@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import { Container } from "@/components/site/Container";
 import { NOTICE_TICKER } from "@/data/notices";
@@ -15,7 +15,12 @@ import { NOTICE_TICKER } from "@/data/notices";
  * arrows and segments still work.
  */
 export function NoticeTicker() {
-  const [index, setIndex] = useState(0);
+  const { pathname } = useLocation();
+  const [index, setIndex] = useState(() => {
+    if (pathname !== "/") return 0;
+    const statementIndex = NOTICE_TICKER.findIndex((notice) => notice.id === "statement");
+    return Math.max(0, statementIndex);
+  });
   const [paused, setPaused] = useState(false);
   const count = NOTICE_TICKER.length;
   const go = (i: number) => setIndex(((i % count) + count) % count);
@@ -29,7 +34,7 @@ export function NoticeTicker() {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="nt"
+      className={pathname === "/" ? "nt nt--home" : "nt"}
     >
       <Container>
         <div className="nt-bar">
@@ -59,7 +64,10 @@ export function NoticeTicker() {
                   </span>
                   <span aria-hidden="true" className="nt-dot" />
                   <span className="nt-title">{n.title}</span>
-                  <span aria-hidden="true" className="nt-arrow">&rarr;</span>
+                  <span className="nt-action">
+                    <span className="nt-read">Read notice</span>
+                    <span aria-hidden="true" className="nt-arrow">&rarr;</span>
+                  </span>
                 </Link>
               );
             })}

@@ -10,23 +10,21 @@ import { cn } from "@/lib/utils";
  * desktop — always paired with a bar. The number alone is not a comparison; the
  * bar is what makes a column scannable.
  *
- * `invert` marks the cost column. The value shown is the RAW cost rating, where
- * high means expensive, so it is coloured the other way round: low cost green,
- * high cost red. The ranking itself is unchanged; the overall score still counts
- * cost as `100 - cost`.
+ * `costRating` marks the Net Cost column. Its stored 0-100 rating is direct:
+ * lower is less favourable (red), higher is more favourable (green).
  */
 export function ScoreCell({
   value,
-  invert = false,
+  costRating = false,
   bar = false,
   className,
 }: {
   value: number;
-  invert?: boolean;
+  costRating?: boolean;
   bar?: boolean;
   className?: string;
 }) {
-  const colorBand = invert ? costBand(value) : band(value);
+  const colorBand = costRating ? costBand(value) : band(value);
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       <div className="flex items-baseline gap-1.5">
@@ -40,9 +38,9 @@ export function ScoreCell({
         >
           {value.toFixed(1)}
         </span>
-        {invert ? (
-          <span className="type-caption text-ink-faint" title="Lower cost is better">
-            ↓
+        {costRating ? (
+          <span className="type-caption text-ink-faint" title="Higher rating is more favourable">
+            ↑
           </span>
         ) : null}
       </div>

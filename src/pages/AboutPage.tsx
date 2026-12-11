@@ -349,8 +349,8 @@ export function AboutPage() {
                 answer={
                   <p className="type-body measure-snug text-ink-muted">
                     Overall scores combine School Environment (30%), Net Benefit (30%),
-                    Infrastructure (20%), and Net Cost (20%). Net Cost is inverted, so a lower
-                    cost burden contributes a higher score. The <Link to="/methodology" className="underline underline-offset-4">methodology page</Link> explains the scoring and ranking process.
+                    Infrastructure (20%), and Net Cost (20%). Net Cost uses a direct rating: lower
+                    values are less favourable and higher values are more favourable. The <Link to="/methodology" className="underline underline-offset-4">methodology page</Link> explains the scoring and ranking process.
                   </p>
                 }
               />

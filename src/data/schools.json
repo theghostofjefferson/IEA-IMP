@@ -33,7 +33,7 @@
       {
         "key": "cost",
         "label": "Net Cost",
-        "blurb": "Overall cost rating. Lower is better; a high number means an expensive school."
+        "blurb": "Net Cost rating. Lower values are less favourable; higher values are more favourable."
       },
       {
         "key": "benefit",
@@ -49,32 +49,60 @@
   },
   "schools": [
     {
-      "id": 16,
-      "name": "Ullens School",
-      "shortName": "Ullens",
-      "initials": "US",
-      "logoColor": "#7c2d12",
+      "id": 5,
+      "name": "St. Xavier's College Maitighar",
+      "shortName": "SXC M",
+      "initials": "SX",
+      "logoColor": "#b91c1c",
       "type": "Private",
       "gradeRange": "+2",
       "location": "Kathmandu Valley",
       "complaint": null,
       "metrics": {
-        "schoolEnvironment": 81.4,
-        "infrastructure": 83.4,
-        "cost": 9.0,
-        "netBenefit": 85.4
+        "schoolEnvironment": 80.2,
+        "infrastructure": 83.2,
+        "cost": 53.4,
+        "netBenefit": 87.2
       },
-      "responses": 6,
-      "overallScore": 84.9,
+      "responses": 0,
+      "overallScore": 77.6,
       "categories": {
-        "environment": 81.4,
-        "infrastructure": 83.4,
-        "cost": 91.0,
-        "benefit": 85.4,
+        "environment": 80.2,
+        "infrastructure": 83.2,
+        "cost": 53.4,
+        "benefit": 87.2,
         "complaint": null
       },
       "rank": 1,
       "band": "strong"
+    },
+    {
+      "id": 34,
+      "name": "Divya Bal Batika Secondary School",
+      "shortName": "Divya SS",
+      "initials": "DB",
+      "logoColor": "#ea580c",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 62.9,
+        "infrastructure": 94,
+        "cost": 56.2,
+        "netBenefit": 84
+      },
+      "responses": 6,
+      "overallScore": 74.1,
+      "categories": {
+        "environment": 62.9,
+        "infrastructure": 94,
+        "cost": 56.2,
+        "benefit": 84,
+        "complaint": null
+      },
+      "rank": 2,
+      "band": "fair"
     },
     {
       "id": 15,
@@ -93,44 +121,16 @@
         "netBenefit": 87.1
       },
       "responses": 7,
-      "overallScore": 82.0,
+      "overallScore": 71.5,
       "categories": {
         "environment": 82.1,
         "infrastructure": 80.1,
-        "cost": 76.2,
+        "cost": 23.8,
         "benefit": 87.1,
         "complaint": null
       },
-      "rank": 2,
-      "band": "strong"
-    },
-    {
-      "id": 7,
-      "name": "Premier International IB Continuum School",
-      "shortName": "PIB",
-      "initials": "PI",
-      "logoColor": "#0d9488",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 78.1,
-        "infrastructure": 80.1,
-        "cost": 13.3,
-        "netBenefit": 77.1
-      },
-      "responses": 0,
-      "overallScore": 79.9,
-      "categories": {
-        "environment": 78.1,
-        "infrastructure": 80.1,
-        "cost": 86.7,
-        "benefit": 77.1,
-        "complaint": null
-      },
       "rank": 3,
-      "band": "strong"
+      "band": "fair"
     },
     {
       "id": 1,
@@ -149,127 +149,15 @@
         "netBenefit": 84.1
       },
       "responses": 0,
-      "overallScore": 79.4,
+      "overallScore": 71.1,
       "categories": {
         "environment": 79.1,
         "infrastructure": 81.1,
-        "cost": 70.8,
+        "cost": 29.2,
         "benefit": 84.1,
         "complaint": null
       },
       "rank": 4,
-      "band": "strong"
-    },
-    {
-      "id": 5,
-      "name": "St. Xavier's College Maitighar",
-      "shortName": "SXC M",
-      "initials": "SX",
-      "logoColor": "#b91c1c",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 80.2,
-        "infrastructure": 83.2,
-        "cost": 53.4,
-        "netBenefit": 87.2
-      },
-      "responses": 0,
-      "overallScore": 76.2,
-      "categories": {
-        "environment": 80.2,
-        "infrastructure": 83.2,
-        "cost": 46.6,
-        "benefit": 87.2,
-        "complaint": null
-      },
-      "rank": 5,
-      "band": "strong"
-    },
-    {
-      "id": 34,
-      "name": "Divya Bal Batika Secondary School",
-      "shortName": "Divya SS",
-      "initials": "DB",
-      "logoColor": "#ea580c",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 62.9,
-        "infrastructure": 94.0,
-        "cost": 56.2,
-        "netBenefit": 84.0
-      },
-      "responses": 6,
-      "overallScore": 71.6,
-      "categories": {
-        "environment": 62.9,
-        "infrastructure": 94.0,
-        "cost": 43.8,
-        "benefit": 84.0,
-        "complaint": null
-      },
-      "rank": 6,
-      "band": "fair"
-    },
-    {
-      "id": 24,
-      "name": "Kathmandu World School",
-      "shortName": "KWS",
-      "initials": "KW",
-      "logoColor": "#15803d",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 53.2,
-        "infrastructure": 88.2,
-        "cost": 32.8,
-        "netBenefit": 78.2
-      },
-      "responses": 7,
-      "overallScore": 70.5,
-      "categories": {
-        "environment": 53.2,
-        "infrastructure": 88.2,
-        "cost": 67.2,
-        "benefit": 78.2,
-        "complaint": null
-      },
-      "rank": 7,
-      "band": "fair"
-    },
-    {
-      "id": 19,
-      "name": "Swostishree Gurukul",
-      "shortName": "SG",
-      "initials": "SG",
-      "logoColor": "#059669",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 63.8,
-        "infrastructure": 66.8,
-        "cost": 10.6,
-        "netBenefit": 63.8
-      },
-      "responses": 6,
-      "overallScore": 69.5,
-      "categories": {
-        "environment": 63.8,
-        "infrastructure": 66.8,
-        "cost": 89.4,
-        "benefit": 63.8,
-        "complaint": null
-      },
-      "rank": 8,
       "band": "fair"
     },
     {
@@ -289,15 +177,71 @@
         "netBenefit": 72.9
       },
       "responses": 6,
-      "overallScore": 68.8,
+      "overallScore": 69.4,
       "categories": {
         "environment": 65.1,
         "infrastructure": 88.4,
-        "cost": 48.4,
+        "cost": 51.6,
         "benefit": 72.9,
         "complaint": null
       },
-      "rank": 9,
+      "rank": 5,
+      "band": "fair"
+    },
+    {
+      "id": 16,
+      "name": "Ullens School",
+      "shortName": "Ullens",
+      "initials": "US",
+      "logoColor": "#7c2d12",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 81.4,
+        "infrastructure": 83.4,
+        "cost": 9,
+        "netBenefit": 85.4
+      },
+      "responses": 6,
+      "overallScore": 68.5,
+      "categories": {
+        "environment": 81.4,
+        "infrastructure": 83.4,
+        "cost": 9,
+        "benefit": 85.4,
+        "complaint": null
+      },
+      "rank": 6,
+      "band": "fair"
+    },
+    {
+      "id": 33,
+      "name": "Nisarga Batika School",
+      "shortName": "Nisarga",
+      "initials": "NB",
+      "logoColor": "#16a34a",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 57.6,
+        "infrastructure": 81,
+        "cost": 53.8,
+        "netBenefit": 73.4
+      },
+      "responses": 7,
+      "overallScore": 66.2,
+      "categories": {
+        "environment": 57.6,
+        "infrastructure": 81,
+        "cost": 53.8,
+        "benefit": 73.4,
+        "complaint": null
+      },
+      "rank": 7,
       "band": "fair"
     },
     {
@@ -317,295 +261,43 @@
         "netBenefit": 85.3
       },
       "responses": 7,
-      "overallScore": 67.5,
+      "overallScore": 66,
       "categories": {
         "environment": 51.9,
         "infrastructure": 77.8,
-        "cost": 53.7,
+        "cost": 46.3,
         "benefit": 85.3,
         "complaint": null
       },
-      "rank": 10,
+      "rank": 8,
       "band": "fair"
     },
     {
-      "id": 38,
-      "name": "Rupy's International School",
-      "shortName": "Rupy's",
-      "initials": "RI",
-      "logoColor": "#db2777",
+      "id": 7,
+      "name": "Premier International IB Continuum School",
+      "shortName": "PIB",
+      "initials": "PI",
+      "logoColor": "#0d9488",
       "type": "Private",
       "gradeRange": "+2",
       "location": "Kathmandu Valley",
       "complaint": null,
       "metrics": {
-        "schoolEnvironment": 52.3,
-        "infrastructure": 74.0,
-        "cost": 40.9,
-        "netBenefit": 84.0
-      },
-      "responses": 4,
-      "overallScore": 67.5,
-      "categories": {
-        "environment": 52.3,
-        "infrastructure": 74.0,
-        "cost": 59.1,
-        "benefit": 84.0,
-        "complaint": null
-      },
-      "rank": 11,
-      "band": "fair"
-    },
-    {
-      "id": 26,
-      "name": "Millsberry International College",
-      "shortName": "Millsberry",
-      "initials": "MI",
-      "logoColor": "#4338ca",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 60.7,
-        "infrastructure": 88.2,
-        "cost": 37.9,
-        "netBenefit": 63.2
-      },
-      "responses": 7,
-      "overallScore": 67.2,
-      "categories": {
-        "environment": 60.7,
-        "infrastructure": 88.2,
-        "cost": 62.1,
-        "benefit": 63.2,
-        "complaint": null
-      },
-      "rank": 12,
-      "band": "fair"
-    },
-    {
-      "id": 22,
-      "name": "Trinity International School",
-      "shortName": "Trinity",
-      "initials": "TI",
-      "logoColor": "#0e7490",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 41.9,
-        "infrastructure": 84.1,
-        "cost": 36.5,
-        "netBenefit": 80.8
-      },
-      "responses": 6,
-      "overallScore": 66.3,
-      "categories": {
-        "environment": 41.9,
-        "infrastructure": 84.1,
-        "cost": 63.5,
-        "benefit": 80.8,
-        "complaint": null
-      },
-      "rank": 13,
-      "band": "fair"
-    },
-    {
-      "id": 10,
-      "name": "Chelsea World School",
-      "shortName": "CWS",
-      "initials": "CW",
-      "logoColor": "#059669",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 51.6,
-        "infrastructure": 76.6,
-        "cost": 26.4,
-        "netBenefit": 66.6
+        "schoolEnvironment": 78.1,
+        "infrastructure": 80.1,
+        "cost": 13.3,
+        "netBenefit": 77.1
       },
       "responses": 0,
-      "overallScore": 65.5,
+      "overallScore": 65.2,
       "categories": {
-        "environment": 51.6,
-        "infrastructure": 76.6,
-        "cost": 73.6,
-        "benefit": 66.6,
+        "environment": 78.1,
+        "infrastructure": 80.1,
+        "cost": 13.3,
+        "benefit": 77.1,
         "complaint": null
       },
-      "rank": 14,
-      "band": "fair"
-    },
-    {
-      "id": 33,
-      "name": "Nisarga Batika School",
-      "shortName": "Nisarga",
-      "initials": "NB",
-      "logoColor": "#16a34a",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 57.6,
-        "infrastructure": 81.0,
-        "cost": 53.8,
-        "netBenefit": 73.4
-      },
-      "responses": 7,
-      "overallScore": 64.7,
-      "categories": {
-        "environment": 57.6,
-        "infrastructure": 81.0,
-        "cost": 46.2,
-        "benefit": 73.4,
-        "complaint": null
-      },
-      "rank": 15,
-      "band": "fair"
-    },
-    {
-      "id": 35,
-      "name": "Ace Institute of Management",
-      "shortName": "Ace IM",
-      "initials": "AI",
-      "logoColor": "#6d28d9",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 52.6,
-        "infrastructure": 80.4,
-        "cost": 31.4,
-        "netBenefit": 63.6
-      },
-      "responses": 6,
-      "overallScore": 64.6,
-      "categories": {
-        "environment": 52.6,
-        "infrastructure": 80.4,
-        "cost": 68.6,
-        "benefit": 63.6,
-        "complaint": null
-      },
-      "rank": 16,
-      "band": "fair"
-    },
-    {
-      "id": 30,
-      "name": "DAV School",
-      "shortName": "DAV",
-      "initials": "DA",
-      "logoColor": "#dc2626",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 51.3,
-        "infrastructure": 88.0,
-        "cost": 51.9,
-        "netBenefit": 70.5
-      },
-      "responses": 7,
-      "overallScore": 63.7,
-      "categories": {
-        "environment": 51.3,
-        "infrastructure": 88.0,
-        "cost": 48.1,
-        "benefit": 70.5,
-        "complaint": null
-      },
-      "rank": 17,
-      "band": "fair"
-    },
-    {
-      "id": 9,
-      "name": "Graded English Medium School",
-      "shortName": "GEMS",
-      "initials": "GE",
-      "logoColor": "#2563eb",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 45.3,
-        "infrastructure": 78.7,
-        "cost": 24.9,
-        "netBenefit": 63.7
-      },
-      "responses": 0,
-      "overallScore": 63.5,
-      "categories": {
-        "environment": 45.3,
-        "infrastructure": 78.7,
-        "cost": 75.1,
-        "benefit": 63.7,
-        "complaint": null
-      },
-      "rank": 18,
-      "band": "fair"
-    },
-    {
-      "id": 18,
-      "name": "Euro School",
-      "shortName": "Euro",
-      "initials": "ES",
-      "logoColor": "#0284c7",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 50.8,
-        "infrastructure": 86.2,
-        "cost": 35.2,
-        "netBenefit": 56.2
-      },
-      "responses": 6,
-      "overallScore": 62.3,
-      "categories": {
-        "environment": 50.8,
-        "infrastructure": 86.2,
-        "cost": 64.8,
-        "benefit": 56.2,
-        "complaint": null
-      },
-      "rank": 19,
-      "band": "fair"
-    },
-    {
-      "id": 43,
-      "name": "Liberty Academy",
-      "shortName": "Liberty",
-      "initials": "LA",
-      "logoColor": "#2563eb",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 50,
-        "infrastructure": 70,
-        "cost": 40,
-        "netBenefit": 60
-      },
-      "responses": 5,
-      "overallScore": 61.0,
-      "categories": {
-        "environment": 50,
-        "infrastructure": 70,
-        "cost": 60,
-        "benefit": 60,
-        "complaint": null
-      },
-      "rank": 20,
+      "rank": 9,
       "band": "fair"
     },
     {
@@ -625,71 +317,155 @@
         "netBenefit": 82.8
       },
       "responses": 0,
-      "overallScore": 61.0,
+      "overallScore": 64.8,
       "categories": {
         "environment": 60.2,
         "infrastructure": 49.8,
-        "cost": 40.6,
+        "cost": 59.4,
         "benefit": 82.8,
         "complaint": null
       },
-      "rank": 21,
+      "rank": 10,
       "band": "fair"
     },
     {
-      "id": 40,
-      "name": "St. Mary's School",
-      "shortName": "St. Mary's",
-      "initials": "SM",
-      "logoColor": "#0369a1",
+      "id": 30,
+      "name": "DAV School",
+      "shortName": "DAV",
+      "initials": "DA",
+      "logoColor": "#dc2626",
       "type": "Private",
       "gradeRange": "+2",
       "location": "Kathmandu Valley",
       "complaint": null,
       "metrics": {
-        "schoolEnvironment": 36.6,
-        "infrastructure": 75,
-        "cost": 40,
-        "netBenefit": 75
+        "schoolEnvironment": 51.3,
+        "infrastructure": 88,
+        "cost": 51.9,
+        "netBenefit": 70.5
+      },
+      "responses": 7,
+      "overallScore": 64.5,
+      "categories": {
+        "environment": 51.3,
+        "infrastructure": 88,
+        "cost": 51.9,
+        "benefit": 70.5,
+        "complaint": null
+      },
+      "rank": 11,
+      "band": "fair"
+    },
+    {
+      "id": 38,
+      "name": "Rupy's International School",
+      "shortName": "Rupy's",
+      "initials": "RI",
+      "logoColor": "#db2777",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 52.3,
+        "infrastructure": 74,
+        "cost": 40.9,
+        "netBenefit": 84
       },
       "responses": 4,
-      "overallScore": 60.5,
+      "overallScore": 63.9,
       "categories": {
-        "environment": 36.6,
-        "infrastructure": 75,
-        "cost": 60,
-        "benefit": 75,
+        "environment": 52.3,
+        "infrastructure": 74,
+        "cost": 40.9,
+        "benefit": 84,
         "complaint": null
       },
-      "rank": 22,
+      "rank": 12,
       "band": "fair"
     },
     {
-      "id": 4,
-      "name": "Kathmandu Model College",
-      "shortName": "KMC",
-      "initials": "KM",
-      "logoColor": "#0f172a",
+      "id": 24,
+      "name": "Kathmandu World School",
+      "shortName": "KWS",
+      "initials": "KW",
+      "logoColor": "#15803d",
       "type": "Private",
       "gradeRange": "+2",
       "location": "Kathmandu Valley",
       "complaint": null,
       "metrics": {
-        "schoolEnvironment": 40.6,
-        "infrastructure": 82.4,
-        "cost": 44.7,
-        "netBenefit": 67.4
+        "schoolEnvironment": 53.2,
+        "infrastructure": 88.2,
+        "cost": 32.8,
+        "netBenefit": 78.2
       },
-      "responses": 2,
-      "overallScore": 60.0,
+      "responses": 7,
+      "overallScore": 63.6,
       "categories": {
-        "environment": 40.6,
-        "infrastructure": 82.4,
-        "cost": 55.3,
-        "benefit": 67.4,
+        "environment": 53.2,
+        "infrastructure": 88.2,
+        "cost": 32.8,
+        "benefit": 78.2,
         "complaint": null
       },
-      "rank": 23,
+      "rank": 13,
+      "band": "fair"
+    },
+    {
+      "id": 26,
+      "name": "Millsberry International College",
+      "shortName": "Millsberry",
+      "initials": "MI",
+      "logoColor": "#4338ca",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 60.7,
+        "infrastructure": 88.2,
+        "cost": 37.9,
+        "netBenefit": 63.2
+      },
+      "responses": 7,
+      "overallScore": 62.4,
+      "categories": {
+        "environment": 60.7,
+        "infrastructure": 88.2,
+        "cost": 37.9,
+        "benefit": 63.2,
+        "complaint": null
+      },
+      "rank": 14,
+      "band": "fair"
+    },
+    {
+      "id": 22,
+      "name": "Trinity International School",
+      "shortName": "Trinity",
+      "initials": "TI",
+      "logoColor": "#0e7490",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 41.9,
+        "infrastructure": 84.1,
+        "cost": 36.5,
+        "netBenefit": 80.8
+      },
+      "responses": 6,
+      "overallScore": 60.9,
+      "categories": {
+        "environment": 41.9,
+        "infrastructure": 84.1,
+        "cost": 36.5,
+        "benefit": 80.8,
+        "complaint": null
+      },
+      "rank": 15,
       "band": "fair"
     },
     {
@@ -709,71 +485,155 @@
         "netBenefit": 63.6
       },
       "responses": 4,
-      "overallScore": 60.0,
+      "overallScore": 59.8,
       "categories": {
         "environment": 63.6,
         "infrastructure": 58.6,
-        "cost": 50.4,
+        "cost": 49.6,
         "benefit": 63.6,
         "complaint": null
       },
-      "rank": 24,
+      "rank": 16,
       "band": "fair"
     },
     {
-      "id": 25,
-      "name": "Liverpool International College",
-      "shortName": "Liverpool",
-      "initials": "LI",
-      "logoColor": "#c2410c",
+      "id": 4,
+      "name": "Kathmandu Model College",
+      "shortName": "KMC",
+      "initials": "KM",
+      "logoColor": "#0f172a",
       "type": "Private",
       "gradeRange": "+2",
       "location": "Kathmandu Valley",
       "complaint": null,
       "metrics": {
-        "schoolEnvironment": 43.1,
-        "infrastructure": 66.4,
-        "cost": 39.3,
-        "netBenefit": 66.4
+        "schoolEnvironment": 40.6,
+        "infrastructure": 82.4,
+        "cost": 44.7,
+        "netBenefit": 67.4
       },
-      "responses": 5,
-      "overallScore": 58.3,
+      "responses": 2,
+      "overallScore": 57.9,
       "categories": {
-        "environment": 43.1,
-        "infrastructure": 66.4,
-        "cost": 60.7,
-        "benefit": 66.4,
+        "environment": 40.6,
+        "infrastructure": 82.4,
+        "cost": 44.7,
+        "benefit": 67.4,
         "complaint": null
       },
-      "rank": 25,
+      "rank": 17,
       "band": "fair"
     },
     {
-      "id": 37,
-      "name": "Little Angels School",
-      "shortName": "LA",
+      "id": 35,
+      "name": "Ace Institute of Management",
+      "shortName": "Ace IM",
+      "initials": "AI",
+      "logoColor": "#6d28d9",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 52.6,
+        "infrastructure": 80.4,
+        "cost": 31.4,
+        "netBenefit": 63.6
+      },
+      "responses": 6,
+      "overallScore": 57.2,
+      "categories": {
+        "environment": 52.6,
+        "infrastructure": 80.4,
+        "cost": 31.4,
+        "benefit": 63.6,
+        "complaint": null
+      },
+      "rank": 18,
+      "band": "fair"
+    },
+    {
+      "id": 43,
+      "name": "Liberty Academy",
+      "shortName": "Liberty",
       "initials": "LA",
-      "logoColor": "#eab308",
+      "logoColor": "#2563eb",
       "type": "Private",
       "gradeRange": "+2",
       "location": "Kathmandu Valley",
       "complaint": null,
       "metrics": {
-        "schoolEnvironment": 45.1,
-        "infrastructure": 75.1,
-        "cost": 34.1,
-        "netBenefit": 55.1
+        "schoolEnvironment": 50,
+        "infrastructure": 70,
+        "cost": 40,
+        "netBenefit": 60
       },
       "responses": 5,
-      "overallScore": 58.3,
+      "overallScore": 57,
       "categories": {
-        "environment": 45.1,
-        "infrastructure": 75.1,
-        "cost": 65.9,
-        "benefit": 55.1,
+        "environment": 50,
+        "infrastructure": 70,
+        "cost": 40,
+        "benefit": 60,
         "complaint": null
       },
-      "rank": 26,
+      "rank": 19,
+      "band": "fair"
+    },
+    {
+      "id": 40,
+      "name": "St. Mary's School",
+      "shortName": "St. Mary's",
+      "initials": "SM",
+      "logoColor": "#0369a1",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 36.6,
+        "infrastructure": 75,
+        "cost": 40,
+        "netBenefit": 75
+      },
+      "responses": 4,
+      "overallScore": 56.5,
+      "categories": {
+        "environment": 36.6,
+        "infrastructure": 75,
+        "cost": 40,
+        "benefit": 75,
+        "complaint": null
+      },
+      "rank": 20,
+      "band": "fair"
+    },
+    {
+      "id": 18,
+      "name": "Euro School",
+      "shortName": "Euro",
+      "initials": "ES",
+      "logoColor": "#0284c7",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 50.8,
+        "infrastructure": 86.2,
+        "cost": 35.2,
+        "netBenefit": 56.2
+      },
+      "responses": 6,
+      "overallScore": 56.4,
+      "categories": {
+        "environment": 50.8,
+        "infrastructure": 86.2,
+        "cost": 35.2,
+        "benefit": 56.2,
+        "complaint": null
+      },
+      "rank": 21,
       "band": "fair"
     },
     {
@@ -793,99 +653,43 @@
         "netBenefit": 64.4
       },
       "responses": 5,
-      "overallScore": 56.0,
+      "overallScore": 56.3,
       "categories": {
         "environment": 46.6,
         "infrastructure": 64.4,
-        "cost": 49.2,
+        "cost": 50.8,
         "benefit": 64.4,
         "complaint": null
       },
-      "rank": 27,
+      "rank": 22,
       "band": "fair"
     },
     {
-      "id": 23,
-      "name": "Xavier International School",
-      "shortName": "Xavier Intl",
-      "initials": "XI",
-      "logoColor": "#be123c",
+      "id": 10,
+      "name": "Chelsea World School",
+      "shortName": "CWS",
+      "initials": "CW",
+      "logoColor": "#059669",
       "type": "Private",
       "gradeRange": "+2",
       "location": "Kathmandu Valley",
       "complaint": null,
       "metrics": {
-        "schoolEnvironment": 36.8,
-        "infrastructure": 60.2,
-        "cost": 27.6,
-        "netBenefit": 60.2
+        "schoolEnvironment": 51.6,
+        "infrastructure": 76.6,
+        "cost": 26.4,
+        "netBenefit": 66.6
       },
-      "responses": 5,
-      "overallScore": 55.7,
+      "responses": 0,
+      "overallScore": 56.1,
       "categories": {
-        "environment": 36.8,
-        "infrastructure": 60.2,
-        "cost": 72.4,
-        "benefit": 60.2,
+        "environment": 51.6,
+        "infrastructure": 76.6,
+        "cost": 26.4,
+        "benefit": 66.6,
         "complaint": null
       },
-      "rank": 28,
-      "band": "fair"
-    },
-    {
-      "id": 41,
-      "name": "Texas International College",
-      "shortName": "Texas",
-      "initials": "TI",
-      "logoColor": "#be123c",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 58.8,
-        "infrastructure": 52.2,
-        "cost": 48.9,
-        "netBenefit": 57.2
-      },
-      "responses": 4,
-      "overallScore": 55.5,
-      "categories": {
-        "environment": 58.8,
-        "infrastructure": 52.2,
-        "cost": 51.1,
-        "benefit": 57.2,
-        "complaint": null
-      },
-      "rank": 29,
-      "band": "fair"
-    },
-    {
-      "id": 32,
-      "name": "British Model College",
-      "shortName": "BMC",
-      "initials": "BM",
-      "logoColor": "#1e40af",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 43.5,
-        "infrastructure": 54.2,
-        "cost": 30.7,
-        "netBenefit": 58.2
-      },
-      "responses": 9,
-      "overallScore": 55.2,
-      "categories": {
-        "environment": 43.5,
-        "infrastructure": 54.2,
-        "cost": 69.3,
-        "benefit": 58.2,
-        "complaint": null
-      },
-      "rank": 30,
+      "rank": 23,
       "band": "fair"
     },
     {
@@ -905,15 +709,183 @@
         "netBenefit": 61.9
       },
       "responses": 7,
-      "overallScore": 54.5,
+      "overallScore": 55.5,
       "categories": {
         "environment": 50.2,
         "infrastructure": 56.9,
-        "cost": 47.5,
+        "cost": 52.5,
         "benefit": 61.9,
         "complaint": null
       },
-      "rank": 31,
+      "rank": 24,
+      "band": "fair"
+    },
+    {
+      "id": 41,
+      "name": "Texas International College",
+      "shortName": "Texas",
+      "initials": "TI",
+      "logoColor": "#be123c",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 58.8,
+        "infrastructure": 52.2,
+        "cost": 48.9,
+        "netBenefit": 57.2
+      },
+      "responses": 4,
+      "overallScore": 55.1,
+      "categories": {
+        "environment": 58.8,
+        "infrastructure": 52.2,
+        "cost": 48.9,
+        "benefit": 57.2,
+        "complaint": null
+      },
+      "rank": 25,
+      "band": "fair"
+    },
+    {
+      "id": 27,
+      "name": "SOS Hermann Gmeiner Higher Secondary School",
+      "shortName": "SOSHGSS",
+      "initials": "SO",
+      "logoColor": "#b45309",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 48.8,
+        "infrastructure": 57.4,
+        "cost": 59.8,
+        "netBenefit": 55.4
+      },
+      "responses": 9,
+      "overallScore": 54.7,
+      "categories": {
+        "environment": 48.8,
+        "infrastructure": 57.4,
+        "cost": 59.8,
+        "benefit": 55.4,
+        "complaint": null
+      },
+      "rank": 26,
+      "band": "fair"
+    },
+    {
+      "id": 25,
+      "name": "Liverpool International College",
+      "shortName": "Liverpool",
+      "initials": "LI",
+      "logoColor": "#c2410c",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 43.1,
+        "infrastructure": 66.4,
+        "cost": 39.3,
+        "netBenefit": 66.4
+      },
+      "responses": 5,
+      "overallScore": 54,
+      "categories": {
+        "environment": 43.1,
+        "infrastructure": 66.4,
+        "cost": 39.3,
+        "benefit": 66.4,
+        "complaint": null
+      },
+      "rank": 27,
+      "band": "fair"
+    },
+    {
+      "id": 19,
+      "name": "Swostishree Gurukul",
+      "shortName": "SG",
+      "initials": "SG",
+      "logoColor": "#059669",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 63.8,
+        "infrastructure": 66.8,
+        "cost": 10.6,
+        "netBenefit": 63.8
+      },
+      "responses": 6,
+      "overallScore": 53.7,
+      "categories": {
+        "environment": 63.8,
+        "infrastructure": 66.8,
+        "cost": 10.6,
+        "benefit": 63.8,
+        "complaint": null
+      },
+      "rank": 28,
+      "band": "fair"
+    },
+    {
+      "id": 9,
+      "name": "Graded English Medium School",
+      "shortName": "GEMS",
+      "initials": "GE",
+      "logoColor": "#2563eb",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 45.3,
+        "infrastructure": 78.7,
+        "cost": 24.9,
+        "netBenefit": 63.7
+      },
+      "responses": 0,
+      "overallScore": 53.5,
+      "categories": {
+        "environment": 45.3,
+        "infrastructure": 78.7,
+        "cost": 24.9,
+        "benefit": 63.7,
+        "complaint": null
+      },
+      "rank": 29,
+      "band": "fair"
+    },
+    {
+      "id": 17,
+      "name": "Kathmandu Bernhardt School",
+      "shortName": "KBS",
+      "initials": "KB",
+      "logoColor": "#1d4ed8",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 46,
+        "infrastructure": 48.2,
+        "cost": 52.9,
+        "netBenefit": 64.9
+      },
+      "responses": 5,
+      "overallScore": 53.5,
+      "categories": {
+        "environment": 46,
+        "infrastructure": 48.2,
+        "cost": 52.9,
+        "benefit": 64.9,
+        "complaint": null
+      },
+      "rank": 30,
       "band": "fair"
     },
     {
@@ -933,12 +905,40 @@
         "netBenefit": 58.8
       },
       "responses": 7,
-      "overallScore": 53.2,
+      "overallScore": 53.4,
       "categories": {
         "environment": 41.4,
         "infrastructure": 66.4,
-        "cost": 49.6,
+        "cost": 50.4,
         "benefit": 58.8,
+        "complaint": null
+      },
+      "rank": 31,
+      "band": "fair"
+    },
+    {
+      "id": 37,
+      "name": "Little Angels School",
+      "shortName": "LA",
+      "initials": "LA",
+      "logoColor": "#eab308",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 45.1,
+        "infrastructure": 75.1,
+        "cost": 34.1,
+        "netBenefit": 55.1
+      },
+      "responses": 5,
+      "overallScore": 51.9,
+      "categories": {
+        "environment": 45.1,
+        "infrastructure": 75.1,
+        "cost": 34.1,
+        "benefit": 55.1,
         "complaint": null
       },
       "rank": 32,
@@ -961,71 +961,15 @@
         "netBenefit": 48.1
       },
       "responses": 4,
-      "overallScore": 52.6,
+      "overallScore": 50.9,
       "categories": {
         "environment": 43.6,
         "infrastructure": 71.4,
-        "cost": 54.2,
+        "cost": 45.8,
         "benefit": 48.1,
         "complaint": null
       },
       "rank": 33,
-      "band": "fair"
-    },
-    {
-      "id": 17,
-      "name": "Kathmandu Bernhardt School",
-      "shortName": "KBS",
-      "initials": "KB",
-      "logoColor": "#1d4ed8",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 46.0,
-        "infrastructure": 48.2,
-        "cost": 52.9,
-        "netBenefit": 64.9
-      },
-      "responses": 5,
-      "overallScore": 52.3,
-      "categories": {
-        "environment": 46.0,
-        "infrastructure": 48.2,
-        "cost": 47.1,
-        "benefit": 64.9,
-        "complaint": null
-      },
-      "rank": 34,
-      "band": "fair"
-    },
-    {
-      "id": 27,
-      "name": "SOS Hermann Gmeiner Higher Secondary School",
-      "shortName": "SOSHGSS",
-      "initials": "SO",
-      "logoColor": "#b45309",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 48.8,
-        "infrastructure": 57.4,
-        "cost": 59.8,
-        "netBenefit": 55.4
-      },
-      "responses": 9,
-      "overallScore": 50.8,
-      "categories": {
-        "environment": 48.8,
-        "infrastructure": 57.4,
-        "cost": 40.2,
-        "benefit": 55.4,
-        "complaint": null
-      },
-      "rank": 35,
       "band": "fair"
     },
     {
@@ -1045,71 +989,43 @@
         "netBenefit": 45.4
       },
       "responses": 5,
-      "overallScore": 50.0,
+      "overallScore": 49.4,
       "categories": {
         "environment": 45.4,
         "infrastructure": 62.1,
-        "cost": 51.5,
+        "cost": 48.5,
         "benefit": 45.4,
         "complaint": null
       },
-      "rank": 36,
-      "band": "fair"
-    },
-    {
-      "id": 2,
-      "name": "St. Xavier's College, Jawlakhel",
-      "shortName": "SXC J",
-      "initials": "SJ",
-      "logoColor": "#b91c1c",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 34.4,
-        "infrastructure": 56.8,
-        "cost": 42.4,
-        "netBenefit": 51.8
-      },
-      "responses": 0,
-      "overallScore": 48.8,
-      "categories": {
-        "environment": 34.4,
-        "infrastructure": 56.8,
-        "cost": 57.6,
-        "benefit": 51.8,
-        "complaint": null
-      },
-      "rank": 37,
+      "rank": 34,
       "band": "weak"
     },
     {
-      "id": 8,
-      "name": "Global School of Science",
-      "shortName": "GSS",
-      "initials": "GS",
-      "logoColor": "#7c3aed",
+      "id": 32,
+      "name": "British Model College",
+      "shortName": "BMC",
+      "initials": "BM",
+      "logoColor": "#1e40af",
       "type": "Private",
       "gradeRange": "+2",
       "location": "Kathmandu Valley",
       "complaint": null,
       "metrics": {
-        "schoolEnvironment": 36.0,
-        "infrastructure": 70.4,
-        "cost": 41.7,
-        "netBenefit": 40.4
+        "schoolEnvironment": 43.5,
+        "infrastructure": 54.2,
+        "cost": 30.7,
+        "netBenefit": 58.2
       },
-      "responses": 0,
-      "overallScore": 48.7,
+      "responses": 9,
+      "overallScore": 47.5,
       "categories": {
-        "environment": 36.0,
-        "infrastructure": 70.4,
-        "cost": 58.3,
-        "benefit": 40.4,
+        "environment": 43.5,
+        "infrastructure": 54.2,
+        "cost": 30.7,
+        "benefit": 58.2,
         "complaint": null
       },
-      "rank": 38,
+      "rank": 35,
       "band": "weak"
     },
     {
@@ -1133,8 +1049,92 @@
       "categories": {
         "environment": 44.5,
         "infrastructure": 66.2,
-        "cost": 50.1,
+        "cost": 49.9,
         "benefit": 36.2,
+        "complaint": null
+      },
+      "rank": 36,
+      "band": "weak"
+    },
+    {
+      "id": 23,
+      "name": "Xavier International School",
+      "shortName": "Xavier Intl",
+      "initials": "XI",
+      "logoColor": "#be123c",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 36.8,
+        "infrastructure": 60.2,
+        "cost": 27.6,
+        "netBenefit": 60.2
+      },
+      "responses": 5,
+      "overallScore": 46.7,
+      "categories": {
+        "environment": 36.8,
+        "infrastructure": 60.2,
+        "cost": 27.6,
+        "benefit": 60.2,
+        "complaint": null
+      },
+      "rank": 37,
+      "band": "weak"
+    },
+    {
+      "id": 2,
+      "name": "St. Xavier's College, Jawlakhel",
+      "shortName": "SXC J",
+      "initials": "SJ",
+      "logoColor": "#b91c1c",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 34.4,
+        "infrastructure": 56.8,
+        "cost": 42.4,
+        "netBenefit": 51.8
+      },
+      "responses": 0,
+      "overallScore": 45.8,
+      "categories": {
+        "environment": 34.4,
+        "infrastructure": 56.8,
+        "cost": 42.4,
+        "benefit": 51.8,
+        "complaint": null
+      },
+      "rank": 38,
+      "band": "weak"
+    },
+    {
+      "id": 8,
+      "name": "Global School of Science",
+      "shortName": "GSS",
+      "initials": "GS",
+      "logoColor": "#7c3aed",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 36,
+        "infrastructure": 70.4,
+        "cost": 41.7,
+        "netBenefit": 40.4
+      },
+      "responses": 0,
+      "overallScore": 45.4,
+      "categories": {
+        "environment": 36,
+        "infrastructure": 70.4,
+        "cost": 41.7,
+        "benefit": 40.4,
         "complaint": null
       },
       "rank": 39,
@@ -1157,11 +1157,11 @@
         "netBenefit": 35.7
       },
       "responses": 7,
-      "overallScore": 45.2,
+      "overallScore": 44.3,
       "categories": {
         "environment": 41.5,
         "infrastructure": 58.2,
-        "cost": 52.2,
+        "cost": 47.8,
         "benefit": 35.7,
         "complaint": null
       },
@@ -1185,15 +1185,43 @@
         "netBenefit": 38.9
       },
       "responses": 0,
-      "overallScore": 43.4,
+      "overallScore": 40.8,
       "categories": {
         "environment": 36.9,
         "infrastructure": 46.9,
-        "cost": 56.4,
+        "cost": 43.6,
         "benefit": 38.9,
         "complaint": null
       },
       "rank": 41,
+      "band": "weak"
+    },
+    {
+      "id": 13,
+      "name": "National Independent School (NIST)",
+      "shortName": "NIST",
+      "initials": "NI",
+      "logoColor": "#0891b2",
+      "type": "Private",
+      "gradeRange": "+2",
+      "location": "Kathmandu Valley",
+      "complaint": null,
+      "metrics": {
+        "schoolEnvironment": 37.5,
+        "infrastructure": 40,
+        "cost": 47.4,
+        "netBenefit": 35
+      },
+      "responses": 7,
+      "overallScore": 39.2,
+      "categories": {
+        "environment": 37.5,
+        "infrastructure": 40,
+        "cost": 47.4,
+        "benefit": 35,
+        "complaint": null
+      },
+      "rank": 42,
       "band": "weak"
     },
     {
@@ -1213,40 +1241,12 @@
         "netBenefit": 29.2
       },
       "responses": 5,
-      "overallScore": 41.6,
+      "overallScore": 37.8,
       "categories": {
         "environment": 43.8,
         "infrastructure": 39.2,
-        "cost": 59.4,
+        "cost": 40.6,
         "benefit": 29.2,
-        "complaint": null
-      },
-      "rank": 42,
-      "band": "weak"
-    },
-    {
-      "id": 13,
-      "name": "National Independent School (NIST)",
-      "shortName": "NIST",
-      "initials": "NI",
-      "logoColor": "#0891b2",
-      "type": "Private",
-      "gradeRange": "+2",
-      "location": "Kathmandu Valley",
-      "complaint": null,
-      "metrics": {
-        "schoolEnvironment": 37.5,
-        "infrastructure": 40.0,
-        "cost": 47.4,
-        "netBenefit": 35.0
-      },
-      "responses": 7,
-      "overallScore": 40.2,
-      "categories": {
-        "environment": 37.5,
-        "infrastructure": 40.0,
-        "cost": 52.6,
-        "benefit": 35.0,
         "complaint": null
       },
       "rank": 43,

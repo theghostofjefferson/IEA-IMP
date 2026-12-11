@@ -9,7 +9,7 @@ export type Metric = {
   schoolEnvironment: number;
   /** Classrooms, labs, library, sports, tech. Weight 0.20. */
   infrastructure: number;
-  /** Raw cost rating, 0-100. INVERTED before scoring: lower is better. */
+  /** Net Cost rating, 0-100. Lower ratings are less favourable. */
   cost: number;
   /** Post-graduation outcomes, placement, alumni. Weight 0.30. */
   netBenefit: number;
@@ -19,7 +19,7 @@ export type Metric = {
 export type CategoryScores = {
   environment: number;
   infrastructure: number;
-  /** Already inverted: `100 - metrics.cost`. */
+  /** Direct Net Cost rating; lower ratings are less favourable. */
   cost: number;
   benefit: number;
   /** `null` by design. No complaint data was collected. */
@@ -73,8 +73,6 @@ export type CategoryMeta = {
   key: CategoryKey;
   label: string;
   blurb: string;
-  /** Displayed as "lower is better". */
-  invert?: boolean;
   /** Not part of the score at all. */
   unscored?: boolean;
 };

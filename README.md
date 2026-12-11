@@ -85,10 +85,9 @@ app-code (ours)                 35.4 / 45.0 kB budget
 
 `src/data/schools.json` is the data file the app imports. Edit it freely.
 
-The generated ranking is verified to be an **exact match** to the live site for
-all 42 schools, including four tie groups. The scoring model, the `100 − cost`
-inversion, and the data-quality handling are documented in
-[`docs/08-DATA.md`](docs/08-DATA.md).
+The ranking includes all 43 schools. The scoring model, including the direct
+Net Cost rating (higher is more favourable), and the data-quality handling are
+documented in [`docs/05-DATA.md`](docs/05-DATA.md).
 
 `ECA.xlsx` contains real student names and a few email addresses. None of it is
 read beyond the school-name column, and none of it is ever served.

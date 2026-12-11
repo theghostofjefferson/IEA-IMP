@@ -69,7 +69,7 @@ export const PAGES: SearchEntry[] = [
     title: "Methodology",
     subtitle: "How the survey and scores were built",
     to: "/methodology",
-    keywords: "method scoring weights survey how calculated cost inversion",
+    keywords: "method scoring weights survey how calculated net cost rating higher lower",
   },
   {
     key: "page:reports",

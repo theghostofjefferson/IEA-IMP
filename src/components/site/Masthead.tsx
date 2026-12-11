@@ -167,6 +167,7 @@ export function Masthead() {
       <header
         className={cn(
           "sticky top-0 z-50 transition-transform ease-brand",
+          pathname === "/" && "home-masthead",
           duration,
           brandHidden && "-translate-y-full",
         )}

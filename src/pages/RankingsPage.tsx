@@ -162,9 +162,9 @@ export function RankingsPage() {
               </ul>
 
               <p className="type-caption measure mt-10 border-t border-rule-soft pt-6 text-ink-faint">
-                Net Cost is shown as the raw cost rating, so a high number means a more
-                expensive school and is marked red; a low number is green. In the overall score,
-                a school that costs less to attend counts for more. Overall score is a weighted blend of School
+                Net Cost is shown as a direct rating: lower values are less favourable and red,
+                while higher values are more favourable and green. The rating contributes directly
+                to the overall score. Overall score is a weighted blend of School
                 Environment (30%), Net Benefit (30%), Infrastructure (20%) and Net Cost (20%).
               </p>
             </>

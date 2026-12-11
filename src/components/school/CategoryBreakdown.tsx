@@ -9,10 +9,8 @@ import type { CategoryKey, School } from "@/lib/types";
  * Each card gives a dimension's score, its meaning and its weight, so a reader
  * can see *where* the overall score comes from and what each part contributes.
  *
- * Cost is the exception: it is shown as the raw cost rating, where high means
- * expensive, and coloured the other way (high cost red, low cost green). Every
- * other score is read from `categories.*` and runs high = good. The overall
- * score still counts cost as `100 - cost`.
+ * Every score is read from `categories.*` and uses the same direction: higher
+ * ratings are more favourable and lower ratings are less favourable.
  *
  * All values are precomputed at build time; this component only arranges them.
  */
@@ -26,9 +24,7 @@ export function CategoryBreakdown({ school }: { school: School }) {
           .filter((category) => category.key !== "complaint")
           .map((category) => {
             const key = category.key as CategoryKey;
-            // Cost is shown as the raw rating (high = expensive); every other
-            // category shows its 0-100 score.
-            const value = key === "cost" ? school.metrics.cost : school.categories[key];
+            const value = school.categories[key];
             return (
               <MetricCard
                 key={category.key}

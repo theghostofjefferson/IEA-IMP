@@ -17,13 +17,9 @@ export function band(score: number): Band {
   return "weak";
 }
 
-/**
- * The band that colours a COST rating. The raw cost rating runs the other way
- * from every other score (high = expensive = bad), so its colour is the band of
- * `100 - cost`: low cost reads green, high cost reads red.
- */
+/** The Net Cost rating follows the same bands as the other scores: lower is weaker. */
 export function costBand(rawCost: number): Band {
-  return band(100 - rawCost);
+  return band(rawCost);
 }
 
 export const BAND_LABEL: Record<Band, string> = {

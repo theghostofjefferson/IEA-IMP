@@ -27,8 +27,7 @@ import type { CategoryKey } from "@/lib/types";
  */
 function medianOf(key: CategoryKey): number {
   const values = schools
-    // Cost is shown raw (high = expensive); every other score runs high = good.
-    .map((s) => (key === "cost" ? s.metrics.cost : s.categories[key]))
+    .map((s) => s.categories[key])
     .filter((v): v is number => typeof v === "number")
     .sort((a, b) => a - b);
 
@@ -45,7 +44,7 @@ export function HowToRead() {
       <SectionHeader
         eyebrow="Legend"
         title="How to read a row"
-        lede="Each school carries four scores and one overall. Here is what each of the four measures, and why cost runs the other way."
+        lede="Each school carries four scores and one overall. Higher ratings are more favourable across every measure."
       />
 
       <dl className="mt-10 flex flex-col">
@@ -62,9 +61,9 @@ export function HowToRead() {
                 <div className="flex flex-col gap-2.5">
                   <dt className="type-heading text-ink">
                     {category.label}
-                    {category.invert ? (
+                    {key === "cost" ? (
                       <span className="ml-2 align-middle text-[0.66rem] tracking-[0.12em] text-bronze-ink uppercase">
-                        lower is better ↓
+                        higher is better ↑
                       </span>
                     ) : null}
                   </dt>
@@ -72,7 +71,7 @@ export function HowToRead() {
                   <ScoreBar
                     value={median}
                     size="md"
-                    tone={category.invert ? costBand(median) : undefined}
+                    tone={key === "cost" ? costBand(median) : undefined}
                     label={`Median ${category.label.toLowerCase()} score across the survey: ${median.toFixed(1)}`}
                   />
                   <span className="type-caption text-ink-faint">
@@ -83,10 +82,10 @@ export function HowToRead() {
                 <dd className="type-body measure-snug text-ink-muted">
                   {category.blurb}
 
-                  {category.invert ? (
+                  {key === "cost" ? (
                     <span className="mt-2 block type-caption text-bronze-ink">
-                      Lower is better. Cost is shown as the raw rating, so a high number means an
-                      expensive school and is marked red; a low number is green.
+                      A lower Net Cost rating is less favourable and appears red; a higher rating
+                      is more favourable and appears green.
                     </span>
                   ) : null}
                 </dd>

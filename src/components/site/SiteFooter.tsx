@@ -12,10 +12,10 @@ import { meta, totalSchools } from "@/lib/data";
  */
 export function SiteFooter() {
   return (
-    <footer className="madison-foot mt-16 border-t-4 border-double border-gold bg-ink text-ink-inverse md:mt-24">
+    <footer className="madison-foot home-editorial-footer mt-16 border-t border-gold bg-ink text-ink-inverse md:mt-24">
       <Container>
-        <div className="grid gap-x-12 gap-y-12 py-14 md:grid-cols-2 md:py-20 xl:grid-cols-[1.35fr_0.8fr_0.85fr_1.2fr] xl:gap-x-14">
-          <div className="md:col-span-2 xl:col-span-1">
+        <div className="home-footer-grid py-14 md:py-20">
+          <div className="home-footer-brand">
             <img
               src="/brand/horizontal-dark.webp"
               alt="The Institute for Educational Accountability"
@@ -32,39 +32,42 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <nav aria-label="Footer">
-            <FooterHeading>Pages</FooterHeading>
+          <nav aria-label="Organization and pages">
+            <FooterHeading>Organization &amp; pages</FooterHeading>
             <ul className="mt-5 space-y-3">
               <FooterLink to="/">Home</FooterLink>
-              <FooterLink to="/rankings">Ranking</FooterLink>
-              <FooterLink to="/methodology">Methodology</FooterLink>
-              <FooterLink to="/reports">Annual report</FooterLink>
               <FooterLink to="/about">About</FooterLink>
-              <FooterLink to="/notices">Notices &amp; Publications</FooterLink>
-              <FooterLink to="/in-progress">Work in Progress</FooterLink>
-              <FooterLink to="/research/school-timetables">Research initiative</FooterLink>
-              <FooterLink to="/report-a-concern">Report a Violation</FooterLink>
+              <FooterLink to="/methodology">Methodology</FooterLink>
+              <FooterLink to="/recruits">Join the Institute</FooterLink>
             </ul>
           </nav>
 
-          <div>
-            <FooterHeading>Data</FooterHeading>
-            <dl className="mt-5 divide-y divide-ink-inverse/10 border-y border-ink-inverse/10">
-              <Datum term="Schools" value={formatCount(totalSchools)} />
-              <Datum term="Total student outreach" value={formatCountPlus(meta.totalResponses)} />
-              <Datum term="Published" value={formatDate(meta.publicationDate)} />
+          <section aria-label="Research and reports">
+            <FooterHeading>Research &amp; reports</FooterHeading>
+            <ul className="mt-5 space-y-3">
+              <FooterLink to="/rankings">The Ranking · Edition {meta.edition}</FooterLink>
+              <FooterLink to="/reports">Annual report</FooterLink>
+              <FooterLink to="/notices#discrimination">Discrimination study</FooterLink>
+              <FooterLink to="/rankings?view=redflags">Institutions under review</FooterLink>
+              <FooterLink to="/research/school-timetables">Research initiative</FooterLink>
+              <FooterLink to="/in-progress">Work in progress</FooterLink>
+            </ul>
+            <dl className="home-footer-data mt-6">
+              <FooterDatum term="Institutions rated" value={formatCount(totalSchools)} />
+              <FooterDatum term="Ranking outreach" value={formatCountPlus(meta.totalResponses)} />
+              <FooterDatum term="Ranking published" value={formatDate(meta.publicationDate)} />
             </dl>
-          </div>
+          </section>
 
           <section aria-labelledby="footer-contact-heading">
-            <FooterHeading id="footer-contact-heading">Contact us</FooterHeading>
+            <FooterHeading id="footer-contact-heading">Contact &amp; disclosures</FooterHeading>
             <address className="mt-5 space-y-4 not-italic">
               <ContactLine label="General enquiries" email="info@ieainstitute.org" />
               <ContactLine label="Founder enquiries" email="founder@ieainstitute.org" />
             </address>
 
             <div className="mt-5 border-t border-ink-inverse/15 pt-4">
-              <p className="type-caption text-ink-inverse/65">
+              <p className="type-caption text-ink-inverse/75">
                 Requests for underlying sources and supporting evidence are considered only from
                 government bodies, international watchdogs, and human rights institutions.
               </p>
@@ -76,15 +79,10 @@ export function SiteFooter() {
               </a>
             </div>
 
-            <div className="mt-5 border-t border-ink-inverse/15 pt-4">
-              <p className="type-caption text-ink-inverse/65">Interested in joining IEA?</p>
-              <Link
-                to="/recruits"
-                className="type-ui mt-3 inline-flex items-center gap-2 border border-ink-inverse/30 px-4 py-2 text-ink-inverse/90 transition-colors hover:border-gold hover:text-gold"
-              >
-                Join us <span aria-hidden="true">&rarr;</span>
-              </Link>
-            </div>
+            <ul className="mt-5 space-y-3 border-t border-ink-inverse/15 pt-4">
+              <FooterLink to="/notices">Read the notices</FooterLink>
+              <FooterLink to="/report-a-concern">Report a concern</FooterLink>
+            </ul>
           </section>
         </div>
 
@@ -132,11 +130,11 @@ function FooterLink({ to, children }: { to: string; children: React.ReactNode })
   );
 }
 
-function Datum({ term, value }: { term: string; value: string }) {
+function FooterDatum({ term, value }: { term: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 py-2.5">
-      <dt className="type-caption text-ink-inverse/50">{term}</dt>
-      <dd className="type-numeric-sm text-ink-inverse/80">{value}</dd>
+    <div className="home-footer-datum">
+      <dt className="type-caption text-ink-inverse/70">{term}</dt>
+      <dd className="type-numeric-sm text-ink-inverse">{value}</dd>
     </div>
   );
 }

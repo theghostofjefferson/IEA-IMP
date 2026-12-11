@@ -1,5 +1,5 @@
 import { ScoreBar } from "@/components/data-display/ScoreBar";
-import { BAND_LABEL, band, costBand, formatWeight } from "@/lib/scoring";
+import { BAND_LABEL, band, formatWeight } from "@/lib/scoring";
 import type { CategoryMeta } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -41,8 +41,8 @@ export function MetricCard({
   detail?: string | null;
 }) {
   const unscored = score === null;
-  // Cost is shown raw (high = expensive), so its colour runs the other way.
-  const tone = unscored ? "fair" : category.invert ? costBand(score) : band(score);
+  // All scored category ratings use the same direction: higher is better.
+  const tone = unscored ? "fair" : band(score);
 
   return (
     <div
@@ -72,7 +72,7 @@ export function MetricCard({
           <p className="type-caption measure-snug text-ink-muted">{category.blurb}</p>
           <p className="type-caption text-ink-faint">
             {BAND_LABEL[tone]} · {formatWeight(category.key)} of the overall score
-            {category.invert ? " · lower cost is better" : ""}
+            {category.key === "cost" ? " · higher rating is more favourable" : ""}
           </p>
         </>
       )}

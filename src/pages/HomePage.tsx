@@ -19,13 +19,13 @@ export function HomePage() {
   useEffect(() => applySeo(SEO.home), []);
 
   return (
-    <>
+    <div className="home-editorial">
       <Container>
         <Hero />
         <RestrictedPhasePanel />
         <ReportBanner />
       </Container>
       <MadisonQuote />
-    </>
+    </div>
   );
 }

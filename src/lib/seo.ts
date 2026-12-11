@@ -73,7 +73,7 @@ export const SEO = {
   ),
   methodology: build(
     "Methodology",
-    `How the IEA Institute scores were built: the survey, the four dimensions and their weights, the cost inversion, and how ranks are assigned.`,
+    `How the IEA Institute scores were built: the survey, the four dimensions and their weights, the Net Cost rating, and how ranks are assigned.`,
   ),
   annualReport: build(
     "Annual report",

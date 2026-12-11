@@ -19,15 +19,21 @@ export function ReportBanner() {
               Know something we should look at?
             </h2>
             <p className="type-body measure mt-3 text-ink-muted">
-              If you have seen or experienced misconduct at a school, you can report it to the Institute. Read what we
-              can and cannot promise before you submit.
+              You may submit identifying information or leave it out. IEA cannot guarantee absolute anonymity,
+              confidentiality, an investigation, legal representation, or a particular outcome. Review the full terms
+              before submitting.
             </p>
           </div>
-          <Button asChild size="lg" className="w-full border border-ink bg-ink text-ink-inverse hover:bg-ink/90 md:w-auto">
-            <Link to="/report-a-concern">
-              Report a violation <span aria-hidden="true">&rarr;</span>
+          <div className="flex flex-wrap items-center gap-4 md:justify-end">
+            <Button asChild size="lg" className="w-full border border-ink bg-ink text-ink-inverse hover:bg-ink/90 md:w-auto">
+              <Link to="/report-a-concern">
+                Report a violation <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </Button>
+            <Link to="/report-a-concern#before-you-submit" className="type-ui text-ink underline decoration-1 underline-offset-4 hover:text-bronze-ink">
+              Before you submit
             </Link>
-          </Button>
+          </div>
         </div>
       </Reveal>
     </section>

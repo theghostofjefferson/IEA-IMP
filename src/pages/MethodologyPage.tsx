@@ -39,7 +39,7 @@ export function MethodologyPage() {
     },
     {
       title: "How cost is read",
-      body: "Cost is shown as the raw rating, where a high number means an expensive school and is marked red. In the overall score a lower cost burden counts for more (100 − cost is what is weighted), so expensive schools do not rank higher for being expensive.",
+      body: "Net Cost is a direct 0–100 rating. Lower values are less favourable and shown red; higher values are more favourable and shown green. The rating contributes directly to the weighted overall score, without inversion.",
     },
     {
       title: "How a rank is assigned",

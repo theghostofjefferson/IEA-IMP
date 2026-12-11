@@ -70,9 +70,8 @@ export const DEFAULT_VIEW: View = "redflags";
 const VIEWS = new Set<string>(["redflags", "all"]);
 
 /**
- * Sort keys. The `cost` key sorts on the INVERTED desirability score, not the
- * raw cost rating — see `comparator` below. That distinction is the whole reason
- * this file exists rather than a generic sort.
+ * Sort keys for the table columns. Cost uses its direct stored rating, with
+ * higher values ordered first as the more favourable result.
  */
 export type SortKey =
   | "rank"
@@ -101,8 +100,8 @@ export const DEFAULT_SORT: SortKey = "rank";
  * The direction convention the comparator in `applySort` relies on:
  *   no `-`  ->  ascending   ->  lowest value first
  *   `-`     ->  descending  ->  highest value first
- * and for every metric column a HIGH value is the better result (cost is stored
- * pre-inverted), so "high to low" always means "best first".
+ * and for every metric column a HIGH value is the better result, including the
+ * Net Cost rating, so "high to low" always means "best first".
  */
 export const SORTS: { key: SortKey; label: string; column: ColumnKey }[] = [
   { key: "rank", label: "Rank: high to low", column: "rank" },
@@ -113,10 +112,8 @@ export const SORTS: { key: SortKey; label: string; column: ColumnKey }[] = [
   { key: "env", label: "School Environment: low to high", column: "env" },
   { key: "-infra", label: "Infrastructure: high to low", column: "infra" },
   { key: "infra", label: "Infrastructure: low to high", column: "infra" },
-  // High desirability first == best value first, because `categories.cost` is
-  // already `100 - rawCost`.
-  { key: "-cost", label: "Net Cost: lowest first (best)", column: "cost" },
-  { key: "cost", label: "Net Cost: highest first (worst)", column: "cost" },
+  { key: "-cost", label: "Net Cost: highest rating first (best)", column: "cost" },
+  { key: "cost", label: "Net Cost: lowest rating first (worst)", column: "cost" },
   { key: "-benefit", label: "Net Benefit: high to low", column: "benefit" },
   { key: "benefit", label: "Net Benefit: low to high", column: "benefit" },
 ];
@@ -185,16 +182,13 @@ export function applyFilters(list: readonly School[], filters: Filters): School[
 /**
  * The value a sort key orders by.
  *
- * Note `cost`. The raw metric is `metrics.cost`, where LOW is good. The
- * precomputed `categories.cost` is already inverted to a 0-100 desirability
- * where HIGH is good. Every other key is "high is good", so `cost` uses
- * `categories.cost` too — that makes one rule hold for the whole table:
+ * Cost is a direct 0-100 rating, so HIGH is favourable just like every other
+ * metric. This gives one consistent rule across the table:
  *
  *   > ascending sort = "least good first" for every single column.
  *
- * Getting this wrong is subtle and user-visible: sorting the raw cost column
- * ascending would put the most expensive school on top, under a column labelled
- * "Net Cost: best value first".
+ * The stored category score, weighted composite, table color and sort value
+ * share the same direction.
  */
 function sortValue(school: School, key: SortKey): number | string {
   switch (key) {
@@ -213,7 +207,7 @@ function sortValue(school: School, key: SortKey): number | string {
       return school.categories.infrastructure;
     case "cost":
     case "-cost":
-      return school.categories.cost; // already inverted
+      return school.categories.cost;
     case "benefit":
     case "-benefit":
       return school.categories.benefit;
