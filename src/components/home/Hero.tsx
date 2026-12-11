@@ -55,7 +55,7 @@ export function Hero() {
 
             <h1
               tabIndex={-1}
-              className="type-display measure mt-5 text-[#131a2c] outline-none"
+              className="type-display home-hero-title measure mt-5 text-white outline-none"
               style={{ animationDelay: "var(--intro-reveal-delay)" }}
             >
               The worst and the best
