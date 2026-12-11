@@ -42,6 +42,19 @@ function RedFlagItem({ column, children }: { column: number; children: ReactNode
   );
 }
 
+/** Stable decorative blackout widths derived from an item's ID and count. */
+function redactionBars(id: string | number, items: number): number[] {
+  let h = 2166136261;
+  for (const c of String(id)) {
+    h ^= c.charCodeAt(0);
+    h = Math.imul(h, 16777619);
+  }
+  return Array.from({ length: Math.min(Math.max(items, 1), 6) }, () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0;
+    return 48 + (h % 5000) / 100;
+  });
+}
+
 export function RedFlagList() {
   // Shuffled once per mount. A full page reload is a new mount, so the order
   // changes on every reload — the behaviour the page is specified to have.
@@ -56,23 +69,19 @@ export function RedFlagList() {
         <ul className={cn(listClass, "mt-6")}>
           {list.map((r, i) => (
             <RedFlagItem key={r.id} column={i % 3}>
-              <div className="red-flag-card block h-full border border-rule-soft bg-canvas p-6">
-                <div className="flex items-center gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-rule-soft text-ink-faint"
-                  >
-                    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="5" y="11" width="14" height="9" rx="1.5" />
-                      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                    </svg>
-                  </span>
-                  <span className="min-w-0 flex-1 font-serif text-[1rem] font-bold text-ink">
-                    Institution under review
-                  </span>
+              <div className="red-flag-card rf-redacted block h-full border border-rule-soft bg-canvas p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="type-label text-ink-faint">Case file</span>
+                  <span aria-hidden="true" className="rf-stamp-mark">Restricted</span>
                 </div>
-                <p className="type-caption mt-2 text-ink-muted">{RESTRICTED_LABEL}</p>
-                <span className="type-caption mt-2 block text-ink-faint">
+                <p className="mt-3 font-serif text-[1rem] font-bold text-ink">Institution under review</p>
+                <div aria-hidden="true" className="rf-redact mt-4">
+                  {redactionBars(r.id, r.reasons.length).map((w, k) => (
+                    <span key={k} className="rf-redact-bar" style={{ "--w": `${w}%`, "--k": k } as CSSProperties} />
+                  ))}
+                </div>
+                <p className="sr-only">{RESTRICTED_LABEL}</p>
+                <span className="type-caption mt-4 block text-ink-faint">
                   {r.reasons.length} review item{r.reasons.length === 1 ? "" : "s"} on record
                 </span>
               </div>
@@ -109,3 +118,4 @@ export function RedFlagList() {
     </ul>
   );
 }
+

@@ -1,8 +1,29 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
 
 import { CountUp } from "@/components/site/CountUp";
 import { FINDINGS, FINDINGS_UPDATED } from "@/components/notices/PreliminaryFindings";
 import { DISCRIMINATION_NOTICE } from "@/data/notices";
+import { useReveal } from "@/hooks/useReveal";
+import { cn } from "@/lib/utils";
+
+/** Decorative 10×10 grid: one dot per percentage point. */
+function Waffle({ value, delayMs }: { value: number; delayMs: number }) {
+  const { ref, visible } = useReveal<HTMLDivElement>();
+  const whole = Math.floor(value);
+  const frac = value - whole;
+  return (
+    <div ref={ref} aria-hidden="true" className={cn("fw", visible && "fw-on")} style={{ "--fd": `${delayMs}ms` } as CSSProperties}>
+      {Array.from({ length: 100 }, (_, i) => (
+        <i
+          key={i}
+          className={cn("fw-dot", i < whole && "fw-full", i === whole && frac >= 0.05 && "fw-part")}
+          style={{ "--i": i, "--p": i === whole ? frac : 0 } as CSSProperties}
+        />
+      ))}
+    </div>
+  );
+}
 
 /**
  * A separate, scope-labelled research module. Each figure stays with a short
@@ -45,6 +66,7 @@ export function FindingsBand() {
             </div>
             <div className="min-w-0 sm:mt-2">
               <p className="type-body mt-3 text-ink-muted">{f.short}</p>
+              <Waffle value={f.value} delayMs={400 + i * 160} />
               <p className="type-caption mt-3 border-t border-rule-soft pt-3 text-ink-muted">{f.detail}</p>
             </div>
           </li>
@@ -53,3 +75,4 @@ export function FindingsBand() {
     </section>
   );
 }
+

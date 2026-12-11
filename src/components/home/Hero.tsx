@@ -55,10 +55,12 @@ export function Hero() {
 
             <h1
               tabIndex={-1}
-              className="type-display home-hero-title mt-5 text-ink outline-none"
+              className="type-display measure mt-5 text-[#131a2c] outline-none"
               style={{ animationDelay: "var(--intro-reveal-delay)" }}
             >
-              The worst and the best of top high schools.
+              The worst and the best
+              <br />
+              of top high schools.
             </h1>
 
             <span aria-hidden="true" className="hero-rule mt-6 block h-px w-28 bg-gold md:w-40" />
@@ -222,3 +224,4 @@ function StatCell({
     </div>
   );
 }
+

@@ -2026,7 +2026,6 @@ body {
 .home-editorial-footer { --ink: #0f2342; --ink-inverse: #faf8f3; --gold: #a68332; --bronze: #a68332; --bronze-ink: #d0b16f; }
 .home-editorial .madison-hero { padding-block: clamp(2.5rem,6vw,5rem); }
 .home-editorial .madison-hero::before { opacity: .23; }
-.home-hero-title { max-width: 13ch; font-size: clamp(2.8rem,7.2vw,6rem); line-height: 1.12; text-wrap: balance; }
 .home-primary-cta { min-height: 3.25rem; border: 1px solid var(--gold); background: var(--gold); padding-inline: 1.25rem; color: #101b2c; }
 .home-primary-cta:hover { background: #d0b16f; }
 .home-primary-cta span { margin-left: .45rem; }
@@ -2193,3 +2192,63 @@ html[data-theme="dark"] .red-flag-collection-page::before { background-color: va
 .rk-swap-late { animation-duration: .7s; animation-delay: .08s; }
 .red-flag-collection-page::before { animation: rk-wash-in .7s ease both; }
 @media (prefers-reduced-motion: reduce) { .rk-swap, .red-flag-collection-page::before { animation: none; } }
+
+/* Prototype: redacted case-file cards + findings waffle */
+.red-flag-card.rf-redacted { border-radius: 2px; }
+.rf-stamp-mark {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border: 2px solid rgb(201 164 92 / 0.85);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  opacity: 0;
+}
+.rf-reveal-on .rf-stamp-mark { animation: rf-stamp-rot 520ms var(--ease-brand) 650ms both; }
+@keyframes rf-stamp-rot {
+  0% { opacity: 0; transform: rotate(-6deg) scale(1.7); }
+  60% { opacity: 1; transform: rotate(-6deg) scale(0.96); }
+  100% { opacity: 1; transform: rotate(-6deg) scale(1); }
+}
+.rf-redact { display: grid; gap: 0.45rem; }
+.rf-redact-bar {
+  position: relative;
+  display: block;
+  height: 0.8rem;
+  background: repeating-linear-gradient(90deg, rgb(244 236 216 / 0.3) 0 5px, transparent 5px 8px) center / 100% 0.3rem no-repeat;
+}
+.rf-redact-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w);
+  background: #05080f;
+  box-shadow: 0 0 0 1px rgb(201 164 92 / 0.25);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 520ms var(--ease-brand);
+  transition-delay: calc(250ms + var(--k, 0) * 110ms);
+}
+.rf-reveal-on .rf-redact-bar::after { transform: scaleX(1); }
+.fw {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(1.5px, 0.5vw, 3px);
+  width: 100%;
+  max-width: 7.5rem;
+  margin-top: 0.9rem;
+}
+.fw-dot { aspect-ratio: 1; border-radius: 50%; background: rgb(19 26 44 / 0.12); transition: background-color 260ms var(--ease-brand); }
+.fw-on .fw-full, .fw-on .fw-part { transition-delay: calc(var(--fd, 0ms) + var(--i) * 9ms); }
+.fw-on .fw-full { background: var(--bronze-ink); }
+.fw-on .fw-part { background: color-mix(in srgb, var(--bronze-ink) calc(var(--p) * 100%), rgb(19 26 44 / 0.12)); }
+@media (prefers-reduced-motion: reduce) {
+  .rf-stamp-mark { opacity: 1; animation: none !important; }
+  .rf-redact-bar::after { transform: scaleX(1); transition: none; }
+  .fw-dot { transition: none; transition-delay: 0ms !important; }
+}
+
