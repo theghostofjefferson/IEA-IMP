@@ -6,7 +6,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { Rule, AccentRule } from "@/components/site/Rule";
 import { Button } from "@/components/ui/button";
 import { TeamCard } from "@/components/site/TeamCard";
-import { hidesAllNames, hidesLeadership, isHiddenName, RESTRICTIONS, shownName } from "@/config/restrictions";
+import { hidesAllNames, hidesLeadership, RESTRICTIONS, shownName } from "@/config/restrictions";
 import { MissionBand } from "@/components/home/MissionBand";
 import { ResearchRecord } from "@/components/home/ResearchRecord";
 import { InstitutionalStructure } from "@/components/home/InstitutionalStructure";
@@ -170,8 +170,8 @@ export function AboutPage() {
           <TierHeader label="Founders" className="!mt-8" />
           {hidesAllNames() || hidesLeadership() ? (
             <p className="about-marginalia mb-6 mt-5 max-w-[40rem] type-caption text-ink-muted">
-              Member names are withheld under the current personnel notice. Roles and former-member
-              status remain visible{RESTRICTIONS.blurMemberPhotos ? ", and portraits are blurred." : "."}{" "}
+              Founder names remain subject to the current personnel notice. The roster below lists
+              other team members by name and role{RESTRICTIONS.blurMemberPhotos ? "; founder portraits are blurred." : "."}{" "}
               <Link to="/notices#restrictions" className="text-bronze-ink underline underline-offset-4">Read the notice</Link>.
               {" "}The Office of the Founder has also issued a notice on personnel changes{" "}
               <Link to="/notices#personnel" className="text-bronze-ink underline underline-offset-4">here</Link>.
@@ -449,16 +449,13 @@ function MemberRoster() {
             <h3 className="type-label text-bronze-ink">{tier.label}</h3>
             <ul className="roster-list">
               {members.map((member) => {
-                const hidden = hidesAllNames() || isHiddenName(member.name);
                 const former = FORMER_MEMBER_IDS.has(member.id);
                 const hasProfile = contributors.some((contributor) => contributor.id === member.id);
                 const profilePath = hasProfile ? profilePathByName(member.name) : undefined;
                 return (
                   <li key={member.id} className="roster-row">
                     <span className="roster-person">
-                      {hidden ? (
-                        <span aria-label="Name withheld" className="roster-redaction" />
-                      ) : profilePath ? (
+                      {profilePath ? (
                         <Link to={profilePath}>{member.name}</Link>
                       ) : member.name}
                     </span>
