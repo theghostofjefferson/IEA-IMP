@@ -99,9 +99,8 @@ export function TimetableResearchPage() {
               An institutional research initiative examining the implications of prolonged mandatory school attendance,
               its effects on students, and the educational outcomes it produces.
             </p>
-            <dl className="mt-8 grid max-w-[44rem] grid-cols-2 gap-x-6 gap-y-4 border-y border-ink py-4 sm:grid-cols-4">
+            <dl className="mt-8 grid max-w-[44rem] grid-cols-2 gap-x-6 gap-y-4 border-y border-ink py-4 sm:grid-cols-3">
               {[
-                ["Reference", "IEA/2026/05"],
                 ["Type", "Research initiative"],
                 ["Status", "Ongoing: Phase I of IV"],
                 ["Findings", "None published"],

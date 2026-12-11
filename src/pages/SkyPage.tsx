@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 export function SkyPage() {
   const navigate = useNavigate();
   const reduced = useReducedMotion();
-  const stars = useMemo(buildStars, []);
+  const stars = useMemo(() => buildStars(), []);
   const [hovered, setHovered] = useState<(Hovered & { via: "mouse" | "touch" }) | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
 

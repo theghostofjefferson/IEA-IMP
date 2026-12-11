@@ -1,4 +1,4 @@
-import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 
 import { RankCell, SchoolCell } from "@/components/rankings/SchoolCell";
 import { OverallCell, ScoreCell } from "@/components/rankings/ScoreCell";
@@ -55,7 +55,10 @@ export function RankingsTable({
 
   // Arm before first paint, so rows never flash visible and then hide.
   const [armed, setArmed] = useState(false);
-  useLayoutEffect(() => setArmed(true), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setArmed(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const bodyRef = useRef<HTMLTableSectionElement>(null);
   useEffect(() => {

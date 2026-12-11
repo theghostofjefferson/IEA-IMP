@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { useReveal } from "@/hooks/useReveal";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
  * A figure that counts up to `to` the first time it scrolls into view.
@@ -27,17 +28,11 @@ export function CountUp({
   className?: string;
 }) {
   const { ref, visible } = useReveal<HTMLSpanElement>();
+  const reducedMotion = useReducedMotion();
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (!visible) return;
-    const reduce =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setValue(to);
-      return;
-    }
+    if (!visible || reducedMotion) return;
     let raf = 0;
     let start = 0;
     const tick = (now: number) => {
@@ -51,12 +46,12 @@ export function CountUp({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [visible, to, durationMs, delayMs, decimals]);
+  }, [visible, reducedMotion, to, durationMs, delayMs, decimals]);
 
   return (
     <span ref={ref} aria-label={`${to}${suffix}`} className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
       <span aria-hidden="true">
-        {value.toFixed(decimals)}
+        {(reducedMotion ? to : value).toFixed(decimals)}
         {suffix}
       </span>
     </span>

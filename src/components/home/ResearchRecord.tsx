@@ -4,20 +4,20 @@ import { Reveal } from "@/components/site/Reveal";
 import { formatDate } from "@/lib/format";
 import { meta } from "@/lib/data";
 
-type Row = { ref: string; title: string; type: string; status: string; kind: "published" | "ongoing"; to: string };
+type Row = { title: string; type: string; status: string; kind: "published" | "ongoing"; to: string };
 
 /**
  * The research record: every publication and inquiry in one register, with
- * published work marked apart from work still under way. Reference numbers are
- * the Institute's own filing labels, assigned in the order listed.
+ * published work marked apart from work still under way. Types and statuses
+ * are descriptive labels; this register does not invent document numbers.
  */
 export function ResearchRecord() {
   const rows: Row[] = [
-    { ref: "IEA/2026/01", title: `The Ranking, Edition ${meta.edition}`, type: "Ranking", status: `Published ${formatDate(meta.publicationDate)}`, kind: "published", to: "/rankings" },
-    { ref: "IEA/2026/02", title: "Annual Report 2026", type: "Report", status: "In preparation. Not yet published", kind: "ongoing", to: "/reports" },
-    { ref: "IEA/2026/03", title: "Methodology", type: "Methods", status: "Published", kind: "published", to: "/methodology" },
-    { ref: "IEA/2026/04", title: "Nationwide inquiry into school discrimination", type: "Inquiry", status: "Preliminary findings published; final stage", kind: "ongoing", to: "/notices#discrimination" },
-    { ref: "IEA/2026/05", title: "Extended school timetables and student welfare", type: "Research initiative", status: "Ongoing: Phase I of IV. No findings published", kind: "ongoing", to: "/research/school-timetables" },
+    { title: `The Ranking, Edition ${meta.edition}`, type: "Ranking", status: `Published ${formatDate(meta.publicationDate)}`, kind: "published", to: "/rankings" },
+    { title: "Annual Report 2026", type: "Report", status: "In preparation. Not yet published", kind: "ongoing", to: "/reports" },
+    { title: "Methodology", type: "Methods", status: "Published", kind: "published", to: "/methodology" },
+    { title: "Nationwide inquiry into school discrimination", type: "Inquiry", status: "Preliminary findings published; final stage", kind: "ongoing", to: "/notices#discrimination" },
+    { title: "Extended school timetables and student welfare", type: "Research initiative", status: "Ongoing: Phase I of IV. No findings published", kind: "ongoing", to: "/research/school-timetables" },
   ];
 
   return (
@@ -30,17 +30,15 @@ export function ResearchRecord() {
 
         <ul className="ih-reg">
           <li aria-hidden="true" className="ih-reg-head">
-            <span>Reference</span>
-            <span>Title</span>
             <span>Type</span>
+            <span>Title</span>
             <span>Status</span>
           </li>
           {rows.map((r) => (
-            <li key={r.ref} className="ih-row">
+            <li key={r.title} className="ih-row">
               <Link to={r.to}>
-                <span className="ih-ref">{r.ref}</span>
-                <span className="ih-rtitle">{r.title}</span>
                 <span className="ih-rtype">{r.type}</span>
+                <span className="ih-rtitle">{r.title}</span>
                 <span className="ih-status" data-kind={r.kind}>{r.status}</span>
               </Link>
             </li>
