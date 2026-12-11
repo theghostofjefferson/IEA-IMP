@@ -15,7 +15,7 @@
 :root {
   color-scheme: light;
 
-  --home-navy: #0f2342;
+  --home-navy: #131a2c;
 
   /* Surfaces — one step up from canvas, always warmer than white */
   --canvas: #f4ecd8;
@@ -2002,8 +2002,8 @@ body {
   --ink-muted: #2c3e58;
   --ink-faint: #5a677a;
   --ink-inverse: #faf8f3;
-  --rule: #0f2342;
-  --rule-soft: rgb(15 35 66 / .14);
+  --rule: var(--home-navy);
+  --rule-soft: rgb(19 26 44 / .14);
   --rule-strong: #a68332;
   --bronze: #a68332;
   --gold: #a68332;
@@ -2014,7 +2014,7 @@ body {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.home-masthead { --canvas: #faf8f3; --surface: #f3efe6; --ink: var(--home-navy); --ink-muted: #2c3e58; --rule-soft: rgb(15 35 66 / .14); --bronze: #a68332; --bronze-ink: #76591d; --bronze-wash: #f3efe6; }
+.home-masthead { --canvas: #faf8f3; --surface: #f3efe6; --ink: var(--home-navy); --ink-muted: #2c3e58; --rule-soft: rgb(19 26 44 / .14); --bronze: #a68332; --bronze-ink: #76591d; --bronze-wash: #f3efe6; }
 .home-editorial-footer { font-variant-numeric: tabular-nums; }
 .home-editorial-footer a[href^="mailto:"] { overflow-wrap: anywhere; }
 .home-editorial .type-body,
