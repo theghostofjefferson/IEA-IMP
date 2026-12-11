@@ -8,7 +8,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { ScoreBar } from "@/components/data-display/ScoreBar";
 import { StatBlock } from "@/components/data-display/StatBlock";
 import { bandColor } from "@/lib/scoring";
-import { formatDate } from "@/lib/format";
+import { formatCountPlus, formatDate } from "@/lib/format";
 import { hidesUnderReview, UNDER_REVIEW_NOTE } from "@/config/restrictions";
 import { meta, redFlags, schools, totalSchools } from "@/lib/data";
 
@@ -44,33 +44,58 @@ export function Hero() {
     <section>
       <div className="madison-hero on-dark">
         <div className="animate-[page-settle_420ms_cubic-bezier(0.16,1,0.3,1)_both]">
-          <div className="min-w-0">
-            <div className="mb-5 flex max-w-full flex-wrap items-center gap-3">
-              <span className="accent-mark shrink-0" aria-hidden="true" />
-              <p className="type-label max-w-full text-[0.7rem] leading-snug tracking-[0.04em] text-gold sm:text-sm sm:tracking-[0.14em]">
-                Institute for Educational Accountability
+          <div className="home-cover-grid">
+            <div className="home-cover-copy min-w-0">
+              <div className="home-cover-kicker mb-5 flex max-w-full flex-wrap items-center gap-3">
+                <span className="accent-mark shrink-0" aria-hidden="true" />
+                <p className="type-label max-w-full text-[0.7rem] leading-snug tracking-[0.04em] text-gold sm:text-sm sm:tracking-[0.14em]">
+                  Institute for Educational Accountability
+                </p>
+              </div>
+              <span className="type-label text-bronze-ink">Edition {meta.edition}</span>
+
+              <h1
+                tabIndex={-1}
+                className="type-display home-hero-title measure mt-5 text-white outline-none"
+                style={{ animationDelay: "var(--intro-reveal-delay)" }}
+              >
+                The worst and the best
+                <br />
+                of top high schools.
+              </h1>
+
+              <span aria-hidden="true" className="hero-rule home-cover-rule mt-6 block h-px w-28 bg-gold md:w-40" />
+
+              <p className="type-body measure-snug mt-5 text-ink-muted">
+                An independent examination of Nepali schools, grounded in student testimony, field inquiry, and credible public sources.
               </p>
+              <div className="home-cover-actions mt-7 flex flex-wrap items-center gap-4">
+                <Button asChild size="lg" className="home-primary-cta w-full sm:w-auto">
+                  <Link to="/rankings">View the rankings <span aria-hidden="true">&rarr;</span></Link>
+                </Button>
+                <Link to="/methodology" className="home-cover-method type-ui text-ink-inverse/85 underline decoration-gold/70 underline-offset-4 hover:text-white">
+                  How the ranking works <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
             </div>
-            <span className="type-label text-bronze-ink">Edition {meta.edition}</span>
 
-            <h1
-              tabIndex={-1}
-              className="type-display home-hero-title measure mt-5 text-white outline-none"
-              style={{ animationDelay: "var(--intro-reveal-delay)" }}
-            >
-              The worst and the best
-              <br />
-              of top high schools.
-            </h1>
-
-            <span aria-hidden="true" className="hero-rule mt-6 block h-px w-28 bg-gold md:w-40" />
-
-            <p className="type-body measure-snug mt-5 text-ink-muted">
-              Highlighting the reality of high schools in Nepal beyond what they advertise.
-            </p>
-            <Button asChild size="lg" className="home-primary-cta mt-7 w-full sm:w-auto">
-              <Link to="/rankings">View the rankings <span aria-hidden="true">&rarr;</span></Link>
-            </Button>
+            <aside className="home-cover-register" aria-label="The ranking edition at a glance">
+              <div className="home-cover-register-head">
+                <span className="type-label">Research record</span>
+                <span aria-hidden="true">IEA / {meta.edition}</span>
+              </div>
+              <dl className="home-cover-stats">
+                <div>
+                  <dt>Institutions rated</dt>
+                  <dd>{totalSchools}</dd>
+                </div>
+                <div>
+                  <dt>Ranking outreach</dt>
+                  <dd>{formatCountPlus(meta.totalResponses)}</dd>
+                </div>
+              </dl>
+              <p>Student experience, examined through an independent research record.</p>
+            </aside>
           </div>
         </div>
       </div>

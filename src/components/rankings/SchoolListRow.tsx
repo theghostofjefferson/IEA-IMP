@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
 
 import { Monogram } from "@/components/data-display/Monogram";
@@ -5,6 +6,8 @@ import { ScoreBar } from "@/components/data-display/ScoreBar";
 import { band } from "@/lib/scoring";
 import type { School } from "@/lib/types";
 import { cn } from "@/lib/utils";
+
+const BAR_TONE = { strong: "bg-band-strong", fair: "bg-band-fair", weak: "bg-band-weak" } as const;
 
 /**
  * The mobile representation of a ranking row.
@@ -76,19 +79,24 @@ export function SchoolListRow({ school }: { school: School }) {
 }
 
 function Metric({ label, value }: { label: string; value: number }) {
+  const tone = value >= 75 ? "strong" : value >= 50 ? "fair" : "weak";
   return (
-    <div className="flex flex-col gap-0.5">
+    <div className="rk-mobile-metric flex min-w-0 flex-col gap-0.5">
       <dt className="type-caption text-ink-faint">{label}</dt>
       <dd
         className={cn(
           "type-numeric-sm",
-          value >= 75 && "text-band-strong",
-          value >= 50 && value < 75 && "text-band-fair",
-          value < 50 && "text-band-weak",
+          tone === "strong" && "text-band-strong",
+          tone === "fair" && "text-band-fair",
+          tone === "weak" && "text-band-weak",
         )}
       >
         {value.toFixed(0)}
       </dd>
+      <span className="rk-mobile-meter" aria-hidden="true">
+        <span className={BAR_TONE[tone]} style={{ "--metric-value": `${Math.max(0, Math.min(100, value))}%` } as CSSProperties} />
+      </span>
     </div>
   );
 }
+

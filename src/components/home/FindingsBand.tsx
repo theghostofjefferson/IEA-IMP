@@ -7,20 +7,17 @@ import { DISCRIMINATION_NOTICE } from "@/data/notices";
 import { useReveal } from "@/hooks/useReveal";
 import { cn } from "@/lib/utils";
 
-/** Decorative 10×10 grid: one dot per percentage point. */
-function Waffle({ value, delayMs }: { value: number; delayMs: number }) {
+/** A compact percentage meter that fills once the finding enters view. */
+function FindingMeter({ value, delayMs }: { value: number; delayMs: number }) {
   const { ref, visible } = useReveal<HTMLDivElement>();
-  const whole = Math.floor(value);
-  const frac = value - whole;
   return (
-    <div ref={ref} aria-hidden="true" className={cn("fw", visible && "fw-on")} style={{ "--fd": `${delayMs}ms` } as CSSProperties}>
-      {Array.from({ length: 100 }, (_, i) => (
-        <i
-          key={i}
-          className={cn("fw-dot", i < whole && "fw-full", i === whole && frac >= 0.05 && "fw-part")}
-          style={{ "--i": i, "--p": i === whole ? frac : 0 } as CSSProperties}
-        />
-      ))}
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={cn("home-finding-meter", visible && "home-finding-meter--on")}
+      style={{ "--meter-value": `${value}%`, "--meter-delay": `${delayMs}ms` } as CSSProperties}
+    >
+      <span />
     </div>
   );
 }
@@ -54,7 +51,7 @@ export function FindingsBand() {
         {FINDINGS.filter((f) => f.home).map((f, i) => (
           <li
             key={f.value}
-            className="home-finding-card"
+            className={cn("home-finding-card", i === 0 && "home-finding-card--lead")}
           >
             <div className="min-w-0">
               <p className="type-caption text-xs uppercase tracking-[0.08em] text-ink-muted">
@@ -66,7 +63,7 @@ export function FindingsBand() {
             </div>
             <div className="min-w-0 sm:mt-2">
               <p className="type-body mt-3 text-ink-muted">{f.short}</p>
-              <Waffle value={f.value} delayMs={400 + i * 160} />
+              <FindingMeter value={f.value} delayMs={400 + i * 160} />
               <p className="type-caption mt-3 border-t border-rule-soft pt-3 text-ink-muted">{f.detail}</p>
             </div>
           </li>
