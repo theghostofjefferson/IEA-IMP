@@ -2343,3 +2343,18 @@ html[data-theme="dark"] .red-flag-collection-page::before { background-color: va
   .school-hero-score > .type-caption { grid-column: 1; align-self: start; text-align: left; }
 }
 
+
+
+/* Cover "research record": quieter and smaller, set on the photograph rather than boxed over it. */
+.home-cover-register { max-width: 19rem; border-top: 1px solid rgb(208 177 111 / .45); border-bottom: 0; background: none; backdrop-filter: none; padding: .8rem 0 0; }
+.home-cover-register-head { font-size: .6rem; opacity: .85; }
+.home-cover-stats { gap: 1.1rem; margin-top: .75rem; }
+.home-cover-stats > div { border-left-width: 1px; padding-left: .6rem; }
+.home-cover-stats dt { font-size: .58rem; color: rgb(250 248 243 / .6); }
+.home-cover-stats dd { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
+.home-cover-register > p { margin-top: .7rem; border-top: 0; padding-top: 0; font-size: .72rem; color: rgb(250 248 243 / .62); }
+@media (max-width: 47.99rem) {
+  .home-cover-register { max-width: none; padding: .65rem 0 0; }
+  .home-cover-stats dd { font-size: 1.2rem; }
+  .home-cover-register > p { display: none; }
+}

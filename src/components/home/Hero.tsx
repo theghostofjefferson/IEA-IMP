@@ -3,12 +3,10 @@ import { Link, useLocation, useNavigate } from "react-router";
 
 import { Button } from "@/components/ui/button";
 import { FindingsBand } from "@/components/home/FindingsBand";
-import { CountUp } from "@/components/site/CountUp";
 import { Reveal } from "@/components/site/Reveal";
 import { ScoreBar } from "@/components/data-display/ScoreBar";
-import { StatBlock } from "@/components/data-display/StatBlock";
 import { bandColor } from "@/lib/scoring";
-import { formatCountPlus, formatDate } from "@/lib/format";
+import { formatCountPlus } from "@/lib/format";
 import { hidesUnderReview, UNDER_REVIEW_NOTE } from "@/config/restrictions";
 import { meta, redFlags, schools, totalSchools } from "@/lib/data";
 
@@ -105,22 +103,9 @@ export function Hero() {
         <FindingsBand />
       </Reveal>
 
-      {/* Stats as a ruled row. */}
+      {/* The ranking's headline figures sit in the cover's research record above; one caption on scope here. */}
       <Reveal className="min-w-0" delayMs={60}>
-        <div className="home-ranking-heading mt-12">
-          <div>
-            <p className="type-label text-bronze-ink">The Ranking · Edition {meta.edition}</p>
-            <h2 className="type-heading mt-2 text-ink">The ranking, in brief</h2>
-          </div>
-          <p className="home-scope-note">A separate study of discrimination is reported above; its 120 submissions are not part of this ranking’s outreach total.</p>
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-0 border-y border-rule-soft md:grid-cols-4">
-          <StatCell value={<CountUp to={totalSchools} />} label="schools rated" />
-          <StatCell value={<CountUp to={meta.totalResponses} suffix="+" delayMs={120} />} label="ranking research outreach" border />
-          <StatCell value={<CountUp to={redFlags.length} delayMs={240} />} label="under review" border />
-          <StatCell value={formatDate(meta.publicationDate)} label="ranking published" border />
-        </div>
-        <p className="type-caption measure mt-3 text-ink-faint">
+        <p className="type-caption measure mt-8 text-ink-faint">
           The ranking is not a verdict on which school is academically best. It is one part of our method for showing
           what students say these schools are really like.{" "}
           <Link
@@ -227,26 +212,3 @@ export function Hero() {
     </section>
   );
 }
-
-function StatCell({
-  value,
-  label,
-  border = false,
-}: {
-  value: React.ReactNode;
-  label: string;
-  border?: boolean;
-}) {
-  return (
-    <div
-      className={
-        border
-          ? "border-t border-rule-soft px-4 py-5 md:border-l md:border-t-0"
-          : "px-4 py-5 md:border-t-0"
-      }
-    >
-      <StatBlock value={value} label={label} />
-    </div>
-  );
-}
-
