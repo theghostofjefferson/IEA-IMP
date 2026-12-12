@@ -20,6 +20,14 @@ export type WorkItem = {
 
 export const WORK: readonly WorkItem[] = [
   {
+    id: "national-research",
+    title: "National empirical research initiative",
+    status: "Preparing to commence",
+    stage: 0,
+    text: "An extensive empirical research initiative, with the objective of reaching thousands of students across Nepal through systematic data collection, structured student participation and quantitative analysis. Details of the methodology and implementation will follow.",
+    link: { to: "/notices#national-research", label: "Read the notice" },
+  },
+  {
     id: "inquiry",
     title: "Nationwide inquiry into school discrimination",
     status: "Final stage",
@@ -93,6 +101,7 @@ export const WORK: readonly WorkItem[] = [
 
 /** What has happened, newest first. */
 export const UPDATES: readonly { date: string; dateLabel: string; text: string; link?: { to: string; label: string } }[] = [
+  { date: "2026-12-12", dateLabel: "12 December 2026", text: "The Office of the Founder announced that the Institute is preparing to commence a national empirical research initiative, aiming to reach thousands of students across Nepal.", link: { to: "/notices#national-research", label: "Notice" } },
   { date: "2026-12-06", dateLabel: "6 December 2026", text: "We are in talks with the National Human Rights Commission to create a pathway for the Institute to send reports of serious misconduct to it directly, almost like a student helpline." },
   { date: "2026-12-06", dateLabel: "6 December 2026", text: "We have developed three litigation strategies, which will be filed as public interest litigation." },
   { date: "2026-12-05", dateLabel: "5 December 2026", text: "We filed a formal complaint with the College Board over SAT testing conditions at St. Xavier’s College, Nepal. We await its official response.", link: { to: "/notices#college-board", label: "Notice" } },
