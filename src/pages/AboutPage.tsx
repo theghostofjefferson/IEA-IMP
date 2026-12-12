@@ -6,11 +6,10 @@ import { Reveal } from "@/components/site/Reveal";
 import { Rule, AccentRule } from "@/components/site/Rule";
 import { Button } from "@/components/ui/button";
 import { TeamCard } from "@/components/site/TeamCard";
-import { hidesAllNames, hidesLeadership, RESTRICTIONS, shownName } from "@/config/restrictions";
+import { abbreviateName, hidesAllNames, hidesLeadership, RESTRICTIONS, shownName } from "@/config/restrictions";
 import { MissionBand } from "@/components/home/MissionBand";
 import { ResearchRecord } from "@/components/home/ResearchRecord";
 import { InstitutionalStructure } from "@/components/home/InstitutionalStructure";
-import { TierHeader } from "@/components/about/TierHeader";
 import { CountUp } from "@/components/site/CountUp";
 import { useReveal } from "@/hooks/useReveal";
 import { useCardSpotlight } from "@/hooks/useCardSpotlight";
@@ -167,34 +166,30 @@ export function AboutPage() {
           <div ref={teamRef}>
           <AboutSectionHeader label="People and roles" title="The team" lede="Leadership and working groups, arranged by institutional tier." />
 
-          <TierHeader label="Founders" className="!mt-8" />
-          {hidesAllNames() || hidesLeadership() ? (
-            <p className="about-marginalia mb-6 mt-5 max-w-[40rem] type-caption text-ink-muted">
-              Founder names remain subject to the current personnel notice. The roster below lists
-              other team members by name and role{RESTRICTIONS.blurMemberPhotos ? "; founder portraits are blurred." : "."}{" "}
-              <Link to="/notices#restrictions" className="text-bronze-ink underline underline-offset-4">Read the notice</Link>.
-              {" "}The Office of the Founder has also issued a notice on personnel changes{" "}
-              <Link to="/notices#personnel" className="text-bronze-ink underline underline-offset-4">here</Link>.
-            </p>
-          ) : null}
-          <section className="relative mb-6 md:mb-10">
-            <div className="absolute inset-0 -z-10 bg-bronze-soft/40 rounded-2xl blur-3xl" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
-              <div className="founder-profile-card founder-profile-card--liberte md:col-start-1">
+          <section className="roster-tier founder-tier" aria-label="Founders">
+            <h3 className="type-label text-bronze-ink">Founders</h3>
+            {hidesAllNames() || hidesLeadership() ? (
+              <p className="about-marginalia mb-6 mt-5 max-w-[40rem] type-caption text-ink-muted">
+                Founder names remain subject to the current personnel notice. The roster below lists
+                other team members by name and role{RESTRICTIONS.blurMemberPhotos ? "; founder portraits are blurred." : "."}{" "}
+                <Link to="/notices#restrictions" className="text-bronze-ink underline underline-offset-4">Read the notice</Link>.
+                {" "}The Office of the Founder has also issued a notice on personnel changes{" "}
+                <Link to="/notices#personnel" className="text-bronze-ink underline underline-offset-4">here</Link>.
+              </p>
+            ) : null}
+            <div className="founder-pair">
+              <div className="founder-slot">
                 <TeamCard
                   name="Eron Subedi" to={profilePathByName("Eron Subedi")}
                   role="Founder, Executive Chairman & Chief of Investigations"
                   featured
                   restricted={hidesLeadership()}
                 />
-                <Button
-                  onClick={() => setLetter("founder")}
-                  className="bg-letter text-ink-inverse hover:bg-letter-deep active:bg-letter-deep"
-                >
-                  Message from founder
-                </Button>
+                <button type="button" className="founder-letter" onClick={() => setLetter("founder")}>
+                  Message from the founder <span aria-hidden="true">&rarr;</span>
+                </button>
               </div>
-              <div className="founder-profile-card founder-profile-card--president md:col-start-2">
+              <div className="founder-slot">
                 <TeamCard
                   name="Yogeshwor Sharma" to={profilePathByName("Yogeshwor Sharma")}
                   role="Co-Founder, President, & Head of Operations"
@@ -202,12 +197,9 @@ export function AboutPage() {
                   photo={photoByName.get("Yogeshwor Sharma")}
                   restricted={hidesLeadership()}
                 />
-                <Button
-                  onClick={() => setLetter("president")}
-                  className="bg-letter text-ink-inverse hover:bg-letter-deep active:bg-letter-deep"
-                >
-                  Message from president
-                </Button>
+                <button type="button" className="founder-letter" onClick={() => setLetter("president")}>
+                  Message from the president <span aria-hidden="true">&rarr;</span>
+                </button>
               </div>
             </div>
           </section>
@@ -456,8 +448,8 @@ function MemberRoster() {
                   <li key={member.id} className="roster-row">
                     <span className="roster-person">
                       {profilePath ? (
-                        <Link to={profilePath}>{member.name}</Link>
-                      ) : member.name}
+                        <Link to={profilePath}>{abbreviateName(member.name)}</Link>
+                      ) : abbreviateName(member.name)}
                     </span>
                     <span className="roster-role">{member.role}</span>
                     <span className={"roster-status " + (former ? "roster-status--former" : "")}>

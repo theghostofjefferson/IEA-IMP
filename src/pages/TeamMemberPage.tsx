@@ -17,7 +17,7 @@ import {
   profiles,
   type MemberProfile,
 } from "@/data/profiles";
-import { photoBlurClass, isHiddenPerson } from "@/config/restrictions";
+import { abbreviateName, photoBlurClass, isHiddenPerson } from "@/config/restrictions";
 import { applySeo, memberSeo } from "@/lib/seo";
 import type { Contributor } from "@/lib/types";
 import { NotFoundPage } from "@/pages/NotFoundPage";
@@ -79,14 +79,14 @@ function MemberDetail({ member }: { member: Contributor }) {
             {idx > 0 ? (
               <Link to={profilePath(all[idx - 1]!.id)!} className="mp-pn text-left">
                 <span className="type-label text-ink-faint">&larr; Previous</span>
-                <span className="mt-1 block font-serif text-lg font-bold text-ink">{all[idx - 1]!.name}</span>
+                <span className="mt-1 block font-serif text-lg font-bold text-ink">{abbreviateName(all[idx - 1]!.name)}</span>
                 <span className="type-caption text-ink-muted">{all[idx - 1]!.role}</span>
               </Link>
             ) : <span />}
             {idx < all.length - 1 ? (
               <Link to={profilePath(all[idx + 1]!.id)!} className="mp-pn text-right sm:col-start-2">
                 <span className="type-label text-ink-faint">Next &rarr;</span>
-                <span className="mt-1 block font-serif text-lg font-bold text-ink">{all[idx + 1]!.name}</span>
+                <span className="mt-1 block font-serif text-lg font-bold text-ink">{abbreviateName(all[idx + 1]!.name)}</span>
                 <span className="type-caption text-ink-muted">{all[idx + 1]!.role}</span>
               </Link>
             ) : null}
@@ -101,7 +101,7 @@ function MemberDetail({ member }: { member: Contributor }) {
 
 function StandardHeader({ member, profile }: { member: Contributor; profile: MemberProfile }) {
   const photo = memberPhoto(member);
-  const words = member.name.split(" ");
+  const words = abbreviateName(member.name).split(" ");
   const initials = words.map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   return (
     <header className="mp-stage relative isolate overflow-hidden pt-10 md:pt-16">
@@ -115,7 +115,7 @@ function StandardHeader({ member, profile }: { member: Contributor; profile: Mem
           <div className={cn("tc-frame tc-frame--lg", isFormer(member.id) && "tc-frame--former")} style={{ ["--size" as string]: "clamp(11rem, 30vw, 17rem)" }}>
             <div className={cn("tc-inner", photo ? "bg-canvas" : "bg-sunken")}>
               {photo ? (
-                <img src={photo} alt={member.name} className={cn("tc-img", photoBlurClass())} />
+                <img src={photo} alt={abbreviateName(member.name)} className={cn("tc-img", photoBlurClass())} />
               ) : (
                 <div className="flex size-full items-center justify-center">
                   <Monogram name={member.name} size="xl" tone="neutral" />
@@ -172,7 +172,7 @@ function Details({ member, profile }: { member: Contributor; profile: MemberProf
           <div className="min-w-0">
             {hasBio ? (
               <>
-                <h2 className="type-label text-bronze-ink">About {member.name.split(" ")[0]}</h2>
+                <h2 className="type-label text-bronze-ink">About {abbreviateName(member.name)}</h2>
                 <div className="mt-5 max-w-[42rem] border-l-2 border-bronze/60 pl-5 md:pl-6">
                   {profile.bio!.map((para, i) => (
                     <p
@@ -193,7 +193,7 @@ function Details({ member, profile }: { member: Contributor; profile: MemberProf
               <div className="max-w-[42rem] border border-dashed border-rule-soft px-5 py-6">
                 <p className="type-label text-ink-faint">Profile in preparation</p>
                 <p className="type-body mt-2 text-ink-muted">
-                  A fuller profile for {member.name.split(" ")[0]} will be published here.
+                  A fuller profile for {abbreviateName(member.name)} will be published here.
                 </p>
               </div>
             ) : null}

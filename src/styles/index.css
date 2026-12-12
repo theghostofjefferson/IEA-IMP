@@ -2375,3 +2375,15 @@ html[data-theme="dark"] .red-flag-collection-page::before { background-color: va
   .nt-segs { width: 100%; gap: 2px; }
   .nt-seg { flex: 1; width: auto; height: 2px; border-radius: 0; background: rgb(244 236 216 / .12); }
 }
+
+
+/* Founders: set in the same ruled, ivory idiom as the roster beneath, with a
+   heavier bronze rule and larger portraits to mark the tier. */
+.founder-tier { margin-top: 1.75rem; }
+.founder-pair { display: grid; grid-template-columns: 1fr; margin-top: .75rem; border-top: 2px solid var(--bronze); border-bottom: 1px solid var(--rule-soft); background: var(--bronze-wash); }
+@media (min-width: 48rem) { .founder-pair { grid-template-columns: 1fr 1fr; } .founder-slot + .founder-slot { border-left: 1px solid var(--rule-soft); } }
+.founder-slot { display: flex; flex-direction: column; align-items: center; gap: .9rem; padding: 2rem 1.25rem 1.6rem; }
+@media (max-width: 47.99rem) { .founder-slot + .founder-slot { border-top: 1px solid var(--rule-soft); } }
+.founder-slot .tc-name { color: var(--ink); }
+.founder-letter { font-family: var(--font-sans); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--bronze-ink); background: none; border: 0; border-bottom: 1px solid var(--bronze); padding: .3rem 0; cursor: pointer; }
+.founder-letter:hover { color: var(--ink); border-color: var(--ink); }

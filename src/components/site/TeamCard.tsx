@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { cn } from "@/lib/utils";
 import { useReveal } from "@/hooks/useReveal";
 import { Monogram } from "@/components/data-display/Monogram";
-import { hidesAllNames, isHiddenName, photoBlurClass, RESTRICTED_LABEL, WITHHELD_NAME } from "@/config/restrictions";
+import { abbreviateName, hidesAllNames, isHiddenName, photoBlurClass, RESTRICTED_LABEL, WITHHELD_NAME } from "@/config/restrictions";
 
 /**
  * One person card.
@@ -48,6 +48,8 @@ export function TeamCard({
     name = WITHHELD_NAME;
     photo = undefined;
     to = undefined;
+  } else {
+    name = abbreviateName(name);
   }
 
   const content = (

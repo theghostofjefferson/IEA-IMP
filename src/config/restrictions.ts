@@ -113,9 +113,16 @@ export function isHiddenName(name: string): boolean {
   return !!c && isHiddenPerson(c.id);
 }
 
-/** The name to show for a member: the real one, or "Name withheld". */
+/** "John Smith" becomes "J Smith": first initial, then the rest of the name. Single names are left alone. */
+export function abbreviateName(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length < 2) return name;
+  return `${parts[0]![0]!.toUpperCase()} ${parts.slice(1).join(" ")}`;
+}
+
+/** The name to show for a member: first initial and surname, or "Name withheld". */
 export function shownName(name: string): string {
-  return isHiddenName(name) ? WITHHELD_NAME : name;
+  return isHiddenName(name) ? WITHHELD_NAME : abbreviateName(name);
 }
 
 /** Replace the hidden names inside a piece of prose. A no-op when the switch is off. */
