@@ -101,6 +101,7 @@ export const WORK: readonly WorkItem[] = [
 
 /** What has happened, newest first. */
 export const UPDATES: readonly { date: string; dateLabel: string; text: string; link?: { to: string; label: string } }[] = [
+  { date: "2026-12-12", dateLabel: "12 December 2026", text: "The Office of the Founder announced a revision to the school evaluation and ranking methodology: a general league ranking, adjusted for documented institutional deficiencies.", link: { to: "/notices#methodology-revision", label: "Notice" } },
   { date: "2026-12-12", dateLabel: "12 December 2026", text: "The Office of the Founder announced that the Institute is preparing to commence a national empirical research initiative, aiming to reach thousands of students across Nepal.", link: { to: "/notices#national-research", label: "Notice" } },
   { date: "2026-12-06", dateLabel: "6 December 2026", text: "We are in talks with the National Human Rights Commission to create a pathway for the Institute to send reports of serious misconduct to it directly, almost like a student helpline." },
   { date: "2026-12-06", dateLabel: "6 December 2026", text: "We have developed three litigation strategies, which will be filed as public interest litigation." },
