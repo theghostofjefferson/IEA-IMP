@@ -5,6 +5,7 @@ import { Container } from "@/components/site/Container";
 import { DiscriminationNotice } from "@/components/notices/DiscriminationNotice";
 import { CollegeBoardNotice } from "@/components/notices/CollegeBoardNotice";
 import { ConcernForm } from "@/components/site/ConcernForm";
+import { NationalResearchNotice } from "@/components/notices/NationalResearchNotice";
 import { TimetableNotice } from "@/components/notices/TimetableNotice";
 import { BoardNotice } from "@/components/notices/BoardNotice";
 import { RestrictionsNotice } from "@/components/notices/RestrictionsNotice";
@@ -139,6 +140,7 @@ export function NoticesPage() {
             ) : null}
 
             <div id="notice-panel" className="mt-8 flex min-w-0 scroll-mt-24 flex-col gap-5">
+              {selected === "national-research" && <NationalResearchNotice />}
               {selected === "timetable-research" && <TimetableNotice />}
               {selected === "college-board" && <CollegeBoardNotice />}
               {selected === "board" && <BoardNotice />}

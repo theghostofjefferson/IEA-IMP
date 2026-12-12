@@ -1,3 +1,11 @@
+/** The Office of the Founder's notice on the national empirical research initiative. */
+export const NATIONAL_RESEARCH_NOTICE = {
+  id: "national-research",
+  date: "2026-12-12",
+  dateLabel: "12 December 2026",
+  title: "On the Commencement of a National Empirical Research Initiative",
+} as const;
+
 /** Where the newest notice lives on /notices, and what the front page says about it. */
 export const DISCRIMINATION_NOTICE = {
   id: "discrimination",
@@ -63,6 +71,7 @@ export const TIMETABLE_NOTICE = {
 
 /** Every notice, newest first: the strip under the masthead, the home rotation and the Notices page all read this. */
 export const NOTICE_TICKER: readonly { id: string; kicker: string; dateLabel: string; title: string; line: string }[] = [
+  { id: NATIONAL_RESEARCH_NOTICE.id, kicker: "Office of the Founder", dateLabel: NATIONAL_RESEARCH_NOTICE.dateLabel, title: NATIONAL_RESEARCH_NOTICE.title, line: "An empirical research initiative to reach thousands of students across Nepal." },
   { id: TIMETABLE_NOTICE.id, kicker: "Research initiative", dateLabel: TIMETABLE_NOTICE.dateLabel, title: TIMETABLE_NOTICE.title, line: "Whether longer school hours produce benefits proportionate to their demands on students." },
   { id: COMPLAINT_NOTICE.id, kicker: "Formal complaint", dateLabel: COMPLAINT_NOTICE.dateLabel, title: COMPLAINT_NOTICE.title, line: "An examination is only as credible as the conditions under which it is taken." },
   { id: BOARD_NOTICE.id, kicker: "Office of the Founder", dateLabel: BOARD_NOTICE.dateLabel, title: BOARD_NOTICE.title, line: "\u201cIf men were angels, no government would be necessary.\u201d" },
