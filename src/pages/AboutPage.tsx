@@ -26,7 +26,6 @@ import { formatDate } from "@/lib/format";
 
 const FORMER_MEMBER_IDS = new Set([
   "prajjwal-dhakal",
-  "aishani-rai",
   "nischal-ghimire",
   "kaustuv-rimal",
   "aaditya-jha",
@@ -39,7 +38,7 @@ const FORMER_MEMBER_IDS = new Set([
 
 const TEAM_TIERS = [
   { label: "Leadership", ids: ["aarohan-baral", "s-lamichhane", "tikaram-sharma", "d-rijal", "prajjwal-dhakal"] },
-  { label: "Editorial and research leads", ids: ["aishani-rai", "ashmit-pandey", "abhinash-poudel", "krinjal-timalsina"] },
+  { label: "Editorial and research leads", ids: ["ashmit-pandey", "abhinash-poudel", "krinjal-timalsina"] },
   { label: "Research executives", ids: ["nischal-ghimire", "kaustuv-rimal", "aaditya-jha"] },
   { label: "Research analysts", ids: ["aadarsha-pandey", "piyush-joshi", "pratyush-neupane", "sambriddhi-bhattarai", "paul-thapa", "kashyap-shrestha"] },
   { label: "Other analysts", ids: ["sadbhab-timalsina"] },
