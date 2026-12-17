@@ -61,8 +61,8 @@ export const RESTRICTIONS = {
   attackMode: false,
   hideSchoolNames: false,
   hideAllMemberNames: true,
-  hideLeadershipNames: true,
-  hideUnderReview: true,
+  hideLeadershipNames: false,
+  hideUnderReview: false,
   blurMemberPhotos: true,
 };
 
@@ -102,21 +102,25 @@ export function hidesAllNames(): boolean {
 }
 
 export function isHiddenPerson(id: string): boolean {
-  if (RESTRICTIONS.hideAllMemberNames) return true;
-  return RESTRICTIONS.hideLeadershipNames && HIDDEN_PERSON_IDS.includes(id);
+  // The Founder and the Co-Founder follow their own switch, whatever the general one says.
+  if (HIDDEN_PERSON_IDS.includes(id)) return RESTRICTIONS.hideLeadershipNames;
+  return RESTRICTIONS.hideAllMemberNames;
 }
 
 /** Is this member's name withheld right now? Looks the person up by name. */
 export function isHiddenName(name: string): boolean {
-  if (RESTRICTIONS.hideAllMemberNames) return contributors.some((c) => c.name === name);
   const c = contributors.find((x) => x.name === name);
   return !!c && isHiddenPerson(c.id);
 }
 
-/** "John Smith" becomes "J Smith": first initial, then the rest of the name. Single names are left alone. */
+/**
+ * "John Smith" becomes "J Smith": first initial, then the rest of the name. The Founder and
+ * the Co-Founder are "Mr. Surname". Single names are left alone.
+ */
 export function abbreviateName(name: string): string {
   const parts = name.trim().split(/\s+/);
   if (parts.length < 2) return name;
+  if (HIDDEN_PERSON_NAMES.includes(name.trim())) return `Mr. ${parts.slice(1).join(" ")}`;
   return `${parts[0]![0]!.toUpperCase()} ${parts.slice(1).join(" ")}`;
 }
 
@@ -127,9 +131,15 @@ export function shownName(name: string): string {
 
 /** Replace the hidden names inside a piece of prose. A no-op when the switch is off. */
 export function redactNames(text: string): string {
-  if (!RESTRICTIONS.hideLeadershipNames && !RESTRICTIONS.hideAllMemberNames) return text;
-  const names = RESTRICTIONS.hideAllMemberNames ? contributors.map((c) => c.name) : HIDDEN_PERSON_NAMES;
-  return names.reduce((t, n) => t.split(n).join(WITHHELD_NAME), text);
+  const hidden = [
+    ...(RESTRICTIONS.hideAllMemberNames ? contributors.map((c) => c.name).filter((n) => !HIDDEN_PERSON_NAMES.includes(n)) : []),
+    ...(RESTRICTIONS.hideLeadershipNames ? HIDDEN_PERSON_NAMES : []),
+  ];
+  const scrubbed = hidden.reduce((t, n) => t.split(n).join(WITHHELD_NAME), text);
+  // Shown founders appear as "Mr. Surname" in prose too.
+  return RESTRICTIONS.hideLeadershipNames
+    ? scrubbed
+    : HIDDEN_PERSON_NAMES.reduce((t, n) => t.split(n).join(abbreviateName(n)), scrubbed);
 }
 
 /** Paths that stay reachable while `attackMode` is on. */

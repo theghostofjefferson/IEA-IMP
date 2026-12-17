@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { cn } from "@/lib/utils";
 import { useReveal } from "@/hooks/useReveal";
 import { Monogram } from "@/components/data-display/Monogram";
-import { abbreviateName, hidesAllNames, isHiddenName, photoBlurClass, RESTRICTED_LABEL, WITHHELD_NAME } from "@/config/restrictions";
+import { abbreviateName, isHiddenName, photoBlurClass, RESTRICTED_LABEL, WITHHELD_NAME } from "@/config/restrictions";
 
 /**
  * One person card.
@@ -43,7 +43,7 @@ export function TeamCard({
 }) {
   const { ref, visible } = useReveal<HTMLElement>();
   // Under `hideAllMemberNames` every card locks, whether or not the person is in `contributors`.
-  restricted = restricted || hidesAllNames() || isHiddenName(name);
+  restricted = restricted || isHiddenName(name);
   if (restricted) {
     name = WITHHELD_NAME;
     photo = undefined;

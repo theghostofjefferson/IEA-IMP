@@ -17,7 +17,7 @@ import {
   profiles,
   type MemberProfile,
 } from "@/data/profiles";
-import { abbreviateName, photoBlurClass, isHiddenPerson } from "@/config/restrictions";
+import { abbreviateName, photoBlurClass, isHiddenPerson, redactNames } from "@/config/restrictions";
 import { applySeo, memberSeo } from "@/lib/seo";
 import type { Contributor } from "@/lib/types";
 import { NotFoundPage } from "@/pages/NotFoundPage";
@@ -183,7 +183,7 @@ function Details({ member, profile }: { member: Contributor; profile: MemberProf
                           : "type-body-lg mt-4 text-ink-muted"
                       }
                     >
-                      {inline(para)}
+                      {inline(redactNames(para))}
                     </p>
                   ))}
                 </div>

@@ -1,4 +1,4 @@
-import { isHiddenPerson } from "@/config/restrictions";
+import { abbreviateName, isHiddenPerson } from "@/config/restrictions";
 import { INTRO_CONTRIBUTOR_SLOTS, SHOW_INTRO_PORTRAITS, introOverflow, introSlots } from "@/data/contributors";
 import { Monogram } from "@/components/data-display/Monogram";
 import { Portrait } from "@/components/data-display/Portrait";
@@ -42,7 +42,7 @@ export function ContributorStrip({ phase }: { phase: IntroPhase }) {
         aria-hidden="true"
       >
         {slots.map((person, i) => {
-          const name = person && !isHiddenPerson(person.id) ? person.name.trim() : "";
+          const name = person && !isHiddenPerson(person.id) ? abbreviateName(person.name.trim()) : "";
           const delay = 1250 + i * 40;
 
           return (

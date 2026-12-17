@@ -6,7 +6,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { Rule, AccentRule } from "@/components/site/Rule";
 import { Button } from "@/components/ui/button";
 import { TeamCard } from "@/components/site/TeamCard";
-import { abbreviateName, hidesAllNames, hidesLeadership, RESTRICTIONS, shownName } from "@/config/restrictions";
+import { abbreviateName, hidesLeadership, RESTRICTIONS, shownName } from "@/config/restrictions";
 import { MissionBand } from "@/components/home/MissionBand";
 import { ResearchRecord } from "@/components/home/ResearchRecord";
 import { InstitutionalStructure } from "@/components/home/InstitutionalStructure";
@@ -166,7 +166,7 @@ export function AboutPage() {
 
           <section className="roster-tier founder-tier" aria-label="Founders">
             <h3 className="type-label text-bronze-ink">Founders</h3>
-            {hidesAllNames() || hidesLeadership() ? (
+            {hidesLeadership() ? (
               <p className="about-marginalia mb-6 mt-5 max-w-[40rem] type-caption text-ink-muted">
                 Founder names remain subject to the current personnel notice. The roster below lists
                 other team members by name and role{RESTRICTIONS.blurMemberPhotos ? "; founder portraits are blurred." : "."}{" "}
