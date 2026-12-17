@@ -43,6 +43,22 @@ export function CollegeBoardNotice() {
         <div className="mx-auto flex max-w-[48rem] flex-col gap-6">
           <h2 className="type-title text-ink-inverse">{COMPLAINT_NOTICE.title}</h2>
 
+          <section aria-labelledby="cb-outcome" className="border-y border-gold/50 bg-gold/10 px-5 py-6 sm:px-7">
+            <p id="cb-outcome" className="type-label text-gold">
+              Outcome &middot; <time dateTime={COMPLAINT_NOTICE.outcomeDate}>{COMPLAINT_NOTICE.outcomeLabel}</time>
+            </p>
+            <p className="type-heading mt-3 font-normal leading-snug text-ink-inverse">
+              The College Board investigated and found the complaint to be valid.
+            </p>
+            <p className="type-body-lg mt-3 text-ink-inverse/90">
+              The student has been given the option of a refund for their test, should they want one. IEA welcomes the
+              College Board&rsquo;s response, and counts this as a successful outcome of the Institute&rsquo;s work on
+              behalf of students.
+            </p>
+          </section>
+
+          <h3 className="type-label mt-2 text-gold">The complaint, as filed</h3>
+
           <p className="type-heading font-normal leading-snug text-ink-inverse">
             An examination is only as credible as the conditions under which it is taken. Today, the Institute for
             Educational Accountability put that principle to the test.
@@ -53,7 +69,7 @@ export function CollegeBoardNotice() {
             St. Xavier&rsquo;s College, Nepal, during the {COMPLAINT_NOTICE.dateLabel} examination.
           </p>
 
-          <h3 className="type-label mt-2 text-gold">What we have asked for</h3>
+          <h3 className="type-label mt-2 text-gold">What we asked for</h3>
           <ul className="flex flex-col gap-4">
             {DEMANDS.map((d) => (
               <li key={d.lead} className="flex gap-3 border-t border-gold/25 pt-4">
@@ -76,7 +92,7 @@ export function CollegeBoardNotice() {
           </p>
 
           <p className="type-body-lg text-ink-inverse/90">
-            IEA now awaits an official response from the College Board. We will not look away while we wait.
+            IEA awaited an official response from the College Board. It has now been received, as set out above.
           </p>
         </div>
       </article>

@@ -60,9 +60,9 @@ export const WORK: readonly WorkItem[] = [
   {
     id: "college-board",
     title: "Complaint to the College Board",
-    status: "Awaiting response",
-    stage: 1,
-    text: "A formal complaint over SAT testing conditions at St. Xavier’s College, Nepal, filed on 5 December 2026. We have asked for an investigation, clarification of the testing regulations, and consideration of the student’s concerns, and we have stressed confidentiality and protection from repercussions.",
+    status: "Resolved",
+    stage: 3,
+    text: "A formal complaint over SAT testing conditions at St. Xavier’s College, Nepal, filed on 5 December 2026. The College Board investigated and found the complaint valid, and the student has been given the option of a refund for their test, should they want one.",
     link: { to: "/notices#college-board", label: "Read the notice" },
   },
   {
@@ -101,6 +101,7 @@ export const WORK: readonly WorkItem[] = [
 
 /** What has happened, newest first. */
 export const UPDATES: readonly { date: string; dateLabel: string; text: string; link?: { to: string; label: string } }[] = [
+  { date: "2026-12-17", dateLabel: "17 December 2026", text: "The College Board investigated our complaint and found it valid. The student has been given the option of a refund for their test, should they want one.", link: { to: "/notices#college-board", label: "Notice" } },
   { date: "2026-12-12", dateLabel: "12 December 2026", text: "The Office of the Founder announced a revision to the school evaluation and ranking methodology: a general league ranking, adjusted for documented institutional deficiencies.", link: { to: "/notices#methodology-revision", label: "Notice" } },
   { date: "2026-12-12", dateLabel: "12 December 2026", text: "The Office of the Founder announced that the Institute is preparing to commence a national empirical research initiative, aiming to reach thousands of students across Nepal.", link: { to: "/notices#national-research", label: "Notice" } },
   { date: "2026-12-06", dateLabel: "6 December 2026", text: "We are in talks with the National Human Rights Commission to create a pathway for the Institute to send reports of serious misconduct to it directly, almost like a student helpline." },

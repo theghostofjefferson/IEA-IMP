@@ -67,6 +67,8 @@ export const COMPLAINT_NOTICE = {
   date: "2026-12-05",
   dateLabel: "5 December 2026",
   title: "IEA Files Formal Complaint with College Board",
+  outcomeDate: "2026-12-17",
+  outcomeLabel: "17 December 2026",
 } as const;
 
 /** The announcement of the research initiative on extended school timetables. */
@@ -79,10 +81,10 @@ export const TIMETABLE_NOTICE = {
 
 /** Every notice, newest first: the strip under the masthead, the home rotation and the Notices page all read this. */
 export const NOTICE_TICKER: readonly { id: string; kicker: string; dateLabel: string; title: string; line: string }[] = [
+  { id: COMPLAINT_NOTICE.id, kicker: "Complaint resolved", dateLabel: COMPLAINT_NOTICE.outcomeLabel, title: COMPLAINT_NOTICE.title, line: "Update: the College Board found the complaint valid, and the student may receive a refund." },
   { id: METHODOLOGY_REVISION_NOTICE.id, kicker: "Office of the Founder", dateLabel: METHODOLOGY_REVISION_NOTICE.dateLabel, title: METHODOLOGY_REVISION_NOTICE.title, line: "A general league ranking, adjusted for documented deficiencies in how schools treat students." },
   { id: NATIONAL_RESEARCH_NOTICE.id, kicker: "Office of the Founder", dateLabel: NATIONAL_RESEARCH_NOTICE.dateLabel, title: NATIONAL_RESEARCH_NOTICE.title, line: "An empirical research initiative to reach thousands of students across Nepal." },
   { id: TIMETABLE_NOTICE.id, kicker: "Research initiative", dateLabel: TIMETABLE_NOTICE.dateLabel, title: TIMETABLE_NOTICE.title, line: "Whether longer school hours produce benefits proportionate to their demands on students." },
-  { id: COMPLAINT_NOTICE.id, kicker: "Formal complaint", dateLabel: COMPLAINT_NOTICE.dateLabel, title: COMPLAINT_NOTICE.title, line: "An examination is only as credible as the conditions under which it is taken." },
   { id: BOARD_NOTICE.id, kicker: "Office of the Founder", dateLabel: BOARD_NOTICE.dateLabel, title: BOARD_NOTICE.title, line: "\u201cIf men were angels, no government would be necessary.\u201d" },
   { id: DISCRIMINATION_NOTICE.id, kicker: "Inquiry", dateLabel: DISCRIMINATION_NOTICE.dateLabel, title: DISCRIMINATION_NOTICE.title, line: DISCRIMINATION_NOTICE.standfirst },
   { id: RESTRICTIONS_NOTICE.id, kicker: "Office of the Founder", dateLabel: RESTRICTIONS_NOTICE.dateLabel, title: RESTRICTIONS_NOTICE.title, line: "Temporary measures, while the Institute goes heavily public." },
