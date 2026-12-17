@@ -28,7 +28,6 @@ const FORMER_MEMBER_IDS = new Set([
   "prajjwal-dhakal",
   "nischal-ghimire",
   "kaustuv-rimal",
-  "aaditya-jha",
   "aadarsha-pandey",
   "piyush-joshi",
   "pratyush-neupane",
