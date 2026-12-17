@@ -202,7 +202,6 @@ export const FORMER_IDS: ReadonlySet<string> = new Set([
   "prajjwal-dhakal",
   "nischal-ghimire",
   "kaustuv-rimal",
-  "aaditya-jha",
   "aadarsha-pandey",
   "piyush-joshi",
   "pratyush-neupane",
