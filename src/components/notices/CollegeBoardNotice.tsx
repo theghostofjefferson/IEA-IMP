@@ -55,6 +55,14 @@ export function CollegeBoardNotice() {
               College Board&rsquo;s response, and counts this as a successful outcome of the Institute&rsquo;s work on
               behalf of students.
             </p>
+            <figure className="mt-5 border-l-[3px] border-gold pl-5">
+              <blockquote className="font-serif text-lg leading-relaxed text-ink-inverse sm:text-xl">
+                &ldquo;After the mistreatment I received in the SAT exam venue, I wanted to be heard. IEA provided me
+                the support I needed to contact the College Board. Due to IEA, I now have the option to refund my SAT
+                score. I am forever grateful towards them for this help.&rdquo;
+              </blockquote>
+              <figcaption className="type-label mt-3 text-gold">The student, in their own words</figcaption>
+            </figure>
           </section>
 
           <h3 className="type-label mt-2 text-gold">The complaint, as filed</h3>
