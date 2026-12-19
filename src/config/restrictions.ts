@@ -61,7 +61,7 @@ export const RESTRICTIONS = {
   attackMode: false,
   hideSchoolNames: false,
   hideAllMemberNames: true,
-  hideLeadershipNames: false,
+  hideLeadershipNames: true,
   hideUnderReview: false,
   blurMemberPhotos: true,
 };
