@@ -62,7 +62,7 @@ export const RESTRICTIONS = {
   hideSchoolNames: false,
   hideAllMemberNames: true,
   hideLeadershipNames: true,
-  hideUnderReview: false,
+  hideUnderReview: true,
   blurMemberPhotos: true,
 };
 
