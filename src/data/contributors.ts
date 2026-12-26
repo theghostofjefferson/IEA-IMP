@@ -1,3 +1,4 @@
+import { remote } from "@/lib/remote";
 import type { Contributor } from "@/lib/types";
 
 /**
@@ -20,7 +21,7 @@ import type { Contributor } from "@/lib/types";
  */
 
 /** Real people, credited. */
-export const contributors: Contributor[] = [
+const baseContributors: Contributor[] = [
   { id: "yogeshwor-sharma", name: "Yogeshwor Sharma", role: "Co-Founder, President, & Head of Operations", photo: "/people/yogeshwor-sharma.jpg" },
   { id: "eron-subedi", name: "Eron Subedi", role: "Founder, Executive Chairman & Chief of Investigations", photo: "/people/eron-subedi.jpeg" },
   { id: "aarohan-baral", name: "Aarohan Baral", role: "Founding Member & Lead Developer", },
@@ -42,6 +43,14 @@ export const contributors: Contributor[] = [
   { id: "paul-thapa", name: "Paul Thapa", role: "Research Analyst" },
   { id: "kashyap-shrestha", name: "Kashyap Shrestha", role: "Research Analyst", photo: "/people/kashyap-shrestha.jpeg" },
 ];
+
+/** Names and roles as edited from /admin, keyed by member id. */
+const memberEdits = remote<Record<string, { name?: string; role?: string }>>("members");
+
+export const contributors: Contributor[] = baseContributors.map((c) => {
+  const e = memberEdits?.[c.id];
+  return e ? { ...c, name: e.name?.trim() || c.name, role: e.role?.trim() || c.role } : c;
+});
 
 /**
  * How many slots the splash reserves, and therefore how many people it can show.

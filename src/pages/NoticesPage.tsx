@@ -13,7 +13,8 @@ import { RestrictionsNotice } from "@/components/notices/RestrictionsNotice";
 import { PersonnelNotice } from "@/components/notices/PersonnelNotice";
 import { Reveal } from "@/components/site/Reveal";
 import { Rule, AccentRule } from "@/components/site/Rule";
-import { NOTICE_TICKER } from "@/data/notices";
+import { CUSTOM_NOTICES, NOTICE_TICKER } from "@/data/notices";
+import { CustomNoticeView } from "@/components/notices/CustomNoticeView";
 import { SEO, applySeo } from "@/lib/seo";
 
 /** Notices per page of the grid. */
@@ -141,6 +142,7 @@ export function NoticesPage() {
             ) : null}
 
             <div id="notice-panel" className="mt-8 flex min-w-0 scroll-mt-24 flex-col gap-5">
+              {CUSTOM_NOTICES.map((n) => (selected === n.id ? <CustomNoticeView key={n.id} notice={n} /> : null))}
               {selected === "methodology-revision" && <MethodologyRevisionNotice />}
               {selected === "national-research" && <NationalResearchNotice />}
               {selected === "timetable-research" && <TimetableNotice />}

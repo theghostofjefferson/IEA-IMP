@@ -1,4 +1,5 @@
 import { contributors } from "@/data/contributors";
+import { remote } from "@/lib/remote";
 
 /**
  * TEMPORARY RESTRICTIONS — the on/off switches.
@@ -56,7 +57,7 @@ import { contributors } from "@/data/contributors";
  * portrait files for the two people stay reachable at their old URLs. Delete
  * them from `public/people/` if that matters too.
  */
-export const RESTRICTIONS = {
+const DEFAULT_RESTRICTIONS = {
   restrictedPhase: false,
   attackMode: false,
   hideSchoolNames: false,
@@ -65,6 +66,20 @@ export const RESTRICTIONS = {
   hideUnderReview: true,
   blurMemberPhotos: true,
 };
+
+/** The switches as stored in the backend (if any) laid over the defaults above. */
+function withRemote(base: typeof DEFAULT_RESTRICTIONS): typeof DEFAULT_RESTRICTIONS {
+  const stored = remote<Record<string, unknown>>("restrictions");
+  const out = { ...base };
+  if (stored) {
+    for (const k of Object.keys(base) as (keyof typeof base)[]) {
+      if (typeof stored[k] === "boolean") out[k] = stored[k] as boolean;
+    }
+  }
+  return out;
+}
+
+export const RESTRICTIONS = withRemote(DEFAULT_RESTRICTIONS);
 
 export const PHOTO_NOTE = "Member portraits are blurred for now, in line with these temporary restrictions.";
 

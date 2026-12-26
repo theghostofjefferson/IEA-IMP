@@ -79,8 +79,27 @@ export const TIMETABLE_NOTICE = {
   title: "New research initiative: extended school timetables and student welfare",
 } as const;
 
+/** A notice written on the /admin page. Shown first, above the built-in notices. */
+export type CustomNotice = {
+  id: string;
+  kicker: string;
+  dateLabel: string;
+  title: string;
+  /** One line, shown on the strip and the grid card. */
+  line: string;
+  /** Paragraphs of the notice, separated by blank lines. */
+  body: string;
+};
+
+import { remote } from "@/lib/remote";
+
+export const CUSTOM_NOTICES: readonly CustomNotice[] = (remote<CustomNotice[]>("notices") ?? []).filter(
+  (n) => n && typeof n.id === "string" && n.id !== "" && typeof n.title === "string",
+);
+
 /** Every notice, newest first: the strip under the masthead, the home rotation and the Notices page all read this. */
 export const NOTICE_TICKER: readonly { id: string; kicker: string; dateLabel: string; title: string; line: string }[] = [
+  ...CUSTOM_NOTICES.map(({ id, kicker, dateLabel, title, line }) => ({ id, kicker, dateLabel, title, line })),
   { id: COMPLAINT_NOTICE.id, kicker: "Complaint resolved", dateLabel: COMPLAINT_NOTICE.outcomeLabel, title: COMPLAINT_NOTICE.title, line: "Update: the College Board found the complaint valid, and the student may receive a refund." },
   { id: METHODOLOGY_REVISION_NOTICE.id, kicker: "Office of the Founder", dateLabel: METHODOLOGY_REVISION_NOTICE.dateLabel, title: METHODOLOGY_REVISION_NOTICE.title, line: "A general league ranking, adjusted for documented deficiencies in how schools treat students." },
   { id: NATIONAL_RESEARCH_NOTICE.id, kicker: "Office of the Founder", dateLabel: NATIONAL_RESEARCH_NOTICE.dateLabel, title: NATIONAL_RESEARCH_NOTICE.title, line: "An empirical research initiative to reach thousands of students across Nepal." },

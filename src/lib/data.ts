@@ -2,6 +2,8 @@ import raw from "@/data/schools.json";
 
 import { RESTRICTIONS, SCHOOL_WITHHELD } from "@/config/restrictions";
 
+import { remote } from "@/lib/remote";
+import { applySchoolEdits, type SchoolEdit } from "@/lib/schoolEdits";
 import type { Dataset, RedFlag, School, SchoolType } from "@/lib/types";
 
 /**
@@ -23,7 +25,9 @@ import type { Dataset, RedFlag, School, SchoolType } from "@/lib/types";
  * weight and two pages cannot disagree.
  */
 
-const data = raw as Dataset;
+/** The bundled dataset, with any scores edited from /admin laid over it. */
+export const bundledDataset = raw as Dataset;
+const data = applySchoolEdits(bundledDataset, remote<SchoolEdit[]>("schools"));
 
 export const meta = data.meta;
 

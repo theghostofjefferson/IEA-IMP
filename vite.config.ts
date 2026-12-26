@@ -4,6 +4,8 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
 
 export default defineConfig({
+  // Also expose the names the Vercel–Supabase integration creates.
+  envPrefix: ["VITE_", "NEXT_PUBLIC_SUPABASE_"],
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
