@@ -101,6 +101,7 @@ export const WORK: readonly WorkItem[] = [
 
 /** What has happened, newest first. */
 export const UPDATES: readonly { date: string; dateLabel: string; text: string; link?: { to: string; label: string } }[] = [
+  { date: "2026-12-30", dateLabel: "30 December 2026", text: "The Institute announced an organizational restructuring: a reduced workforce of fewer than ten people and a narrower focus on targeted research, investigations and initiatives.", link: { to: "/notices#restructuring", label: "Notice" } },
   { date: "2026-12-17", dateLabel: "17 December 2026", text: "The College Board investigated our complaint and found it valid. The student has been given the option of a refund for their test, should they want one.", link: { to: "/notices#college-board", label: "Notice" } },
   { date: "2026-12-12", dateLabel: "12 December 2026", text: "The Office of the Founder announced a revision to the school evaluation and ranking methodology: a general league ranking, adjusted for documented institutional deficiencies.", link: { to: "/notices#methodology-revision", label: "Notice" } },
   { date: "2026-12-12", dateLabel: "12 December 2026", text: "The Office of the Founder announced that the Institute is preparing to commence a national empirical research initiative, aiming to reach thousands of students across Nepal.", link: { to: "/notices#national-research", label: "Notice" } },

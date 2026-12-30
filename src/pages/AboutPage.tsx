@@ -19,23 +19,12 @@ import { MessageModal } from "@/components/site/MessageModal";
 import { founderMessage, presidentMessage, redactBlocks } from "@/data/messages";
 import { contributors } from "@/data/contributors";
 import type { Contributor } from "@/lib/types";
-import { profilePathByName } from "@/data/profiles";
+import { isFormer, profilePathByName } from "@/data/profiles";
 import { SEO, applySeo } from "@/lib/seo";
 import { meta, totalSchools } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 
-const FORMER_MEMBER_IDS = new Set([
-  "prajjwal-dhakal",
-  "nischal-ghimire",
-  "kaustuv-rimal",
-  "aadarsha-pandey",
-  "piyush-joshi",
-  "pratyush-neupane",
-  "sambriddhi-bhattarai",
-  "kashyap-shrestha",
-]);
-
-const TEAM_TIERS = [
+export const TEAM_TIERS = [
   { label: "Leadership", ids: ["aarohan-baral", "s-lamichhane", "tikaram-sharma", "d-rijal", "prajjwal-dhakal"] },
   { label: "Editorial and research leads", ids: ["ashmit-pandey", "abhinash-poudel", "krinjal-timalsina"] },
   { label: "Research executives", ids: ["nischal-ghimire", "kaustuv-rimal", "aaditya-jha"] },
@@ -43,7 +32,7 @@ const TEAM_TIERS = [
   { label: "Other analysts", ids: ["sadbhab-timalsina"] },
 ] as const;
 
-const ROSTER_MEMBERS: Contributor[] = [
+export const ROSTER_MEMBERS: Contributor[] = [
   ...contributors,
   { id: "sadbhab-timalsina", name: "Sadbhab Timilsina", role: "Data Analyst" },
 ];
@@ -430,6 +419,7 @@ function MemberRoster() {
     <div className="mt-8">
       {TEAM_TIERS.map((tier) => {
         const members = tier.ids
+          .filter((id) => !isFormer(id))
           .map((id) => ROSTER_MEMBERS.find((member) => member.id === id))
           .filter((member): member is Contributor => Boolean(member));
         if (members.length === 0) return null;
@@ -439,7 +429,7 @@ function MemberRoster() {
             <h3 className="type-label text-bronze-ink">{tier.label}</h3>
             <ul className="roster-list">
               {members.map((member) => {
-                const former = FORMER_MEMBER_IDS.has(member.id);
+                const former = false;
                 const hasProfile = contributors.some((contributor) => contributor.id === member.id);
                 const profilePath = hasProfile ? profilePathByName(member.name) : undefined;
                 return (
@@ -460,6 +450,14 @@ function MemberRoster() {
           </section>
         );
       })}
+      <p className="mt-6">
+        <Link
+          to="/former-members"
+          className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-4 py-1.5 type-caption text-ink-muted transition-colors hover:border-ink/50 hover:text-ink"
+        >
+          Former members <span aria-hidden="true">&rarr;</span>
+        </Link>
+      </p>
       <p className="about-marginalia mt-7 max-w-[42rem] type-caption text-ink-muted">
         We thank the students who took part in the surveys. Respondent identities and individual responses are not
         published publicly.

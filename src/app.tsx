@@ -37,6 +37,7 @@ const TeamMemberPage = lazy(() => import("@/pages/TeamMemberPage").then((m) => (
 const MethodologyPage = lazy(() => import("@/pages/MethodologyPage").then((m) => ({ default: m.MethodologyPage })));
 const AnnualReportPage = lazy(() => import("@/pages/AnnualReportPage").then((m) => ({ default: m.AnnualReportPage })));
 const ReportConcernPage = lazy(() => import("@/pages/ReportConcernPage").then((m) => ({ default: m.ReportConcernPage })));
+const FormerMembersPage = lazy(() => import("@/pages/FormerMembersPage").then((m) => ({ default: m.FormerMembersPage })));
 const NoticesPage = lazy(() => import("@/pages/NoticesPage").then((m) => ({ default: m.NoticesPage })));
 const StudentConcernPage = lazy(() => import("@/pages/StudentConcernPage").then((m) => ({ default: m.StudentConcernPage })));
 const InProgressPage = lazy(() => import("@/pages/InProgressPage").then((m) => ({ default: m.InProgressPage })));
@@ -90,6 +91,7 @@ function Shell() {
           <Route path="/reports" element={<AnnualReportPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/team/:id" element={<TeamMemberPage />} />
+          <Route path="/former-members" element={<FormerMembersPage />} />
           <Route path="/notices" element={<NoticesPage />} />
           <Route path="/in-progress" element={<InProgressPage />} />
           <Route path="/student-concern" element={<StudentConcernPage />} />
