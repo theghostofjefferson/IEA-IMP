@@ -207,6 +207,21 @@ export const FORMER_IDS: ReadonlySet<string> = new Set([
   "pratyush-neupane",
   "sambriddhi-bhattarai",
   "kashyap-shrestha",
+  // Restructuring of 30 December 2026: positions discontinued, employment paused.
+  "aarohan-baral",
+  "s-lamichhane",
+  "d-rijal",
+  "ashmit-pandey",
+  "krinjal-timalsina",
+]);
+
+/** Of the former members, those whose employment is paused rather than ended (restructuring, 30 Dec 2026). */
+export const PAUSED_IDS: ReadonlySet<string> = new Set([
+  "aarohan-baral",
+  "s-lamichhane",
+  "d-rijal",
+  "ashmit-pandey",
+  "krinjal-timalsina",
 ]);
 
 export function isFormer(id: string): boolean {

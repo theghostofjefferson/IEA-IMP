@@ -87,6 +87,10 @@ export const SEO = {
     "Beyond the Classroom: Extended School Timetables and Student Welfare",
     "An IEA research initiative examining prolonged mandatory school attendance in Nepal, its effects on students and the educational outcomes it produces.",
   ),
+  formerMembers: build(
+    "Former Members",
+    "Former members of the Institute for Educational Accountability, and those whose employment is paused.",
+  ),
   inProgress: build(
     "Work in Progress",
     "What the Institute for Educational Accountability is working on now, where each effort stands, and recent updates.",
